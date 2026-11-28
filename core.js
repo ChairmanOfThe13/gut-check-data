@@ -146,7 +146,7 @@
   // ----- Gut Instincts -----
   // gut = {picks:{gid:{m,mode,ts}}, submitted:{'2026-12':{mode,ts}}}
   L.gutGrade = function (gut, mode) {
-    const rows = Object.entries(gut.picks || {}).filter(([, v]) => !mode || v.mode === mode)
+    const rows = Object.entries(gut.picks || {}).filter(([, v]) => !v.qp && (!mode || v.mode === mode))
       .map(([id, v]) => { const g0 = L.D.byId[id]; if (!g0 || !L.isRev(gut, g0, v)) return null;
         return { g: v.rl != null ? { ...g0, l: v.rl } : g0, pred: v.m }; }).filter(Boolean);
     return L.grade(rows);
@@ -157,7 +157,7 @@
     return L.grade(ids.map(id => L.D.byId[id]).filter(Boolean).map(g => ({ g, pred: pr[g.i], skip: !L.allowed(p, g, Math.round((pr[g.i] - g.l) * 10) / 10) })));
   };
   L.reveal = function (gut, week) {
-    return L.weekGames(week).filter(g => gut.picks[g.id] && g.l != null && L.isRev(gut, g, gut.picks[g.id])).map(g0 => {
+    return L.weekGames(week).filter(g => gut.picks[g.id] && !gut.picks[g.id].qp && g.l != null && L.isRev(gut, g, gut.picks[g.id])).map(g0 => {
       const v = gut.picks[g0.id], g = v.rl != null ? { ...g0, l: v.rl } : g0, m = v.m; const p = L.pick(g, m); p.diff = Math.round((m - g.l) * 10) / 10; return p;
     }).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
   };
@@ -222,7 +222,8 @@
     Object.entries(gut.picks || {}).forEach(([id, v]) => {
       const g = L.D.byId[id]; if (!g || !L.isLk(gut, g, v)) return;
       if (opt.mode && v.mode !== opt.mode) return; if (opt.week && g.w !== opt.week) return;
-      if (opt.dec === 'match' ? !(v.dec === 'home' || v.dec === 'away') : (opt.dec && v.dec !== opt.dec)) return;
+      if (opt.dec === 'match' ? (v.qp || !(v.dec === 'home' || v.dec === 'away')) : opt.dec === 'straight' ? !v.qp : (opt.dec && v.dec !== opt.dec)) return;
+      if (opt.dec === 'pass' && v.qp) return;   // a straight-pick pass has no read to grade
       const l = v.rl ?? g.l, side = opt.dec === 'pass' ? L.readSide(g, v.m, l) : L.betSide(g, v);
       if (!side) return; const u = opt.dec === 'pass' ? 1 : (v.u || 1), res = L.cover(g, side, l);
       if (!res) { r.open++; return; }
@@ -234,7 +235,7 @@
   L.gapBuckets = function (gut, mode) {
     const B = [[0, 3, '0–3 pts'], [3, 7, '3–7 pts'], [7, 99, '7+ pts']].map(([lo, hi, t]) => ({ lo, hi, t, w: 0, l: 0 }));
     Object.entries(gut.picks || {}).forEach(([id, v]) => {
-      const g = L.D.byId[id]; if (!g || g.m == null || !L.isRev(gut, g, v) || (mode && v.mode !== mode)) return;
+      const g = L.D.byId[id]; if (!g || g.m == null || v.qp || !L.isRev(gut, g, v) || (mode && v.mode !== mode)) return;
       const l = v.rl ?? g.l; if (l == null) return; const gap = Math.abs(v.m - l), side = L.readSide(g, v.m, l), res = L.cover(g, side, l);
       if (!res || res === 'P') return; const b = B.find(b => gap >= b.lo && gap < b.hi) || B[2]; res === 'W' ? b.w++ : b.l++;
     });
@@ -247,7 +248,7 @@
   L.closer = function (gut, opt) {
     opt = opt || {}; const out = { you: 0, vegas: 0, tie: 0, nailed: 0, n: 0 };
     Object.entries(gut.picks || {}).forEach(([id, v]) => {
-      const g = L.D.byId[id]; if (!g || g.m == null || !L.isRev(gut, g, v)) return;
+      const g = L.D.byId[id]; if (!g || g.m == null || v.qp || !L.isRev(gut, g, v)) return;
       if (opt.mode && v.mode !== opt.mode) return; if (opt.week && g.w !== opt.week) return;
       const r = L.closerOne(g, v); out.n++; out[r.who]++; if (r.nailed) out.nailed++;
     });
@@ -331,7 +332,7 @@
     },
     deleteProfile(id) { this.state.profiles = this.state.profiles.filter(p => p.id !== id); this.save(); },
     deleteAllProfiles() { this.state.profiles = []; this.save(); },
-    setGut(gid, m, mode) { const g = this.state.gut; g.picks = { ...g.picks, [gid]: { m, mode, ts: Date.now() } }; this.save(); },
+    setGut(gid, m, mode, extra) { const g = this.state.gut; g.picks = { ...g.picks, [gid]: { m, mode, ts: Date.now(), ...(extra || {}) } }; this.save(); },
     submitWeek(week, mode) {
       const g = this.state.gut, p = { ...g.picks };
       L.weekGames(week).forEach(x => {

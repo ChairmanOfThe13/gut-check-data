@@ -292,17 +292,19 @@ header .hr{display:flex;align-items:center;gap:10px}
 .peek{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.peek span{flex:1;text-align:center;font-weight:700;color:var(--mute);font-size:14px}.peek button{min-height:38px;font-size:14px;padding:0 10px}
 .ppt tr.grp td{padding:10px 4px 4px;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--yel);border-bottom:2px solid var(--yel)}
 .ppt .pk{background:none;border:0;min-height:36px;padding:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px;text-align:left}.ppt .pk small{color:var(--mute);font-weight:400}
+.pmode{margin:6px 0 2px}.vs2.solo{grid-template-columns:minmax(0,220px);justify-content:center}.vs2.solo .vl{text-align:center;margin-left:0}
+.qpb>span:last-child{font:700 15px Archivo,sans-serif}.qpass{width:100%;margin-top:10px;min-height:48px;background:transparent;border-color:var(--passc);color:var(--passc);font-weight:700}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='75e62b96be';
+<script>window.GC_BUILD='647fb4839e';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=75e62b96be"></script>
+<script src="core.js?v=647fb4839e"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -350,7 +352,7 @@ function scoreRow(g){
  return `<div class="score"><span>FINAL</span><span class="${aw?'w':''}">${badge(g.a,1)} ${E(g.a)} ${g.as_}</span><span class="${hw?'w':''}">${badge(g.h,1)} ${E(g.h)} ${g.hs}</span></div>`;
 }
 function verdict(g,v){
- if(g.m==null||v==null) return '';
+ if(g.m==null||v==null||v.qp) return '';
  const r=L.closerOne(g,v),f=x=>x===0?'exact':x+' off';
  if(r.nailed) return `<div class="cv nail"><b>Nailed it!</b><span>Your line was the exact final margin · Vegas ${f(r.vegas)}</span></div>`;
  const t=r.who==='you'?'<b>You beat Vegas ✓</b>':r.who==='vegas'?'<b>Vegas was closer</b>':'<b>Dead even</b>';
@@ -394,18 +396,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,summary,i
  if(d.f)return SFX.play('pick');
  if(d.rev!=null||d.act==='revall')return SFX.play('reveal');
  if(d.lockg!=null||d.act==='lockall'||d.act==='lock')return; // lock sounds play after the result is known
- if(d.dec||d.u)return SFX.play('choose');
+ if(d.dec||d.u||d.qp)return SFX.play('choose');
  SFX.play('tap');},true);
 // after locking: thunk, then win / loss / nailed when the game is already final (practice weeks)
 function lockSound(ids){
  SFX.play('lock');const gut=L.store.gut();let best=null;
  ids.forEach(id=>{const g=L.D.byId[id],v=gut.picks[id];if(!g||!v||g.m==null)return;
-  if(L.closerOne(g,v).nailed){best='nailed';return}
+  if(!v.qp&&L.closerOne(g,v).nailed){best='nailed';return}
   const side=L.betSide(g,v),r=side?L.cover(g,side,v.rl??g.l):null;
   if(r==='W'&&best!=='nailed')best='win';else if(r==='L'&&!best)best='loss';});
  if(best)setTimeout(()=>SFX.play(best),260);
 }
 
+let PM='blind';try{PM=localStorage.getItem('gc.pm')||'blind'}catch(e){}
 let VIEW='list',ONE=null,SEC={best:true,inj:false,pv:false};try{Object.assign(SEC,JSON.parse(localStorage.getItem('gc.sec')||'{}'))}catch(e){}
 const NICK={ARI:'cardinals',ATL:'falcons',BAL:'ravens',BUF:'bills',CAR:'panthers',CHI:'bears',CIN:'bengals',CLE:'browns',DAL:'cowboys',DEN:'broncos',DET:'lions',GB:'packers',HOU:'texans',IND:'colts',JAX:'jaguars',KC:'chiefs',LA:'rams',LAC:'chargers',LV:'raiders',MIA:'dolphins',MIN:'vikings',NE:'patriots',NO:'saints',NYG:'giants',NYJ:'jets',PHI:'eagles',PIT:'steelers',SEA:'seahawks',SF:'49ers',TB:'buccaneers',TEN:'titans',WAS:'commanders'};
 function preview(g,revealed,mpLine){
@@ -441,7 +444,14 @@ function gut(){
  const st=g=>{const v=gut.picks[g.id];return !v?'A':L.isLk(gut,g,v)?'D':L.isRev(gut,g,v)?'C':'B'};
  const showScore=g=>g.m!=null&&(live||SHOWSC||st(g)==='D');
  const chips=`<div class="chips" role="group" aria-label="Week" style="margin-top:8px">${wks.map(w=>`<button data-wk="${w}" aria-pressed="${w===gutWk}">Wk ${w}${w>=D.current_week?'':' · practice'}</button>`).join('')}</div>`;
- const entry=g=>{const v=gut.picks[g.id]?.m;const fav=v==null?null:v>0?'h':v<0?'a':'pk';
+ const straight=g=>{const closed=live&&L.started(g),c=t=>L.TEAMC[t]||['#444','#888','#fff'];
+  const tb=(t,d)=>`<button class="team tc qpb" data-qp="${d}" data-id="${E(g.id)}" style="--tc1:${c(t)[0]};--tc2:${c(t)[1]};--tct:${c(t)[2]}" ${closed?'disabled':''}><span class="hl">${t===g.h?'HOME':'AWAY'}</span><b>${E(t)}</b><span>${E(L.betText(g,t))}</span></button>`;
+  return `<li class="gi" data-g="${E(g.id)}"><p class="note" style="margin:0">${E(L.kick(g))}</p>
+   <h3 class="favq">Pick a side</h3>
+   <div class="vs2 solo"><div><span class="vl">Vegas</span><div class="pill vegas">${E(L.lineText(g,g.l))}</div></div></div>
+   ${closed?'<p class="note">This game has started. Picks are closed.</p>':`<div class="tm2">${tb(g.a,'away')}${tb(g.h,'home')}</div>
+   <button class="qpass" data-qp="pass" data-id="${E(g.id)}">Pass on this game</button>`}</li>`};
+ const entry=g=>{if(PM==='straight'&&!gut.picks[g.id])return straight(g);const v=gut.picks[g.id]?.m;const fav=v==null?null:v>0?'h':v<0?'a':'pk';
   const mine=t=>fav==null?'':fav==='pk'?'PK':(fav==='h')===(t===g.h)?'−'+Math.abs(v):'+'+Math.abs(v);
   const closed=live&&L.started(g);
   const hdr=`<small>${E(L.kick(g))}${g.n?' · neutral site':''}</small><small>${E(g.a)} ${rec(g.a)} · ${E(g.h)} ${rec(g.h)}${VIEW==='list'?'<span class="chev" aria-hidden="true">›</span>':''}</small>`;
@@ -475,11 +485,11 @@ function gut(){
     ${kind==='fade'&&rawRes?`<p class="note" style="margin:2px 0 0">Your read (${E(L.betText(gl,read))}) went ${rawRes}.</p>`:''}`;
   }
   return `<article class="rc ${kind}" data-g="${E(g.id)}">
-   <div class="rh"><span class="mt">${badge(g.a,1)}<span class="num">${E(g.a)} @ ${E(g.h)}</span>${badge(g.h,1)}</span><span class="gapb"><small>gap</small> ${Math.abs(diff).toFixed(1)}</span></div>
+   <div class="rh"><span class="mt">${badge(g.a,1)}<span class="num">${E(g.a)} @ ${E(g.h)}</span>${badge(g.h,1)}</span>${v.qp?'<span class="gapb">straight</span>':`<span class="gapb"><small>gap</small> ${Math.abs(diff).toFixed(1)}</span>`}</div>
    ${VIEW==='list'?`<button class="opn" data-open="${E(g.id)}" aria-label="Open with game preview"><small>${E(L.kick(g))}</small><small>preview<span class="chev" aria-hidden="true">›</span></small></button>`:`<p class="note" style="margin:2px 0 0">${E(L.kick(g))}</p>`}
    ${showScore(g)?scoreRow(g)+verdict(g,v):''}
-   <div class="vs2"><div><span class="vl">Your line</span><div class="pill you">${E(yours)}</div></div><div><span class="vl">Vegas</span><div class="pill vegas">${E(real)}</div></div></div>
-   <p class="why">${readLine} <span class="note">· model ${E(L.lineText(g,Math.round(MP[g.i]*2)/2))}</span></p>
+   ${v.qp?`<div class="vs2 solo"><div><span class="vl">Vegas</span><div class="pill vegas">${E(real)}</div></div></div>`:`<div class="vs2"><div><span class="vl">Your line</span><div class="pill you">${E(yours)}</div></div><div><span class="vl">Vegas</span><div class="pill vegas">${E(real)}</div></div></div>`}
+   <p class="why">${v.qp?(locked?'Straight pick':'Straight pick: choose a side or pass'):readLine} <span class="note">· model ${E(L.lineText(g,Math.round(MP[g.i]*2)/2))}</span></p>
    ${foot}</article>`};
  if(VIEW==='one'&&games.length){
   if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>st(g)!=='D')||games[0]).id;
@@ -498,7 +508,7 @@ function gut(){
  const nSet=games.filter(g=>gut.picks[g.id]).length, nRev=games.filter(g=>'CD'.includes(st(g))).length;
  const grp=(k,t)=>{const list=done.filter(g=>{const d=gut.picks[g.id].dec||'pass';return k==='bet'?(d==='bet'||d==='home'||d==='away'):d===k});
   if(!list.length) return '';
-  const r=k==='bet'?[L.betRecord(gut,{week:gutWk,dec:'bet'}),L.betRecord(gut,{week:gutWk,dec:'match'})].reduce((a,b)=>({w:a.w+b.w,l:a.l+b.l,p:a.p+b.p,n:a.n+b.n,units:Math.round((a.units+b.units)*10)/10})):L.betRecord(gut,{week:gutWk,dec:k});
+  const r=k==='bet'?[L.betRecord(gut,{week:gutWk,dec:'bet'}),L.betRecord(gut,{week:gutWk,dec:'match'}),L.betRecord(gut,{week:gutWk,dec:'straight'})].reduce((a,b)=>({w:a.w+b.w,l:a.l+b.l,p:a.p+b.p,n:a.n+b.n,units:Math.round((a.units+b.units)*10)/10})):L.betRecord(gut,{week:gutWk,dec:k});
   return `<section class="grp ${k}"><h3 class="gh2"><span>${t} <small>(${list.length})</small></span>${r.n?`<span>${L.rec(r)}${k!=='pass'?` · ${r.units>0?'+':''}${r.units}u`:' if bet'}</span>`:''}</h3>${list.map(card).join('')}</section>`};
  const br=L.betRecord(gut,{week:gutWk});
  const nB=open.filter(g=>st(g)==='B'&&!(live&&L.started(g))).length, nC=open.filter(g=>st(g)==='C'&&gut.picks[g.id].dec).length;
@@ -506,7 +516,7 @@ function gut(){
  const cell=(lab,val,cls)=>`<span class="sc ${cls||''}">${val}</span>`;
  const row=g=>{const v=gut.picks[g.id],state=st(g),closed=live&&L.started(g)&&(state==='A'||state==='B');
   const l=v&&v.rl!=null?v.rl:g.l,gl={...g,l};
-  const you=v?E(L.lineText(g,v.m)):'—', vegas=(state==='C'||state==='D')?E(L.lineText(g,l)):'<span class="note">hidden</span>';
+  const you=v&&!v.qp?E(L.lineText(g,v.m)):'—', vegas=(state==='C'||state==='D'||(PM==='straight'&&!v))?E(L.lineText(g,l)):'<span class="note">hidden</span>';
   let bet,kind='';
   if(state==='D'){const side=L.betSide(g,v);kind=v.dec==='fade'?'fade':v.dec==='pass'?'pass':'bet';
    const res=side?L.cover(g,side,l):null;
@@ -514,13 +524,14 @@ function gut(){
   else if(closed) bet='<span class="note">Closed</span>';
   else if(state==='C') bet=v.dec?`<span class="todo">Lock it</span>`:`<span class="todo">Decide</span>`;
   else if(state==='B') bet=`<span class="todo cm">Commit</span>`;
-  else bet='<span class="note">Set line</span>';
+  else bet=`<span class="note">${PM==='straight'?'Pick':'Set line'}</span>`;
   const fin=showScore(g)?`<small class="fs">Final ${g.as_}–${g.hs}</small>`:'';
   return `<button class="srow ${kind}" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}">
    <span class="sg"><span class="mu"><b>${E(g.a)} @ ${E(g.h)}</b><small>${E(shortKick(g))}</small>${fin}</span></span>
    ${cell('You',you,'you')}${cell('Vegas',vegas)}${cell('Bet',bet,'bt')}<span class="chev" aria-hidden="true">›</span></button>`};
  const c=L.closer(gut,{week:gutWk});
- return chips+`<p class="note">${live?'Tap a game to set your line, commit it to see Vegas, then bet, fade or pass.':'Practice week: tap a game to play it. Results show once you lock.'}</p>
+ return chips+`<div class="segc pmode" role="group" aria-label="How you pick"><button data-pm="blind" aria-pressed="${PM!=='straight'}">Blind line</button><button data-pm="straight" aria-pressed="${PM==='straight'}">Straight picks</button></div>
+ <p class="note">${PM==='straight'?'Vegas line shown up front. Tap a game, pick a side or pass, then lock.':live?'Tap a game to set your line, commit it to see Vegas, then bet, fade or pass.':'Practice week: tap a game to play it. Results show once you lock.'}</p>
  ${live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`}
  <div class="prog" aria-hidden="true"><i style="width:${games.length?nRev/games.length*100:0}%"></i></div>
  <p class="note" style="margin-top:4px">${nSet} set · ${nRev} committed · ${done.length} locked of ${games.length}${c.n?` · closer than Vegas <b class="yel">${c.you} of ${c.n}</b>`:''}</p>
@@ -569,6 +580,9 @@ function bindGut(){
   el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const cur=L.store.gut().picks[id]?.m;if(!cur)return toast('Pick who’s favored first');{const n=Math.abs(cur)+0.5*+b.dataset.s;set(n<=0?0:Math.sign(cur)*n)}});
  });
  document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>keep(()=>L.store.revealGame(b.dataset.rev)));
+ document.querySelectorAll('[data-qp]').forEach(b=>b.onclick=()=>{const id=b.dataset.id,g=L.D.byId[id];if(!g||g.l==null)return;
+  keep(()=>{L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);L.store.setDecision(id,b.dataset.qp)})});
+ document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PM=b.dataset.pm;try{localStorage.setItem('gc.pm',PM)}catch(e){};const y=scrollY;render();scrollTo(0,y)});
  document.querySelectorAll('.rc[data-g]').forEach(tr=>{const id=tr.dataset.g;
   tr.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>keep(()=>L.store.setDecision(id,b.dataset.dec)));
   tr.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>keep(()=>L.store.setDecision(id,L.store.gut().picks[id].dec,+b.dataset.u)));});
@@ -622,7 +636,7 @@ function stats(){return `<h2>All ${L.D.candidates.length} stats tested</h2><p cl
 let recMode='live';
 function recordView(){
  const D=L.D,gut=L.store.gut(),mode=recMode,MPp=D.presets[0];
- const match=L.betRecord(gut,{mode,dec:'match'}),all=L.betRecord(gut,{mode}),bet=L.betRecord(gut,{mode,dec:'bet'}),fade=L.betRecord(gut,{mode,dec:'fade'}),pass=L.betRecord(gut,{mode,dec:'pass'});
+ const straightR=L.betRecord(gut,{mode,dec:'straight'}),match=L.betRecord(gut,{mode,dec:'match'}),all=L.betRecord(gut,{mode}),bet=L.betRecord(gut,{mode,dec:'bet'}),fade=L.betRecord(gut,{mode,dec:'fade'}),pass=L.betRecord(gut,{mode,dec:'pass'});
  const raw=L.gutGrade(gut,mode),buckets=L.gapBuckets(gut,mode),sh=L.shopStats(gut);
  const ids=Object.keys(gut.picks).filter(id=>{const g=D.byId[id],v=gut.picks[id];return g&&g.m!=null&&v.mode===mode&&gut.submitted[g.s+'-'+g.w]});
  const mod=L.gradeOn(MPp,ids);
@@ -646,6 +660,7 @@ function recordView(){
  <h2>By decision</h2><table class="ls"><thead><tr><th>Decision</th><th class="n">Record</th><th class="n">Win %</th><th class="n">Units</th></tr></thead><tbody>
   <tr><td>Bet your read</td><td class="n">${L.rec(bet)}</td><td class="n ${cls(bet)}">${pc(bet)}</td><td class="n">${bet.n?u(bet.units):'—'}</td></tr>
   <tr><td>Faded your read</td><td class="n">${L.rec(fade)}</td><td class="n ${cls(fade)}">${pc(fade)}</td><td class="n">${fade.n?u(fade.units):'—'}</td></tr>
+  ${straightR.n?`<tr><td>Straight picks<small>no blind line</small></td><td class="n">${L.rec(straightR)}</td><td class="n ${cls(straightR)}">${pc(straightR)}</td><td class="n">${u(straightR.units)}</td></tr>`:''}
   ${match.n?`<tr><td>Matched Vegas<small>you picked a side</small></td><td class="n">${L.rec(match)}</td><td class="n ${cls(match)}">${pc(match)}</td><td class="n">${u(match.units)}</td></tr>`:''}
   <tr><td>Passed<small>what your read would have done</small></td><td class="n">${L.rec(pass)}</td><td class="n">${pc(pass)}</td><td class="n">${pass.n?(pass.units>0?'missed '+u(pass.units):pass.units<0?'saved '+Math.abs(pass.units)+'u':'even'):'—'}</td></tr></tbody></table>
  <h2>Your reads by gap size</h2><p class="note">Every revealed game, graded on your read. If a row stays under 50%, fading that kind of gap would have won.</p>
