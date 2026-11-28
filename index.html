@@ -289,17 +289,20 @@ header .hr{display:flex;align-items:center;gap:10px}
 .pg>span:nth-child(2){flex:1;color:var(--ink)}.rpc{display:inline-block;min-width:38px;text-align:right}.pg b{font:700 15px "Archivo Narrow",sans-serif;white-space:nowrap}.pg.good b,.pg.good .pi{color:var(--win)}.pg.bad b,.pg.bad .pi{color:var(--loss)}.pi{font-weight:800;font-size:16px}
 .rd{background:var(--bg2);border:1px solid var(--rule);border-left:5px solid var(--yel);border-radius:10px;padding:10px 12px;margin:6px 0}.rd.good{border-left-color:var(--win)}.rd.bad{border-left-color:var(--loss)}
 .rtb{width:100%;font-size:14px;margin-top:6px}.rtb td,.rtb th{padding:5px 4px}.rbar{display:inline-block;width:44px;height:8px;background:var(--btn);border-radius:4px;margin-right:6px;vertical-align:middle;overflow:hidden}.rbar i{display:block;height:100%;background:var(--win)}
+.peek{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.peek span{flex:1;text-align:center;font-weight:700;color:var(--mute);font-size:14px}.peek button{min-height:38px;font-size:14px;padding:0 10px}
+.ppt tr.grp td{padding:10px 4px 4px;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--yel);border-bottom:2px solid var(--yel)}
+.ppt .pk{background:none;border:0;min-height:36px;padding:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px;text-align:left}.ppt .pk small{color:var(--mute);font-weight:400}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='bfe417e347';
+<script>window.GC_BUILD='75e62b96be';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=bfe417e347"></script>
+<script src="core.js?v=75e62b96be"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -685,7 +688,7 @@ function bindSettings(){
 
 // ---------------------------------------------------------------- My Team: playoff odds, rooting guide, share card
 const SHARE={url:'chairmanofthe13.github.io/gut-check-data',full:'https://chairmanofthe13.github.io/gut-check-data/',play:''}; // play: Google Play link once listed
-let MYT=null,RGSEL={};try{MYT=localStorage.getItem('gc.team')}catch(e){}
+let MYT=null,PEEK=null,CUR=null,RGSEL={};try{MYT=localStorage.getItem('gc.team')}catch(e){}
 const GOALS={po:['Playoffs','making the playoffs','PLAYOFFS'],dv:['Division','the division title','DIVISION TITLE'],s1:['#1 seed','the #1 seed and the bye','#1 SEED']};
 function goalsFor(P,T){const t=P.teams[T],i=TORD.indexOf(T),g=[];
  if(!t.cpo&&!t.epo)g.push('po');if(!t.cdiv&&!t.ediv)g.push('dv');if(!t.c1&&P.games.some(x=>x.s1_h&&(x.s1_h[i]||x.s1_a[i])))g.push('s1');
@@ -712,7 +715,7 @@ function teamView(){
   return `<h2>Pick your team</h2><p class="note">See their playoff odds, who to root for this week, and when they clinch or are out.</p>
   ${Object.entries(byDiv).map(([d,ts])=>`<h3 class="ph">${E(d)}</h3><div class="tpick">${ts.map(t=>{const c=L.TEAMC[t]||['#444','#888','#fff'];return `<button data-myt="${t}" style="background:${c[0]};color:${c[2]};border-color:${c[1]}">${t}</button>`}).join('')}</div>`).join('')}`;
  }
- const T=MYT,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],[sk,st]=teamStatus(t);
+ const T=CUR=(PEEK&&P.teams[PEEK]&&PEEK!==MYT)?PEEK:MYT,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],[sk,st]=teamStatus(t);
  const rec=`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`;
  const now=t.seed_now?`#${t.seed_now} seed`:'out of the playoffs';
  const G=goalsFor(P,T),goal=G.cur,rows=goal?guideRows(P,T,goal):[],own=rows.filter(r=>r.mine),rest=rows.filter(r=>!r.mine);
@@ -723,9 +726,9 @@ function teamView(){
  const conf=TORD.filter(x=>P.teams[x].conf===t.conf).sort((a,b)=>(P.teams[a].seed_now||99)-(P.teams[b].seed_now||99)||P.teams[b].po-P.teams[a].po);
  const path=t.path&&sk!=='hunt'||t.path&&t.po<.1?t.path:null;
  const sd=t.seeds||[];
- return `<div class="tmh" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}">
+ return `${T!==MYT?`<div class="peek"><button data-back>‹ Back to ${MYT}</button><button data-mine>Make ${T} my team</button></div>`:''}<div class="tmh" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}">
    <div class="tmt"><b>${T}</b><span>${rec} · ${ordinal(t.drank_now)} in ${E(t.div)}</span><span>If the season ended today: <b>${now}</b></span></div>
-   <button class="chg" data-chg aria-label="Change team">Change</button></div>
+   <button class="chg" data-chg aria-label="Change your team">Change</button></div>
   <div class="st2 ${sk}">${E(st)}${t.ediv&&!t.epo?' · <span>out of the division race</span>':''}</div>
   <div class="odds"><div><small>Playoffs</small><b>${t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)}</b></div><div><small>Win division</small><b>${t.cdiv?'✓':t.ediv?'—':pctTxt(t.dv)}</b></div><div><small>#1 seed</small><b>${t.c1?'✓':pctTxt(t.s1)}</b></div></div>
   ${t.cpo||t.epo?'':`<div class="sdist" aria-label="Chance of each seed">${(()=>{const v=[...sd,1-t.po],mx=Math.max(...v,.01);return v.map((x,j)=>`<div class="${j===7?'out':''}"><span>${x>=.005?Math.round(x*100)+'%':''}</span><i style="height:${x>0?Math.max(2,Math.round(x/mx*56)):0}px"></i><small>${j===7?'Out':'#'+(j+1)}</small></div>`).join('')})()}</div><p class="note" style="margin:2px 0 0;text-align:center;font-size:12px">Chance of each playoff seed</p>`}
@@ -740,9 +743,12 @@ function teamView(){
   ${playedBlock(P,T,goal)}
   ${roadBlock(t,T,goal)}`}
   <button class="sharebtn" data-share>Share ${T}'s rooting guide</button>
-  <details class="sec" data-sec="conf"><summary><span class="sx" aria-hidden="true">+</span><b>${t.conf} playoff picture</b><small class="note">seed today · odds</small></summary><div class="sb">
+  <details class="sec" data-sec="conf"><summary><span class="sx" aria-hidden="true">+</span><b>${t.conf} playoff picture</b><small class="note">tap to view</small></summary><div class="sb">
    <table class="ls ppt"><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Playoffs</th><th class="n">Division</th></tr></thead><tbody>
-   ${conf.map(x=>{const y=P.teams[x];return `<tr class="${x===T?'me':''}${y.seed_now===7?' cut':''}"><td>${y.seed_now||''}</td><td>${badge(x,1)} ${x}</td><td class="n">${y.w}–${y.l}${y.tie?'–'+y.tie:''}</td><td class="n">${y.cpo?'IN':y.epo?'OUT':pctTxt(y.po)}</td><td class="n">${y.cdiv?'✓':y.ediv?'—':pctTxt(y.dv)}</td></tr>`}).join('')}</tbody></table></div></details>
+   ${(()=>{const row=x=>{const y=P.teams[x];return `<tr class="${x===T?'me':''}"><td>${y.seed_now||''}</td><td><button class="pk" data-peek="${x}" aria-label="${E('See '+x)}">${badge(x,1)} ${x}${x===MYT&&T!==MYT?' <small>(yours)</small>':''}</button></td><td class="n">${y.w}–${y.l}${y.tie?'–'+y.tie:''}</td><td class="n">${y.cpo?'IN':y.epo?'OUT':pctTxt(y.po)}</td><td class="n">${y.cdiv?'✓':y.ediv?'—':pctTxt(y.dv)}</td></tr>`};
+     const hd=lab=>`<tr class="grp"><td colspan="5">${lab}</td></tr>`;
+     const dw=conf.filter(x=>P.teams[x].seed_now>=1&&P.teams[x].seed_now<=4),wc=conf.filter(x=>P.teams[x].seed_now>=5),rest=conf.filter(x=>!P.teams[x].seed_now).sort((a,b)=>P.teams[b].po-P.teams[a].po);
+     return hd('Division leaders')+dw.map(row).join('')+hd('Wild cards')+wc.map(row).join('')+hd('Outside looking in')+rest.map(row).join('')})()}</tbody></table></div></details>
   <p class="note">Odds from ${(P.nsim||0).toLocaleString()} simulated seasons using Vegas lines and the NFL's tiebreakers. "Clinched" and "Eliminated" only appear once they're mathematically certain. Updated ${E(new Date(P.updated).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}))}.</p>`;
 }
 function condTxt(c,T){
@@ -774,11 +780,14 @@ function roadBlock(t,T,goal){
   ${tb.length>1&&!done&&!dead?`<table class="ls rtb"><thead><tr><th>Final record</th><th class="n">How likely</th><th class="n">Then ${E(GOALS[goal][0].toLowerCase())}</th></tr></thead><tbody>${tb.map(x=>`<tr><td>${x.w}–${x.l}${t.tie?'–'+t.tie:''}</td><td class="n">${pctTxt(x.n)}</td><td class="n"><span class="rbar"><i style="width:${Math.round(x[key]*100)}%"></i></span><span class="rpc">${pctTxt(x[key])}</span></td></tr>`).join('')}</tbody></table>`:''}`}
 function shortWhen(g){if(!g.d)return '';const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
 function bindTeam(){
- document.querySelectorAll('[data-myt]').forEach(b=>b.onclick=()=>{MYT=b.dataset.myt;try{localStorage.setItem('gc.team',MYT)}catch(e){};render();scrollTo(0,0)});
- const ch=document.querySelector('[data-chg]');if(ch)ch.onclick=()=>{MYT=null;render();scrollTo(0,0)};
- document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{RGSEL[MYT]=b.dataset.rg;const y=scrollY;render();scrollTo(0,y)});
+ document.querySelectorAll('[data-myt]').forEach(b=>b.onclick=()=>{MYT=b.dataset.myt;PEEK=null;try{localStorage.setItem('gc.team',MYT)}catch(e){};render();scrollTo(0,0)});
+ const ch=document.querySelector('[data-chg]');if(ch)ch.onclick=()=>{MYT=null;PEEK=null;render();scrollTo(0,0)};
+ document.querySelectorAll('[data-peek]').forEach(b=>b.onclick=()=>{PEEK=b.dataset.peek;render();scrollTo(0,0)});
+ const bk=document.querySelector('[data-back]');if(bk)bk.onclick=()=>{PEEK=null;render();scrollTo(0,0)};
+ const mn=document.querySelector('[data-mine]');if(mn)mn.onclick=()=>{MYT=PEEK;PEEK=null;try{localStorage.setItem('gc.team',MYT)}catch(e){};toast(MYT+' is your team');render();scrollTo(0,0)};
+ document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{RGSEL[CUR]=b.dataset.rg;const y=scrollY;render();scrollTo(0,y)});
  document.querySelectorAll('details.sec').forEach(d=>d.ontoggle=()=>{const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});
- const sb=document.querySelector('[data-share]');if(sb)sb.onclick=()=>shareGuide(MYT);
+ const sb=document.querySelector('[data-share]');if(sb)sb.onclick=()=>shareGuide(CUR);
 }
 // ---- share image (1080x1350, the portrait size Instagram, X and Facebook all show in full)
 function roadLine(t,T,goal){const r=t.road||{},g=r[goal]||{},nm={po:'it\'s in',dv:'it wins the division',s1:'it gets the #1 seed'}[goal];
