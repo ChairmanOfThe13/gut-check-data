@@ -264,17 +264,38 @@ header .hr{display:flex;align-items:center;gap:10px}
 .vs2 > div:first-child .vl{color:var(--yel)}
 .vs2 .pill{margin:0;font-size:27px;min-height:58px;padding:6px 8px;justify-content:center;align-items:center}
 .sec .best2{margin:0}.sec .best2 div{font-size:14px;padding:8px 10px}.sec .best2 div b{font-size:20px}
+.tabs button{position:relative;padding:0 10px}.tabs button .sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tpick button{font:800 20px "Archivo Narrow",sans-serif;min-height:52px;border-width:2px}
+.tmh{display:flex;align-items:flex-start;gap:10px;background:var(--tc1);color:var(--tct);border-radius:16px;padding:14px 14px 16px;box-shadow:inset 0 -6px 0 var(--tc2);margin-top:4px}
+.tmt{flex:1;display:flex;flex-direction:column;gap:2px}.tmt>b{font:800 48px "Archivo Narrow",sans-serif;line-height:1}.tmt span{font-size:14px;opacity:.92}
+.chg{min-height:36px;font-size:13px;padding:0 10px;background:rgba(0,0,0,.25);color:var(--tct);border-color:rgba(255,255,255,.4)}
+.st2{margin:10px 0 0;font:700 15px Archivo,sans-serif;padding:8px 12px;border-radius:10px;background:var(--bg2);border-left:5px solid var(--mute)}.st2 span{font-weight:400;color:var(--mute)}
+.st2.clinch{border-color:var(--win);color:var(--win)}.st2.out{border-color:var(--loss);color:var(--loss)}.st2.brink,.st2.long{border-color:var(--yel)}
+.odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.odds div{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:8px 10px}
+.odds small{display:block;font:600 12px Archivo,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.odds b{font:800 32px "Archivo Narrow",sans-serif}
+.sdist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:end;margin-top:10px;height:100px}.sdist div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.sdist i{width:70%;background:var(--yel);border-radius:4px 4px 0 0}.sdist .out i{background:var(--mute)}.sdist small{font-size:11px;color:var(--mute)}.sdist span{font:700 11px Archivo,sans-serif;color:var(--ink);margin-bottom:2px}.rgb .note{font-size:13px;margin:0}
+.path{margin-top:12px;background:var(--bg2);border:1px solid var(--yel);border-radius:14px;padding:10px 14px}.path h3{margin:0 0 4px;font:700 18px "Archivo Narrow",sans-serif;color:var(--yel)}.path p{margin:4px 0}
+.rgh{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}.rgh h2{margin-bottom:4px}.rgh .chips{margin:0}.rgh .chips button{min-height:36px}
+.rgl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.rg{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.rg.mine{border-color:var(--yel)}
+.rgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rgt>b{font:800 22px "Archivo Narrow",sans-serif}.rf{font-size:13px;color:var(--mute)}
+.yg{width:100%;font:700 11px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--yel)}
+.sw{margin-left:auto;font:800 20px "Archivo Narrow",sans-serif;color:var(--win)}
+.rgb{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}.rgb b{color:var(--ink)}
+.sharebtn{width:100%;margin-top:14px;min-height:52px;background:var(--yel);color:var(--on);border-color:var(--yel);font-weight:700}
+.ppt{width:100%;font-size:14px}.ppt td,.ppt th{padding:5px 4px}.ppt tr.me td{color:var(--yel);font-weight:700}.ppt tr.cut td{border-bottom:2px solid var(--yel)}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='199fd7a13a';
+<script>window.GC_BUILD='0367f8179a';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=199fd7a13a"></script>
+<script src="core.js?v=0367f8179a"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -658,15 +679,125 @@ function bindSettings(){
   toast('Done');render()});
 }
 
+// ---------------------------------------------------------------- My Team: playoff odds, rooting guide, share card
+const SHARE={url:'chairmanofthe13.github.io/gut-check-data',full:'https://chairmanofthe13.github.io/gut-check-data/',play:''}; // play: Google Play link once listed
+let MYT=null,RG='po';try{MYT=localStorage.getItem('gc.team');RG=localStorage.getItem('gc.rg')||'po'}catch(e){}
+const TORD=['BUF','MIA','NE','NYJ','BAL','CIN','CLE','PIT','HOU','IND','JAX','TEN','DEN','KC','LV','LAC','DAL','NYG','PHI','WAS','CHI','DET','GB','MIN','ATL','CAR','NO','TB','ARI','LA','SF','SEA'];
+const pctTxt=x=>x==null?'—':x>=.995&&x<1?'>99%':x>0&&x<.005?'<1%':Math.round(x*100)+'%';
+const ordinal=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+function teamStatus(t){
+ if(t.c1)return['clinch','Clinched the #1 seed'];if(t.cdiv)return['clinch','Clinched the division'];if(t.cpo)return['clinch','Clinched a playoff spot'];
+ if(t.epo)return['out','Eliminated from the playoffs'];
+ if(t.po<.005)return['brink','On the brink'];if(t.po<.05)return['long','Long shot'];return['hunt','In the hunt']}
+function guideRows(P,T){
+ const i=TORD.indexOf(T),k=RG==='dv'?['dv_h','dv_a']:['po_h','po_a'];
+ return P.games.map(g=>{const ph=g[k[0]][i]/1000,pa=g[k[1]][i]/1000,mine=g.h===T||g.a===T;
+  const root=ph>=pa?g.h:g.a,over=root===g.h?g.a:g.h;return {g,ph,pa,mine,root,over,hi:Math.max(ph,pa),lo:Math.min(ph,pa),sw:Math.abs(ph-pa)}})
+  .sort((a,b)=>(b.mine-a.mine)||(b.sw-a.sw))}
+function teamView(){
+ const P=L.D.po;
+ if(!P)return `<p class="note">Playoff odds aren't available yet. They're added with the next data update.</p>`;
+ if(!MYT||!P.teams[MYT]){
+  const byDiv={};TORD.forEach(t=>{const d=P.teams[t].div;(byDiv[d]=byDiv[d]||[]).push(t)});
+  return `<h2>Pick your team</h2><p class="note">See their playoff odds, who to root for this week, and when they clinch or are out.</p>
+  ${Object.entries(byDiv).map(([d,ts])=>`<h3 class="ph">${E(d)}</h3><div class="tpick">${ts.map(t=>{const c=L.TEAMC[t]||['#444','#888','#fff'];return `<button data-myt="${t}" style="background:${c[0]};color:${c[2]};border-color:${c[1]}">${t}</button>`}).join('')}</div>`).join('')}`;
+ }
+ const T=MYT,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],[sk,st]=teamStatus(t);
+ const rec=`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`;
+ const now=t.seed_now?`#${t.seed_now} seed`:'out of the playoffs';
+ const rows=guideRows(P,T),own=rows.filter(r=>r.mine),rest=rows.filter(r=>!r.mine);
+ const big=rest.filter(r=>r.sw>=.01),small=rest.filter(r=>r.sw<.01);
+ const early=rest.length&&!rest.some(r=>r.sw>=.01);
+ const gr=r=>`<li class="rg ${r.mine?'mine':''}"><div class="rgt">${r.mine?'<span class="yg">Your game</span>':''}<span class="rf">Root for</span>${badge(r.root,1)}<b>${E(r.root)}</b><span class="note">over ${E(r.over)}</span><span class="sw">${r.sw>=.01?'+'+Math.round(r.sw*100):''}</span></div>
+   <div class="rgb"><span>${E(r.root)} win: <b>${pctTxt(r.hi)}</b></span><span>${E(r.over)} win: ${pctTxt(r.lo)}</span><span class="note">${E(shortWhen(r.g))}</span></div></li>`;
+ const conf=TORD.filter(x=>P.teams[x].conf===t.conf).sort((a,b)=>(P.teams[a].seed_now||99)-(P.teams[b].seed_now||99)||P.teams[b].po-P.teams[a].po);
+ const path=t.path&&sk!=='hunt'||t.path&&t.po<.1?t.path:null;
+ const sd=t.seeds||[];
+ return `<div class="tmh" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}">
+   <div class="tmt"><b>${T}</b><span>${rec} · ${ordinal(t.drank_now)} in ${E(t.div)}</span><span>If the season ended today: <b>${now}</b></span></div>
+   <button class="chg" data-chg aria-label="Change team">Change</button></div>
+  <div class="st2 ${sk}">${E(st)}${t.ediv&&!t.epo?' · <span>out of the division race</span>':''}</div>
+  <div class="odds"><div><small>Playoffs</small><b>${t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)}</b></div><div><small>Win division</small><b>${t.cdiv?'✓':t.ediv?'—':pctTxt(t.dv)}</b></div><div><small>#1 seed</small><b>${t.c1?'✓':pctTxt(t.s1)}</b></div></div>
+  ${t.cpo||t.epo?'':`<div class="sdist" aria-label="Chance of each seed">${(()=>{const v=[...sd,1-t.po],mx=Math.max(...v,.01);return v.map((x,j)=>`<div class="${j===7?'out':''}"><span>${x>=.005?Math.round(x*100)+'%':''}</span><i style="height:${x>0?Math.max(2,Math.round(x/mx*56)):0}px"></i><small>${j===7?'Out':'#'+(j+1)}</small></div>`).join('')})()}</div><p class="note" style="margin:2px 0 0;text-align:center;font-size:12px">Chance of each playoff seed</p>`}
+  ${path?`<section class="path"><h3>How ${T} gets in</h3>${path.found?`<p>Win out${path.must.length?`, and these have to happen this week: <b>${path.must.map(E).join(', ')}</b>`:''}${path.helps.length?`. Biggest help this week: <b>${path.helps.map(x=>E(x)+' wins').join(', ')}</b>`:''}.</p><p class="note">It's still mathematically possible. It just needs a lot to go right.</p>`:`<p>No path found in our simulations, but ${T} isn't mathematically eliminated yet.</p>`}</section>`:''}
+  <div class="rgh"><h2>Week ${P.week} rooting guide</h2><div class="chips" role="group" aria-label="Rooting guide for"><button data-rg="po" aria-pressed="${RG!=='dv'}">Playoffs</button><button data-rg="dv" aria-pressed="${RG==='dv'}">Division</button></div></div>
+  ${t.cpo&&RG!=='dv'||t.epo?`<p class="note">${t.epo?`${T} is out, so this week's games don't change anything for them.`:`${T} is already in. Switch to Division to see what still matters.`}</p>`:`
+  ${early?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet. These matter most:</p>`:''}
+  <ul class="rgl">${own.map(gr).join('')}${(early?rest.slice(0,3):big).map(gr).join('')}</ul>
+  ${small.length&&!early?`<details class="sec" data-sec="dm"><summary><span class="sx" aria-hidden="true">+</span><b>Doesn't matter much</b><small class="note">${small.length} game${small.length>1?'s':''}</small></summary><div class="sb"><p class="note" style="margin:0">${small.map(r=>E(r.g.a+' @ '+r.g.h)).join(' · ')}</p></div></details>`:''}`}
+  <button class="sharebtn" data-share>Share ${T}'s rooting guide</button>
+  <details class="sec" data-sec="conf"><summary><span class="sx" aria-hidden="true">+</span><b>${t.conf} playoff picture</b><small class="note">seed today · odds</small></summary><div class="sb">
+   <table class="ls ppt"><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Playoffs</th><th class="n">Division</th></tr></thead><tbody>
+   ${conf.map(x=>{const y=P.teams[x];return `<tr class="${x===T?'me':''}${y.seed_now===7?' cut':''}"><td>${y.seed_now||''}</td><td>${badge(x,1)} ${x}</td><td class="n">${y.w}–${y.l}${y.tie?'–'+y.tie:''}</td><td class="n">${y.cpo?'IN':y.epo?'OUT':pctTxt(y.po)}</td><td class="n">${y.cdiv?'✓':y.ediv?'—':pctTxt(y.dv)}</td></tr>`}).join('')}</tbody></table></div></details>
+  <p class="note">Odds from ${(P.nsim||0).toLocaleString()} simulated seasons using Vegas lines and the NFL's tiebreakers. "Clinched" and "Eliminated" only appear once they're mathematically certain. Updated ${E(new Date(P.updated).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}))}.</p>`;
+}
+function shortWhen(g){if(!g.d)return '';const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+function bindTeam(){
+ document.querySelectorAll('[data-myt]').forEach(b=>b.onclick=()=>{MYT=b.dataset.myt;try{localStorage.setItem('gc.team',MYT)}catch(e){};render();scrollTo(0,0)});
+ const ch=document.querySelector('[data-chg]');if(ch)ch.onclick=()=>{MYT=null;render();scrollTo(0,0)};
+ document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{RG=b.dataset.rg;try{localStorage.setItem('gc.rg',RG)}catch(e){};const y=scrollY;render();scrollTo(0,y)});
+ document.querySelectorAll('details.sec').forEach(d=>d.ontoggle=()=>{const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});
+ const sb=document.querySelector('[data-share]');if(sb)sb.onclick=()=>shareGuide(MYT);
+}
+// ---- share image (1080x1350, the portrait size Instagram, X and Facebook all show in full)
+async function shareGuide(T){
+ const P=L.D.po,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],W=1080,H=1350;
+ try{await document.fonts.ready}catch(e){}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const F=(w,s,f)=>`${w} ${s}px ${f==='n'?'"Archivo Narrow","Arial Narrow"':'Archivo,Arial'},sans-serif`;
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+ x.fillStyle='#101318';x.fillRect(0,0,W,H);
+ // team band
+ x.fillStyle=c[0];x.fillRect(0,0,W,300);x.fillStyle=c[1];x.fillRect(0,300,W,14);
+ x.fillStyle=c[2];x.font=F(700,46,'n');x.fillText(`WEEK ${P.week} ROOTING GUIDE`,70,96);
+ x.font=F(700,170,'n');x.fillText(T,64,262);
+ const tw=x.measureText(T).width;x.font=F(600,40,'a');
+ x.fillText(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,64+tw+36,178);
+ const [,st]=teamStatus(t);x.font=F(600,32,'a');x.globalAlpha=.85;x.fillText(st,64+tw+36,228);x.globalAlpha=1;
+ // odds strip
+ const od=[['PLAYOFFS',t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)],['DIVISION',t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)],['#1 SEED',t.c1?'YES':pctTxt(t.s1)]];
+ od.forEach(([k,v],j)=>{const X=70+j*320;x.fillStyle='#9aa3ad';x.font=F(600,26,'a');x.fillText(k,X,382);x.fillStyle='#fff';x.font=F(700,84,'n');x.fillText(v,X,468)});
+ // rows
+ const longshot=t.po<.01&&t.path&&t.path.found,all=guideRows(P,T);
+ const rows=longshot?all.filter(r=>r.mine||[...t.path.must,...t.path.helps].includes(r.root)||[...t.path.must,...t.path.helps].includes(r.over)).map(r=>{if(!r.mine&&[...t.path.must,...t.path.helps].includes(r.over)){const z=r.root;r.root=r.over;r.over=z}return r}).slice(0,5)
+   :all.filter(r=>r.mine||r.sw>=.01).slice(0,5);
+ let y=548;x.fillStyle='#ff8a1f';x.font=F(700,30,'a');x.fillText(t.epo?`${T} IS OUT. SPOILER WATCH:`:t.cpo&&RG!=='dv'?'ALREADY IN. ENJOY THE SHOW:':'ROOT FOR',70,y);y+=26;
+ if(!rows.length){x.fillStyle='#9aa3ad';x.font=F(400,32,'a');x.fillText('No game moves the needle much this week.',70,y+60)}
+ rows.forEach(r=>{const rc=L.TEAMC[r.root]||['#444','#888','#fff'];
+  rr(70,y,W-140,104,18);x.fillStyle=r.mine?'#2a2f38':'#1c2028';x.fill();
+  rr(94,y+18,140,68,12);x.fillStyle=rc[0];x.fill();x.fillStyle=rc[2];x.font=F(700,44,'n');x.textAlign='center';x.fillText(r.root,164,y+68);x.textAlign='left';
+  x.fillStyle='#fff';x.font=F(700,40,'n');x.fillText(`over ${r.over}`,260,y+56);
+  x.fillStyle='#9aa3ad';x.font=F(400,25,'a');x.fillText(r.mine?'their own game':shortWhen(r.g),260,y+88);
+  x.textAlign='right';x.fillStyle='#7ee2a2';x.font=F(700,46,'n');x.fillText(longshot?(r.mine||t.path.must.includes(r.root)?'MUST WIN':'HELPS'):`${pctTxt(r.lo)} → ${pctTxt(r.hi)}`,W-96,y+64);x.textAlign='left';
+  y+=118});
+ const wrap=(txt,X,Y,maxW,lh)=>{const ws=txt.split(' ');let line='';ws.forEach(w=>{const tl=line?line+' '+w:w;if(x.measureText(tl).width>maxW&&line){x.fillText(line,X,Y);Y+=lh;line=w}else line=tl});if(line)x.fillText(line,X,Y);return Y+lh};
+ y+=30;const p=t.path;
+ if(p&&p.found&&!t.cpo&&!t.epo&&!longshot&&y<H-330){x.fillStyle='#ff8a1f';x.font=F(700,30,'a');x.fillText(`HOW ${T} GETS IN`,70,y+10);x.fillStyle='#fff';x.font=F(600,34,'a');
+  y=wrap(`Win out${p.must.length?', plus '+p.must.join(', '):''}${p.helps.length?'. Big help: '+p.helps.join(', ')+' win':''}.`,70,y+58,W-140,46)}
+ else if(longshot&&y<H-260){x.fillStyle='#9aa3ad';x.font=F(400,30,'a');wrap(`And ${T} has to win out. Still mathematically alive!`,70,y+20,W-140,42)}
+ else if(rows.length&&rows.length<5&&y<H-260){x.fillStyle='#9aa3ad';x.font=F(400,30,'a');wrap(`Every other game this week moves ${T}'s odds by less than 1%.`,70,y+20,W-140,42)}
+ // watermark footer
+ x.fillStyle='#1c2028';x.fillRect(0,H-150,W,150);x.fillStyle='#ff8a1f';x.fillRect(0,H-150,W,6);
+ x.font=F(700,64,'n');x.fillStyle='#fff';x.fillText('Gut',70,H-60);const gw=x.measureText('Gut ').width;x.fillStyle='#ff8a1f';x.fillText('Check',70+gw,H-60);
+ x.textAlign='right';x.fillStyle='#fff';x.font=F(600,30,'a');x.fillText(SHARE.play?'Free on Google Play':'Free rooting guide for your team',W-70,H-86);
+ x.fillStyle='#9aa3ad';x.font=F(400,26,'a');x.fillText(SHARE.play?'Search “Gut Check”':SHARE.url,W-70,H-46);x.textAlign='left';
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+ const file=new File([blob],`${T}-week-${P.week}-rooting-guide.png`,{type:'image/png'});
+ const text=`${T} week ${P.week} rooting guide. Get yours: ${SHARE.play||SHARE.full}`;
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+ toast('Image saved. Post it anywhere.');setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+
 let LAB=false;try{LAB=localStorage.getItem('gc.lab')==='1'}catch(e){}
-function renderTabs(){const t=[['gut','Gut Instincts'],['record','My Record'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px;margin-right:4px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings']];
+function renderTabs(){const t=[['gut','Gut Instincts'],['record','My Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="sr">Settings</span>']];
  if(!t.some(x=>x[0]===view))view='gut';
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${n}</button>`).join('');}
 
 function render(){
  renderTabs();
  const m=$('#main');
- if(view==='build'){m.innerHTML=build();bindBuild()}else if(view==='gut'){m.innerHTML=gut();bindGut()}else if(view==='picks'){m.innerHTML=picksView();bindPicks()}else if(view==='settings'){m.innerHTML=settingsView();bindSettings()}else if(view==='record'){m.innerHTML=recordView();bindRecord()}else{m.innerHTML=board();bindBoard()}
+ if(view==='build'){m.innerHTML=build();bindBuild()}else if(view==='gut'){m.innerHTML=gut();bindGut()}else if(view==='picks'){m.innerHTML=picksView();bindPicks()}else if(view==='settings'){m.innerHTML=settingsView();bindSettings()}else if(view==='record'){m.innerHTML=recordView();bindRecord()}else if(view==='team'){m.innerHTML=teamView();bindTeam()}else{m.innerHTML=board();bindBoard()}
 }
 const PALS=[['stadium','Stadium','#15171c','#2c323d','#ff8a1f'],['concrete','Concrete','#c5c9ce','#f7f8f9','#d0141c'],['contrast','High contrast','#000000','#ffffff','#ffe600'],['chalk','Chalkboard','#111614','#2a3630','#ffd84a'],['turf','Turf','#0e3a22','#1a5c37','#ffffff'],['day','Day game','#eceff3','#ffffff','#0b5cd6']];
 const setPal=v=>{if(!PALS.some(p=>p[0]===v))v='stadium';document.documentElement.dataset.pal=v;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{localStorage.setItem('gc.pal',v)}catch(e){}};
