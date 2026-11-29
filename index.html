@@ -386,12 +386,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='32c8e819ea';
+<script>window.GC_BUILD='fed40ea733';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=32c8e819ea"></script>
+<script src="core.js?v=fed40ea733"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1001,9 +1001,17 @@ async function drawShare(T,style,size){
  const txt=(s,X,Y,font,col,al)=>{x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left'};
  const fit=(s,maxW,w,sz,f)=>{x.font=F(w,sz,f);while(x.measureText(s).width>maxW&&sz>20){sz-=2;x.font=F(w,sz,f)}return sz};
  const G=goalsFor(P,T),goal=G.cur,road=style==='road'&&goal,N=nick(T).toUpperCase();
- const items=road?(()=>{const a=seasonItems(P,T,goal),mx=story?8:6,done=a.filter(i=>i.st!=='todo').sort((p,q)=>q.imp-p.imp).slice(0,2),own=a.filter(i=>i.mine&&i.st==='todo'),out=done.map(i=>({...i,sub:`Week ${i.wk} · ${i.sub}`}));
-   if(own.length)out.push({w:T,l:own[0].l,mine:true,st:'todo',line:own.length>1?`${nick(T)} win their last ${own.length}`:`${nick(T)} beat ${nick(own[0].l)}`,sub:own.length>1?own.map(i=>(i.l)).join(' · '):`Week ${own[0].wk} · ${own[0].sub}`});
-   a.filter(i=>!i.mine&&i.st==='todo').sort((p,q)=>q.imp-p.imp).slice(0,Math.max(0,mx-out.length)).sort((p,q)=>p.wk-q.wk).forEach(i=>out.push({...i,sub:`Week ${i.wk} · ${i.sub}`}));return out})():shareItems(P,T,story?6:4);
+ const items=road?(()=>{const a=seasonItems(P,T,goal),mx=story?8:6,done=a.filter(i=>i.st!=='todo').sort((p,q)=>q.imp-p.imp),own=a.filter(i=>i.mine&&i.st==='todo'),out=done.map(i=>({...i,sub:`Week ${i.wk} · ${i.sub}`,tag:`WK ${i.wk}`}));
+   if(own.length)out.push({w:T,l:own[0].l,mine:true,st:'todo',line:own.length>1?`${nick(T)} win their last ${own.length}`:`${nick(T)} beat ${nick(own[0].l)}`,sub:own.length>1?own.map(i=>(i.l)).join(' · '):`Week ${own[0].wk} · ${own[0].sub}`,tag:own.length>1?'':`WK ${own[0].wk}`,keepSub:own.length>1});
+   const help=a.filter(i=>!i.mine&&i.st==='todo'),byL={};help.forEach(i=>{(byL[i.l]=byL[i.l]||[]).push(i)});
+   const need=((t.road||{})[goal]||{}).need||[],grp=[];
+   Object.entries(byL).forEach(([L2,gs])=>{gs.sort((p,q)=>p.wk-q.wk);const imp=gs.reduce((z,i)=>z+i.imp,0);
+    if(gs.length===1){const i=gs[0];grp.push({...i,sub:`Week ${i.wk} · ${i.sub}`,tag:`WK ${i.wk}`,imp});return}
+    const nd=need.find(c=>c.k==='loses'&&c.tm===L2),n=nd?nd.n:null;
+    grp.push({w:gs[0].w,l:L2,mine:false,st:'todo',imp,wk:gs[0].wk,keepSub:true,tag:'',
+     line:n&&n<gs.length?`${nick(L2)} lose ${n}+ of these ${gs.length}`:n?`${nick(L2)} lose all ${gs.length}`:`${nick(L2)} lose (each one helps)`,
+     sub:'vs '+gs.map(i=>`${i.w} wk${i.wk}`).join(' · ')})});
+   grp.sort((p,q)=>q.imp-p.imp).slice(0,Math.max(0,(story?12:9)-out.length)).forEach(i=>out.push(i));return out})():shareItems(P,T,story?6:4);
  const anyDone=items.some(i=>i.st!=='todo'),allDone=items.length&&items.every(i=>i.st!=='todo');
  const tick=(X,Y,s,st)=>{rr(X,Y,s,s,12);
   x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.9)';x.stroke();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
@@ -1036,13 +1044,24 @@ async function drawShare(T,style,size){
   if(why){x.globalAlpha=.9;x.font=F(road?600:500,story?34:30,'a');x.fillStyle=ink;const ws=why.split(' ');let ln='',n=0;y+=story?56:46;
    for(const w of ws){const tl=ln?ln+' '+w:w;if(x.measureText(tl).width>W-140&&ln){x.fillText(ln,68,y);y+=story?44:38;ln=w;if(++n>=2){ln+='…';break}}else ln=tl}if(ln)x.fillText(ln,68,y);x.globalAlpha=1}
   y+=story?60:40;
-  const statH=story?190:130,rowH=items.length?Math.max(road?84:116,Math.min(story?280:165,(FY-statH-y)/items.length)):116,k=Math.min(rowH/124,story?1.75:1.3);
+  const statH=story?190:130,ownX=road?items.filter(i=>i.keepSub).length:0,rowH=items.length?Math.max(road?50:116,Math.min(story?280:165,(FY-statH-y)/(items.length+ownX*.42))):116,k=Math.min(rowH/124,story?1.75:1.3);
   const s2=Math.round(68*k),bs0=Math.round(56*k);
   const box=(X,Y,st)=>{if(st!=='todo')return tick(X,Y,s2,st);rr(X,Y,s2,s2,12);x.lineWidth=7;x.strokeStyle=ink;x.stroke()};
-  items.forEach(it=>{box(68,y,it.st);
+  const compact=road&&rowH<108;
+  items.forEach(it=>{
+   if(compact){const extra=it.keepSub?Math.round(rowH*.42):0,bx=Math.round(Math.min(56,rowH*.62)),fs=Math.round(Math.min(52,rowH*.58));
+    const tick2=(X,Y,st)=>{if(st!=='todo'){tick(X,Y,bx,st);return}rr(X,Y,bx,bx,10);x.lineWidth=6;x.strokeStyle=ink;x.stroke()};
+    tick2(68,y+(rowH-bx)/2-4,it.st);
+    const tg=it.tag||'';x.font=F(700,Math.round(fs*.55),'a');const tw=tg?x.measureText(tg).width+20:0;
+    if(tg){x.globalAlpha=.75;txt(tg,W-66,y+rowH/2+fs*.2,F(700,Math.round(fs*.55),'a'),acc,'right');x.globalAlpha=1}
+    const line=it.line||`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-bx-34-tw,700,fs,'n');
+    x.globalAlpha=it.st==='no'?.55:1;txt(line,68+bx+26,y+rowH/2+bs*.34,F(700,bs,'n'),ink);x.globalAlpha=1;
+    if(extra){x.globalAlpha=.8;const ss=fit(it.sub,W-128-bx-30,400,Math.round(fs*.5),'a');txt(it.sub,68+bx+28,y+rowH/2+bs*.34+Math.round(fs*.62),F(400,ss,'a'),ink);x.globalAlpha=1}
+    y+=rowH+extra;return}
+   box(68,y,it.st);
    const line=it.line||`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-s2-40,700,bs0,'n');
    x.globalAlpha=it.st==='no'?.55:1;txt(line,68+s2+34,y+s2*.66,F(700,bs,'n'),ink);
-   x.globalAlpha=it.st==='no'?.5:.8;txt(it.sub,68+s2+36,y+s2*.66+Math.round(40*k),F(400,Math.round(26*Math.min(k,1.4)),'a'),ink);x.globalAlpha=1;
+   x.globalAlpha=it.st==='no'?.5:.8;txt(it.sub,68+s2+36,y+s2*.66+Math.round(40*k),F(400,fit(it.sub,W-128-s2-40,400,Math.round(26*Math.min(k,1.4)),'a'),'a'),ink);x.globalAlpha=1;
    y+=rowH});
   if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),ink);y+=90}
   y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);
