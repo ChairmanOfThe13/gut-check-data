@@ -294,9 +294,14 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ppt .pk{background:none;border:0;min-height:36px;padding:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px;text-align:left}.ppt .pk small{color:var(--mute);font-weight:400}
 .pmode{margin:6px 0 2px}.vs2.solo{grid-template-columns:minmax(0,220px);justify-content:center}.vs2.solo .vl{text-align:center;margin-left:0}
 .qpb>span:last-child{font:700 15px Archivo,sans-serif}.qpass{width:100%;margin-top:10px;min-height:48px;background:transparent;border-color:var(--passc);color:var(--passc);font-weight:700}
-.pkr{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pkr button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 12px;border-radius:12px}
-.pkr button[aria-pressed=true]{border-color:var(--yel)}.pkr b{display:block;font:700 17px "Archivo Narrow",sans-serif}.pkr small{color:var(--mute);font-size:13px;font-weight:400}
+.pkr{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pkr li>button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 12px;border-radius:12px}
+.pkr li>button[aria-pressed=true]{border-color:var(--yel)}.pkr b{display:block;font:700 17px "Archivo Narrow",sans-serif}.pkr small{color:var(--mute);font-size:13px;font-weight:400}
 .pkn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--mute);font-weight:800}.pkr button[aria-pressed=true] .pkn{background:var(--yel);border:0;color:var(--on)}
+.pkh{margin:10px 0 6px;font:700 13px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--yel)}.pkh .note{text-transform:none;letter-spacing:0;font-weight:400}
+.pks li{touch-action:none;user-select:none;-webkit-user-select:none}.pks li.drag{position:relative;z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.5);border-radius:12px}
+.pkrow{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 8px 6px 10px;border:1px solid var(--yel);border-radius:12px;background:var(--bg2);cursor:grab}
+.pks li.drag .pkrow{cursor:grabbing}.pkd{font-size:22px;color:var(--mute);line-height:1}.pkt{flex:1;min-width:0}.pks .pkn{background:var(--yel);border:0;color:var(--on)}
+.pkmv{display:flex;flex-direction:column;gap:2px}.pkmv button{min-height:24px;width:34px;padding:0;font-size:11px;line-height:1}.pkrm{min-height:40px;width:36px;padding:0}
 .pkx{display:flex;justify-content:flex-end;margin-top:8px}.pkx button{min-height:40px;font-size:14px}
 .shs{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -390,12 +395,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='cb3331b91e';
+<script>window.GC_BUILD='fccc3b3e70';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=cb3331b91e"></script>
+<script src="core.js?v=fccc3b3e70"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1176,14 +1181,39 @@ async function sharePicks(w){
  let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
  sh.onclick=e=>{if(e.target===sh)sh.remove()};
  const paint=async()=>{
-  if(step==='rank'){const ord=items;
+  if(step==='rank'){const byId=id=>items.find(i=>i.g.id===id),sub=i=>`${i.home?'vs':'at'} ${E(nick(i.opp))} · ${E(shortWhen(i.g))} · ${i.u}u${i.res?` · ${i.res==='W'?'won':i.res==='L'?'lost':'push'}`:''}`;
+   const rest=items.filter(i=>!sel.includes(i.g.id)),y0=(sh.querySelector('.shp')||{}).scrollTop||0;
    sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share my picks"><div class="shh"><b>Rank your week ${w} picks</b><button data-shx aria-label="Close">✕</button></div>
-   <p class="note" style="margin:0 0 8px">Tap your most confident pick first, then the next. Tap again to remove. Share as many as you like, up to ${PK_MAX}.</p>
-   <ol class="pkr">${ord.map(i=>{const n=sel.indexOf(i.g.id)+1;return `<li><button data-pk="${E(i.g.id)}" aria-pressed="${n>0}"><span class="pkn">${n||''}</span><span><b>${E(i.line)}</b><small>${i.home?'vs':'at'} ${E(nick(i.opp))} · ${E(shortWhen(i.g))} · ${i.u}u${i.res?` · ${i.res==='W'?'won':i.res==='L'?'lost':'push'}`:''}</small></span></button></li>`}).join('')}</ol>
-   <div class="pkx"><button data-pka>${sel.length?'Clear':'Tap all by bet size'}</button></div>
-   <button class="sharebtn" data-pkgo ${sel.length?'':'disabled'}>${sel.length?`Share my ${sel.length===1?'top pick':'top '+sel.length}`:'Tap your picks in order'}</button></div>`;
+   ${sel.length?`<p class="pkh">Your ranking <span class="note">· drag ≡ to reorder</span></p>
+   <ol class="pkr pks">${sel.map((id,j)=>{const i=byId(id);return `<li data-id="${E(id)}"><div class="pkrow"><span class="pkd" aria-hidden="true">≡</span><span class="pkn">${j+1}</span><span class="pkt"><b>${E(i.line)}</b><small>${sub(i)}</small></span>
+    <span class="pkmv"><button data-mv="-1" aria-label="${E('Move '+i.line+' up')}" ${j?'':'disabled'}>▲</button><button data-mv="1" aria-label="${E('Move '+i.line+' down')}" ${j<sel.length-1?'':'disabled'}>▼</button></span><button class="pkrm" data-rm aria-label="${E('Remove '+i.line)}">✕</button></div></li>`}).join('')}</ol>`:''}
+   ${rest.length?`<p class="pkh">${sel.length?'Tap to add':'Tap your picks to rank them, most confident first'} <span class="note">· up to ${PK_MAX}</span></p>
+   <ol class="pkr">${rest.map(i=>`<li><button data-pk="${E(i.g.id)}" aria-pressed="false"><span class="pkn">+</span><span><b>${E(i.line)}</b><small>${sub(i)}</small></span></button></li>`).join('')}</ol>`:''}
+   <div class="pkx"><button data-pka>${sel.length?'Clear':'Add all by bet size'}</button></div>
+   <button class="sharebtn" data-pkgo ${sel.length?'':'disabled'}>${sel.length?`Share my ${sel.length===1?'top pick':'top '+sel.length}`:'Tap your picks to rank them'}</button></div>`;
+   const shp=sh.querySelector('.shp');shp.scrollTop=y0;
    sh.querySelector('[data-shx]').onclick=()=>sh.remove();
-   sh.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const id=b.dataset.pk,k=sel.indexOf(id);if(k>=0)sel.splice(k,1);else if(sel.length>=PK_MAX)return toast(`Up to ${PK_MAX} picks`);else sel.push(id);paint()});
+   sh.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{if(sel.length>=PK_MAX)return toast(`Up to ${PK_MAX} picks`);sel.push(b.dataset.pk);paint()});
+   const list=sh.querySelector('.pks');
+   if(list){list.querySelectorAll('li').forEach(li=>{const id=li.dataset.id;
+     li.querySelector('[data-rm]').onclick=()=>{sel=sel.filter(x=>x!==id);paint()};
+     li.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const k=sel.indexOf(id),j=k+ +b.dataset.mv;if(j<0||j>=sel.length)return;[sel[k],sel[j]]=[sel[j],sel[k]];paint()})});
+    // drag: press anywhere on a row except its buttons, move up/down, rows shift live; let go to drop
+    let drag=null;
+    list.addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(!li||e.target.closest('button'))return;e.preventDefault();
+     const r=li.getBoundingClientRect();drag={li,y:e.clientY,off:e.clientY-r.top,h:r.height,id:e.pointerId,moved:false};li.classList.add('drag');try{li.setPointerCapture(e.pointerId)}catch(err){}});
+    list.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const dy=e.clientY-drag.y;if(Math.abs(dy)>4)drag.moved=true;
+     drag.li.style.transform=`translateY(${dy}px)`;
+     const lis=[...list.children],k=lis.indexOf(drag.li),mid=e.clientY-drag.off+drag.h/2;
+     const prev=lis[k-1],next=lis[k+1];
+     const swap=(other,before)=>{const top0=drag.li.getBoundingClientRect().top-dy;list.insertBefore(drag.li,before?other:other.nextSibling);const top1=drag.li.getBoundingClientRect().top-dy;drag.y+=top1-top0;drag.li.style.transform=`translateY(${e.clientY-drag.y}px)`;
+      [...list.children].forEach((x,j)=>{const n=x.querySelector('.pkn');if(n)n.textContent=j+1})};
+     if(prev){const pr=prev.getBoundingClientRect();if(mid<pr.top+pr.height/2)swap(prev,true)}
+     if(next){const nr=next.getBoundingClientRect();if(mid>nr.top+nr.height/2)swap(next,false)}
+     const sr=shp.getBoundingClientRect();if(e.clientY<sr.top+40)shp.scrollTop-=8;else if(e.clientY>sr.bottom-40)shp.scrollTop+=8});
+    const end=e=>{if(!drag||e.pointerId!==drag.id)return;const moved=drag.moved;drag.li.classList.remove('drag');drag.li.style.transform='';drag=null;
+     const ord=[...list.children].map(x=>x.dataset.id);if(moved&&ord.join()!==sel.join()){sel=ord;paint()}};
+    list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end)}
    sh.querySelector('[data-pka]').onclick=()=>{sel=sel.length?[]:pickDefault(items).slice(0,PK_MAX);paint()};
    sh.querySelector('[data-pkgo]').onclick=()=>{L.store.setTop(w,sel);step='img';paint()};return}
   sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share my picks"><div class="shh"><button data-pkb aria-label="Back to ranking">‹</button><b>Share my picks</b><button data-shx aria-label="Close">✕</button></div>
