@@ -395,12 +395,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='fccc3b3e70';
+<script>window.GC_BUILD='fa029215e5';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=fccc3b3e70"></script>
+<script src="core.js?v=fa029215e5"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1110,7 +1110,7 @@ async function shareGuide(T,kind){if(kind)SHST=kind;
  await paint();
 }
 
-// ---- picks of the week: rank your locked live picks (tap in order), share the top N in your team's colors; footballs fill in ✓/✕ as games finish
+// ---- picks of the week: rank your locked live picks, share the top N in Gut Check's own colors (not team colors; the rooting guide keeps those); footballs fill in ✓/✕ as games finish
 const PK_MAX=8;
 function pickItems(w){const gut=L.store.gut();
  return L.weekGames(w).map(g=>{const v=gut.picks[g.id];if(!v||v.mode!=='live'||!L.isLk(gut,g,v))return null;const side=L.betSide(g,v);if(!side)return null;
@@ -1118,7 +1118,7 @@ function pickItems(w){const gut=L.store.gut();
   return {g,v,side,opp:L.other(g,side),home:side===g.h,line:`${nick(side)} ${L.sg(sp)}`,u:v.u||1,res}}).filter(Boolean)}
 function pickDefault(items){return [...items].sort((a,b)=>b.u-a.u||(a.g.d+a.g.t).localeCompare(b.g.d+b.g.t)).map(i=>i.g.id)}
 async function drawPicks(w,ids,size){
- const T=MYT&&L.TEAMC[MYT]?MYT:null,c=T?L.TEAMC[T]:['#1c2028','#ff8a1f','#ffffff'],W=1080,story=size==='story',H=story?1920:1350;
+ const T=null,c=['#1c2028','#ff8a1f','#ffffff'],W=1080,story=size==='story',H=story?1920:1350;
  try{await document.fonts.ready}catch(e){}
  let icon=null;try{icon=new Image();icon.src='icon-192.png';await icon.decode()}catch(e){icon=null}
  const all=pickItems(w),items=ids.map(id=>all.find(i=>i.g.id===id)).filter(Boolean);
@@ -1164,7 +1164,7 @@ async function drawPicks(w,ids,size){
  const me=L.store.gut(),sr=L.betRecord(me,{mode:'live'}),rk=L.rank(me,'live');
  const stat=done?`This week: ${L.rec(wr)} · Overall ${L.rec(sr)}`:sr.n?`Against the spread: ${L.rec(sr)}${rk.name!=='Rookie'?' · '+rk.name:''}`:'Set your own line, blind';
  y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);x.fillStyle=acc===ink?'rgba(0,0,0,.28)':acc;x.fill();
- txt(stat,W/2,y+sh*.66,F(700,fit(stat,W-180,700,story?54:46,'n'),'n'),acc===ink?ink:(lum(acc)>.45?'#111':'#fff'),'center');
+ txt(stat,W/2,y+sh*.66,F(700,fit(stat,W-180,700,story?54:46,'n'),'n'),'#111','center');
  x.fillStyle='#111';x.fillRect(0,FY,W,footH);let fx=64;const iy=FY+(footH-92)/2;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
  const by=FY+footH/2+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ff8a1f');
  txt(SHARE.play?'Free on Google Play':'Set your own line, blind · free',W-64,by-30,F(700,28,'a'),'#fff','right');
@@ -1174,7 +1174,7 @@ window.GC_drawPicks=drawPicks;
 function picksText(w,ids){const all=pickItems(w),it=ids.map(id=>all.find(i=>i.g.id===id)).filter(Boolean),done=it.length&&it.every(i=>i.res);
  const wr={w:0,l:0,p:0};it.forEach(i=>{if(i.res==='W')wr.w++;else if(i.res==='L')wr.l++;else if(i.res==='P')wr.p++});
  const head=done?`Went ${L.rec(wr)} with my week ${w} ${it.length===1?'top pick':'top '+it.length}.`:`My week ${w} ${it.length===1?'top pick':'top '+it.length}: ${it.map(i=>i.line).join(', ')}.`;
- return `${head} Set your own line before you see Vegas: ${SHARE.play||SHARE.full} ${MYT&&TAGS[MYT]?TAGS[MYT]:''}`.replace(/\s+/g,' ').trim()}
+ return `${head} Set your own line before you see Vegas: ${SHARE.play||SHARE.full}`.replace(/\s+/g,' ').trim()}
 async function sharePicks(w){
  const items=pickItems(w);if(!items.length)return toast('Lock a pick first');
  let sel=L.store.getTop(w).filter(id=>items.some(i=>i.g.id===id)),step='rank',size='post';
@@ -1219,7 +1219,7 @@ async function sharePicks(w){
   sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share my picks"><div class="shh"><button data-pkb aria-label="Back to ranking">‹</button><b>Share my picks</b><button data-shx aria-label="Close">✕</button></div>
    <div class="shimg"><p class="note">Drawing…</p></div>
    <div class="segc" role="group" aria-label="Size"><button data-ssz="post" aria-pressed="${size==='post'}">Post size</button><button data-ssz="story" aria-pressed="${size==='story'}">Story size</button></div>
-   <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">${MYT?'':'Pick your team on My Team to use its colors. '}After the games, share again and each football shows ✓ or ✕.</p></div>`;
+   <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">After the games, share again and each football shows ✓ or ✕.</p></div>`;
   sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.querySelector('[data-pkb]').onclick=()=>{step='rank';paint()};
   sh.querySelectorAll('[data-ssz]').forEach(b=>b.onclick=()=>{size=b.dataset.ssz;paint()});
   const cv=await drawPicks(w,sel,size);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const u=URL.createObjectURL(blob);
