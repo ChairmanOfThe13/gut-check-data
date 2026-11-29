@@ -373,6 +373,8 @@
       nv.bestB = b ? { side, k: b.k, t: b.t, pt: b.pt, pr: b.pr } : null;
       gs.picks = { ...gs.picks, [gid]: nv }; this.save();
     },
+    setTop(week, ids) { const g = this.state.gut; g.top = { ...(g.top || {}), [L.D.season + '-' + week]: [...ids] }; this.save(); },
+    getTop(week) { return ((this.state.gut.top || {})[L.D.season + '-' + week]) || []; },
     isLocked(week) { return !!(this.state.gut.locked && this.state.gut.locked[L.D.season + '-' + week]); },
     setBooks(arr) { this.state.books = arr && arr.length ? [...arr] : null; this.save(); },
     isSubmitted(week) { return !!this.state.gut.submitted[L.D.season + '-' + week]; },
