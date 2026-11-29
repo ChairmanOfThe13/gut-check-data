@@ -294,17 +294,21 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ppt .pk{background:none;border:0;min-height:36px;padding:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px;text-align:left}.ppt .pk small{color:var(--mute);font-weight:400}
 .pmode{margin:6px 0 2px}.vs2.solo{grid-template-columns:minmax(0,220px);justify-content:center}.vs2.solo .vl{text-align:center;margin-left:0}
 .qpb>span:last-child{font:700 15px Archivo,sans-serif}.qpass{width:100%;margin-top:10px;min-height:48px;background:transparent;border-color:var(--passc);color:var(--passc);font-weight:700}
+.shs{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.shh b{font:700 18px "Archivo Narrow",sans-serif}.shh button{min-height:40px;width:40px;padding:0}
+.shimg{display:flex;justify-content:center;margin-bottom:10px}.shimg img{max-width:100%;max-height:52vh;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='647fb4839e';
+<script>window.GC_BUILD='a3a7d577fc';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=647fb4839e"></script>
+<script src="core.js?v=a3a7d577fc"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -804,92 +808,114 @@ function bindTeam(){
  document.querySelectorAll('details.sec').forEach(d=>d.ontoggle=()=>{const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});
  const sb=document.querySelector('[data-share]');if(sb)sb.onclick=()=>shareGuide(CUR);
 }
-// ---- share image (1080x1350, the portrait size Instagram, X and Facebook all show in full)
+// ---- share image: Checklist (default) or Headline style; post 1080x1350 or story 1080x1920
+const TAGS={ARI:'#BirdGang',ATL:'#RiseUp',BAL:'#RavensFlock',BUF:'#BillsMafia',CAR:'#KeepPounding',CHI:'#DaBears',CIN:'#RuleTheJungle',CLE:'#DawgPound',DAL:'#CowboysNation',DEN:'#BroncosCountry',DET:'#OnePride',GB:'#GoPackGo',HOU:'#HTownMade',IND:'#ForTheShoe',JAX:'#DUUUVAL',KC:'#ChiefsKingdom',LV:'#RaiderNation',LAC:'#BoltUp',LA:'#RamsHouse',MIA:'#FinsUp',MIN:'#Skol',NE:'#ForeverNE',NO:'#WhoDat',NYG:'#TogetherBlue',NYJ:'#TakeFlight',PHI:'#FlyEaglesFly',PIT:'#HereWeGo',SF:'#FTTB',SEA:'#GoHawks',TB:'#GoBucs',TEN:'#TitanUp',WAS:'#HTTC'};
+const nick=t=>t==='SF'?'49ers':(NICK[t]||t).replace(/^./,c=>c.toUpperCase());
 function roadLine(t,T,goal){const r=t.road||{},g=r[goal]||{},nm={po:'it\'s in',dv:'it wins the division',s1:'it gets the #1 seed'}[goal];
  const done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1;if(done)return 'Clinched.';if(!r.remaining)return '';
  if(g.winout>=.995)return `Controls its own destiny: win out and ${nm}.`;
  if(g.need)return `Win out, and ${g.need.map(c=>condTxt(c,T)).join(', and ')}.`;
  if(g.helps&&g.winout>0)return `Needs help even if it wins out. Biggest help: ${condTxt(g.helps[0],T)}.`;return ''}
-async function shareGuide(T){
- const P=L.D.po,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],W=1080,H=1350;
+function shareItems(P,T,max){
+ const t=P.teams[T],goal=goalsFor(P,T).cur,i=TORD.indexOf(T),out=[];
+ const fin=g=>{const hw=g.win==='h';return `Final: ${hw?g.h:g.a} ${hw?g.hs:g.as_}, ${hw?g.a:g.h} ${hw?g.as_:g.hs}`};
+ (P.played||[]).forEach(g=>{const mine=g.h===T||g.a===T;let want,imp=0;
+  if(mine)want=T;else if(goal){const h=g[goal+'_h'][i],a=g[goal+'_a'][i];imp=Math.abs(h-a)/1000;if(imp<.01)return;want=h>=a?g.h:g.a}else return;
+  const won=g.win==='h'?g.h:g.win==='a'?g.a:null;
+  out.push({w:want,l:want===g.h?g.a:g.h,mine,imp:mine?9:imp,st:won===want?'yes':'no',sub:fin(g)})});
+ const longshot=goal==='po'&&t.po<.01&&t.path&&t.path.found,pick=longshot?[...t.path.must,...t.path.helps]:[];
+ (goal?guideRows(P,T,goal):P.games.filter(g=>g.h===T||g.a===T).map(g=>({g,mine:1,root:T,over:g.h===T?g.a:g.h,sw:1}))).forEach(r=>{
+  if(!r.mine){if(longshot){if(!pick.includes(r.root)&&!pick.includes(r.over))return;if(pick.includes(r.over)){const z=r.root;r.root=r.over;r.over=z}}else if(r.sw<.01)return}
+  out.push({w:r.mine?T:r.root,l:r.mine?(r.g.h===T?r.g.a:r.g.h):r.over,mine:!!r.mine,imp:r.mine?9:(longshot?1:r.sw),st:'todo',sub:shortWhen(r.g)})});
+ return out.sort((a,b)=>b.imp-a.imp).slice(0,max)}
+function goalStat(t,goal){
+ if(goal==='dv')return t.cdiv?'Division: clinched':`Division odds: ${pctTxt(t.dv)}`;
+ if(goal==='s1')return t.c1?'#1 seed: clinched':`#1 seed odds: ${pctTxt(t.s1)}`;
+ return t.cpo?'Playoffs: clinched':t.epo?'Out of the playoff race':`Playoff odds: ${pctTxt(t.po)}`}
+async function drawShare(T,style,size){
+ const P=L.D.po,t=P.teams[T],c=L.TEAMC[T]||['#333','#777','#fff'],W=1080,H=size==='story'?1920:1350,story=size==='story';
  try{await document.fonts.ready}catch(e){}
  let icon=null;try{icon=new Image();icon.src='icon-192.png';await icon.decode()}catch(e){icon=null}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const F=(w,s,f)=>`${w} ${s}px ${f==='n'?'"Archivo Narrow","Arial Narrow"':'Archivo,Arial'},sans-serif`;
  const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)};
  const txt=(s,X,Y,font,col,al)=>{x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left'};
- const wrap=(s,X,Y,maxW,lh,maxLines)=>{const ws=s.split(' ');let line='',n=0;for(const w of ws){const tl=line?line+' '+w:w;if(x.measureText(tl).width>maxW&&line){x.fillText(line,X,Y);Y+=lh;line=w;if(++n>=(maxLines||9)-1&&0)break}else line=tl}if(line)x.fillText(line,X,Y);return Y+lh};
- const G=goalsFor(P,T),goal=G.cur,longshot=goal==='po'&&t.po<.01&&t.path&&t.path.found;
- // background
- x.fillStyle='#0f1216';x.fillRect(0,0,W,H);
- // hero: team color, field lines like the app icon
- const hg=x.createLinearGradient(0,0,W,380);hg.addColorStop(0,c[0]);hg.addColorStop(1,'#000');x.fillStyle=c[0];x.fillRect(0,0,W,380);
- x.globalAlpha=.35;x.fillStyle=hg;x.fillRect(0,0,W,380);x.globalAlpha=.10;x.fillStyle='#fff';for(let X=120;X<W;X+=120)x.fillRect(X,0,5,380);x.globalAlpha=1;
- x.fillStyle=c[1];x.fillRect(0,380,W,12);
- const pill=`WEEK ${P.week} · ROOTING GUIDE`;x.font=F(700,28,'a');const pw=x.measureText(pill).width+48;
- rr(64,48,pw,54,27);x.globalAlpha=.22;x.fillStyle='#000';x.fill();x.globalAlpha=1;txt(pill,88,86,F(700,28,'a'),c[2]);
- txt(T,56,318,F(700,210,'n'),c[2]);x.font=F(700,210,'n');const tw=x.measureText(T).width;
- const rx=Math.max(56+tw+40,560);
- txt(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,rx,210,F(700,76,'n'),c[2]);
- txt(`${ordinal(t.drank_now)} in ${t.div}`,rx,258,F(600,30,'a'),c[2]);
- x.globalAlpha=.85;txt(teamStatus(t)[1],rx,300,F(400,28,'a'),c[2]);x.globalAlpha=1;
- // odds rings
- const rings=[['po','PLAYOFFS',t.cpo?1:t.epo?0:t.po,t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)],['dv','DIVISION',t.cdiv?1:t.ediv?0:t.dv,t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)],['s1','#1 SEED',t.c1?1:t.s1,t.c1?'YES':pctTxt(t.s1)]];
- rings.forEach(([k,lab,v,s],j)=>{const cx=200+j*340,cy=508,R=84,on=k===goal;
-  x.lineWidth=18;x.strokeStyle='#262b33';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
-  if(v>0){x.strokeStyle=on?'#ff8a1f':'#e9edf2';x.lineCap='round';x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.02,Math.min(1,v)));x.stroke();x.lineCap='butt'}
-  txt(s,cx,cy+20,F(700,s.length>3?54:60,'n'),'#fff','center');txt(lab,cx,cy+R+50,F(700,24,'a'),on?'#ff8a1f':'#9aa3ad','center')});
- // rows
- let y=712;
- const all=goal?guideRows(P,T,goal):[];
- const pick=[...(longshot?t.path.must.concat(t.path.helps):[])];
- const rows=longshot?all.filter(r=>r.mine||pick.includes(r.root)||pick.includes(r.over)).map(r=>{if(!r.mine&&pick.includes(r.over)){const z=r.root;r.root=r.over;r.over=z}return r}).slice(0,3)
-   :all.filter(r=>r.mine||r.sw>=.01).slice(0,3);
- txt(!goal?(t.epo?`${T} IS OUT. SPOILER WATCH.`:'ALL LOCKED UP. ENJOY THE SHOW.'):'ROOT FOR',64,y,F(700,30,'a'),'#ff8a1f');
- if(goal){x.font=F(700,30,'a');const hx=64+x.measureText('ROOT FOR').width+18,gl=GOALS[goal][2];x.font=F(700,22,'a');const gw2=x.measureText(gl).width+28;rr(hx,y-27,gw2,36,18);x.fillStyle='#2a2f38';x.fill();txt(gl,hx+14,y-2,F(700,22,'a'),'#e9edf2')}
- y+=24;
- if(goal&&!rows.length){txt('No game this week moves the needle much.',64,y+56,F(400,32,'a'),'#9aa3ad');y+=90}
- rows.forEach(r=>{const rc=L.TEAMC[r.root]||['#444','#888','#fff'];
-  rr(64,y,W-128,112,22);x.fillStyle='#1a1e25';x.fill();
-  x.save();rr(64,y,W-128,112,22);x.clip();x.fillStyle=rc[0];x.fillRect(64,y,12,112);x.restore();
-  rr(100,y+22,136,68,14);x.fillStyle=rc[0];x.fill();x.lineWidth=3;x.strokeStyle=rc[1];x.stroke();
-  txt(r.root,168,y+72,F(700,46,'n'),rc[2],'center');
-  txt(`over ${r.over}`,262,y+60,F(700,42,'n'),'#fff');
-  txt(r.mine?'their own game':shortWhen(r.g),262,y+92,F(400,24,'a'),'#9aa3ad');
-  if(longshot)txt(r.mine||t.path.must.includes(r.root)?'MUST WIN':'HELPS',W-100,y+70,F(700,44,'n'),'#7ee2a2','right');
-  else{txt(`+${Math.max(1,Math.round(r.sw*100))}`,W-100,y+62,F(700,56,'n'),'#7ee2a2','right');txt(`${pctTxt(r.lo)} → ${pctTxt(r.hi)}`,W-100,y+94,F(400,24,'a'),'#9aa3ad','right')}
-  y+=126});
- // already played this week
- const i=TORD.indexOf(T);
- const pl=goal?(P.played||[]).map(g=>{const h=g[goal+'_h'][i]/1000,a=g[goal+'_a'][i]/1000,got=g.win==='h'?h:a,alt=g.win==='h'?a:h;return {g,mine:g.h===T||g.a===T,d:got-alt}})
-   .filter(r=>r.mine||Math.abs(r.d)>=.01).sort((a,b)=>(b.mine-a.mine)||Math.abs(b.d)-Math.abs(a.d)):[];
- const rl=goal?roadLine(t,T,goal):'';
- x.font=F(600,32,'a');const lines=rl?(()=>{const ws=rl.split(' ');let n=1,line='';ws.forEach(w=>{const tl=line?line+' '+w:w;if(x.measureText(tl).width>W-200&&line){n++;line=w}else line=tl});return n})():0;
- const pathH=rl?70+lines*42:0;
- const room=Math.floor((H-170-y-58-(pathH?pathH+20:0))/74);pl.splice(Math.max(0,Math.min(room,3)));
- if(pl.length){
-  y+=22;txt('ALREADY PLAYED',64,y+20,F(700,24,'a'),'#9aa3ad');y+=36;
-  pl.forEach(r=>{const g=r.g,good=r.d>=0,w=g.win==='h'?g.h:g.a,l=g.win==='h'?g.a:g.h,ws=g.win==='h'?g.hs:g.as_,ls=g.win==='h'?g.as_:g.hs;
-   rr(64,y,W-128,62,16);x.fillStyle='#161a20';x.fill();
-   txt(good?'✓':'✗',96,y+42,F(700,32,'a'),good?'#7ee2a2':'#ff9b8f','center');
-   txt(`${w} ${ws}, ${l} ${ls}${r.mine?'  ·  their game':''}`,128,y+42,F(600,28,'a'),'#e9edf2');
-   txt(`${good?'Helped':'Hurt'} ${good?'+':'−'}${Math.round(Math.abs(r.d)*100)}`,W-96,y+42,F(700,32,'n'),good?'#7ee2a2':'#ff9b8f','right');
-   y+=74})}
- // the path for the rest of the season
- if(rl&&y+pathH+20<H-170){y+=18;rr(64,y,W-128,pathH,22);x.fillStyle='#161a20';x.fill();x.save();rr(64,y,W-128,pathH,22);x.clip();x.fillStyle='#ff8a1f';x.fillRect(64,y,8,pathH);x.restore();
-  txt('REST OF THE SEASON',100,y+42,F(700,24,'a'),'#ff8a1f');x.font=F(600,32,'a');x.fillStyle='#fff';wrap(rl,100,y+86,W-200,42)}
- // footer watermark
- x.fillStyle='#181c23';x.fillRect(0,H-150,W,150);x.fillStyle='#ff8a1f';x.fillRect(0,H-150,W,6);
- let fx=64;if(icon){rr(64,H-118,88,88,18);x.save();x.clip();x.drawImage(icon,64,H-118,88,88);x.restore();fx=172}
- txt('Gut',fx,H-52,F(700,60,'n'),'#fff');x.font=F(700,60,'n');txt('Check',fx+x.measureText('Gut ').width,H-52,F(700,60,'n'),'#ff8a1f');
- txt(SHARE.play?'Free on Google Play':'Get your team’s rooting guide',W-64,H-86,F(700,28,'a'),'#fff','right');
- txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,H-48,F(400,25,'a'),'#9aa3ad','right');
- const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
- const file=new File([blob],`${T}-week-${P.week}-rooting-guide.png`,{type:'image/png'});
- const text=`${T} week ${P.week} rooting guide. Get yours: ${SHARE.play||SHARE.full}`;
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
- const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
- toast('Image saved. Post it anywhere.');setTimeout(()=>URL.revokeObjectURL(u),4000);
+ const fit=(s,maxW,w,sz,f)=>{x.font=F(w,sz,f);while(x.measureText(s).width>maxW&&sz>20){sz-=2;x.font=F(w,sz,f)}return sz};
+ const G=goalsFor(P,T),goal=G.cur,items=shareItems(P,T,story?6:4),N=nick(T).toUpperCase();
+ const anyDone=items.some(i=>i.st!=='todo'),allDone=items.length&&items.every(i=>i.st!=='todo');
+ const tick=(X,Y,s,st,col)=>{rr(X,Y,s,s,12);
+  if(st==='todo'){x.lineWidth=7;x.strokeStyle=col;x.stroke();return}
+  x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
+  if(st==='yes'){x.moveTo(X+s*.24,Y+s*.52);x.lineTo(X+s*.43,Y+s*.7);x.lineTo(X+s*.77,Y+s*.3)}else{x.moveTo(X+s*.3,Y+s*.3);x.lineTo(X+s*.7,Y+s*.7);x.moveTo(X+s*.7,Y+s*.3);x.lineTo(X+s*.3,Y+s*.7)}
+  x.stroke();x.lineCap='butt'};
+ const footH=story?190:150,FY=H-footH;
+ const footer=()=>{x.fillStyle='#111';x.fillRect(0,FY,W,footH);
+  let fx=64;const iy=FY+(footH-92)/2;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
+  const by=FY+footH/2+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ff8a1f');
+  txt(SHARE.play?'Free on Google Play':'Your team’s rooting guide · free',W-64,by-30,F(700,28,'a'),'#fff','right');
+  txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+10,F(400,26,'a'),'#a9b1ba','right')};
+ const title=allDone?`Week ${P.week} results`:anyDone?`Week ${P.week} checklist`:story?`Week ${P.week} checklist`:'Sunday checklist';
+ const why=!goal?(t.epo?'Playing spoiler':'All locked up'):G.list.length>1?`Rooting for ${GOALS[goal][1]}`:'';
+ if(style==='head'){
+  x.fillStyle=c[0];x.fillRect(0,0,W,FY);x.globalAlpha=.08;x.fillStyle='#fff';for(let X=120;X<W;X+=120)x.fillRect(X,0,5,FY);x.globalAlpha=1;
+  let y=story?190:120;
+  txt(`WEEK ${P.week} ROOTING GUIDE`,72,y,F(700,34,'a'),c[2]);y+=story?150:120;
+  const h1=`${nick(T)} fans,`;txt(h1,64,y,F(700,fit(h1,W-128,700,story?140:118,'n'),'n'),c[2]);y+=story?140:112;
+  txt(allDone?'here’s how it went':'root for',64,y,F(700,story?140:118,'n'),c[2]);y+=story?70:56;
+  if(why){x.globalAlpha=.85;txt(why,72,y,F(600,30,'a'),c[2]);x.globalAlpha=1}
+  y+=story?60:40;const statH=story?150:120,rowH=items.length?Math.max(128,Math.min(story?290:175,(FY-statH-30-y)/items.length)):128,k=rowH/128;
+  items.forEach(it=>{const tc=L.TEAMC[it.w]||['#333','#777','#fff'];rr(64,y,W-128,rowH-18,26);x.fillStyle='#fff';x.fill();
+   x.save();rr(64,y,W-128,rowH-18,26);x.clip();x.fillStyle=tc[0];x.fillRect(64,y,16,rowH-18);x.restore();
+   const big=it.mine?`${nick(it.w)} win`:nick(it.w);const bs=fit(big,W-128-300,700,Math.round(58*Math.min(k,story?1.75:1.35)),'n');
+   txt(big,112,y+(rowH-18)/2+4,F(700,bs,'n'),'#14181d');x.font=F(700,bs,'n');const bw=x.measureText(big).width;
+   if(!it.mine)txt(`over ${nick(it.l)}`,112+bw+18,y+(rowH-18)/2+4,F(500,34,'a'),'#5c6670');
+   txt(it.st==='todo'?it.sub:it.sub.replace('Final: ',''),112,y+(rowH-18)/2+4+Math.round(40*Math.min(k,story?1.75:1.3)),F(400,Math.round(24*Math.min(k,story?1.5:1.25)),'a'),'#7a838c');
+   if(it.st!=='todo')tick(W-64-24-62,y+(rowH-18)/2-31,62,it.st,'#999');
+   y+=rowH});
+  if(!items.length){txt('Nothing big on the line this week.',72,y+40,F(600,36,'a'),c[2]);y+=80}
+  y=Math.max(y+(story?20:10),FY-statH);rr(64,y,W-128,story?110:92,20);x.globalAlpha=.25;x.fillStyle='#000';x.fill();x.globalAlpha=1;
+  txt(goalStat(t,goal||'po'),W/2,y+(story?72:61),F(700,story?52:46,'n'),c[2],'center');
+ } else {
+  const HH=story?520:360;x.fillStyle='#f4f1ea';x.fillRect(0,0,W,FY);x.fillStyle=c[0];x.fillRect(0,0,W,HH);
+  x.globalAlpha=.08;x.fillStyle='#fff';for(let X=120;X<W;X+=120)x.fillRect(X,0,5,HH);x.globalAlpha=1;x.fillStyle=c[1];x.fillRect(0,HH,W,12);
+  txt(`WEEK ${P.week} ROOTING GUIDE`,72,story?150:96,F(700,32,'a'),c[2]);
+  const ns=fit(N,W-400,700,story?210:180,'n');txt(N,60,story?400:290,F(700,ns,'n'),c[2]);
+  txt(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-72,story?400:290,F(700,story?96:84,'n'),c[2],'right');
+  let y=HH+(story?150:120);txt(title,64,y,F(700,story?92:78,'n'),'#14181d');
+  if(why){y+=story?60:52;txt(why,68,y,F(500,32,'a'),'#5c6670')}
+  y+=story?60:42;const statH=story?170:120,rowH=items.length?Math.max(132,Math.min(story?300:180,(FY-statH-y)/items.length)):132,k=rowH/132,bs0=Math.round(56*Math.min(k,story?1.75:1.3));
+  items.forEach(it=>{const s2=Math.round(70*Math.min(k,story?1.75:1.3));tick(68,y,s2,it.st,c[0]);
+   const line=it.mine?`${nick(it.w)} beat ${nick(it.l)}`:`${nick(it.w)} beat ${nick(it.l)}`;
+   const bs=fit(line,W-128-s2-40,700,bs0,'n');txt(line,68+s2+34,y+s2*.62,F(700,bs,'n'),it.st==='no'?'#8a8f94':'#14181d');
+   txt(it.sub,68+s2+36,y+s2*.62+Math.round(40*Math.min(k,story?1.75:1.3)),F(400,Math.round(26*Math.min(k,story?1.5:1.25)),'a'),'#7a838c');y+=rowH});
+  if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),'#5c6670');y+=90}
+  y=Math.max(y+6,FY-statH+(story?40:24));x.fillStyle=c[0];x.fillRect(64,y,8,story?70:58);
+  txt(goalStat(t,goal||'po'),94,y+(story?52:44),F(700,story?54:46,'n'),'#14181d');
+ }
+ footer();
+ return cv;
+}
+window.GC_drawShare=drawShare;
+let SHST='check',SHSZ='post';
+function shareText(T){const P=L.D.po;return `${nick(T)} week ${P.week} rooting guide ${TAGS[T]||''} Get your team's: ${SHARE.play||SHARE.full}`.replace(/\s+/g,' ')}
+async function shareGuide(T){
+ let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
+ const paint=async()=>{sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share rooting guide"><div class="shh"><b>Share ${E(nick(T))} rooting guide</b><button data-shx aria-label="Close">✕</button></div>
+  <div class="shimg"><p class="note">Drawing…</p></div>
+  <div class="segc" role="group" aria-label="Style"><button data-sst="check" aria-pressed="${SHST==='check'}">Checklist</button><button data-sst="head" aria-pressed="${SHST==='head'}">Headline</button></div>
+  <div class="segc" role="group" aria-label="Size" style="margin-top:6px"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story</button></div>
+  <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">Pick X, Instagram, Facebook or a text. The image and a link are attached, and you can add your own words.</p></div>`;
+  sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
+  sh.querySelectorAll('[data-sst]').forEach(b=>b.onclick=()=>{SHST=b.dataset.sst;paint()});
+  sh.querySelectorAll('[data-ssz]').forEach(b=>b.onclick=()=>{SHSZ=b.dataset.ssz;paint()});
+  const cv=await drawShare(T,SHST,SHSZ);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const u=URL.createObjectURL(blob);
+  sh.querySelector('.shimg').innerHTML=`<img src="${u}" alt="${E(nick(T)+' rooting guide image')}">`;
+  sh.querySelector('[data-sgo]').onclick=async()=>{const file=new File([blob],`${T}-week-${L.D.po.week}-rooting-guide.png`,{type:'image/png'}),text=shareText(T);
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+   const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+   try{await navigator.clipboard.writeText(text)}catch(e){}
+   toast('Image saved, and the post text is copied. Paste it with the image.')}};
+ await paint();
 }
 
 let LAB=false;try{LAB=localStorage.getItem('gc.lab')==='1'}catch(e){}
