@@ -303,12 +303,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='a3a7d577fc';
+<script>window.GC_BUILD='01424d7d59';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=a3a7d577fc"></script>
+<script src="core.js?v=01424d7d59"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -843,9 +843,8 @@ async function drawShare(T,style,size){
  const fit=(s,maxW,w,sz,f)=>{x.font=F(w,sz,f);while(x.measureText(s).width>maxW&&sz>20){sz-=2;x.font=F(w,sz,f)}return sz};
  const G=goalsFor(P,T),goal=G.cur,items=shareItems(P,T,story?6:4),N=nick(T).toUpperCase();
  const anyDone=items.some(i=>i.st!=='todo'),allDone=items.length&&items.every(i=>i.st!=='todo');
- const tick=(X,Y,s,st,col)=>{rr(X,Y,s,s,12);
-  if(st==='todo'){x.lineWidth=7;x.strokeStyle=col;x.stroke();return}
-  x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
+ const tick=(X,Y,s,st)=>{rr(X,Y,s,s,12);
+  x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.9)';x.stroke();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
   if(st==='yes'){x.moveTo(X+s*.24,Y+s*.52);x.lineTo(X+s*.43,Y+s*.7);x.lineTo(X+s*.77,Y+s*.3)}else{x.moveTo(X+s*.3,Y+s*.3);x.lineTo(X+s*.7,Y+s*.7);x.moveTo(X+s*.7,Y+s*.3);x.lineTo(X+s*.3,Y+s*.7)}
   x.stroke();x.lineCap='butt'};
  const footH=story?190:150,FY=H-footH;
@@ -856,41 +855,29 @@ async function drawShare(T,style,size){
   txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+10,F(400,26,'a'),'#a9b1ba','right')};
  const title=allDone?`Week ${P.week} results`:anyDone?`Week ${P.week} checklist`:story?`Week ${P.week} checklist`:'Sunday checklist';
  const why=!goal?(t.epo?'Playing spoiler':'All locked up'):G.list.length>1?`Rooting for ${GOALS[goal][1]}`:'';
- if(style==='head'){
+ {
+  // one design: team-color background, checklist lines all the same size
   x.fillStyle=c[0];x.fillRect(0,0,W,FY);x.globalAlpha=.08;x.fillStyle='#fff';for(let X=120;X<W;X+=120)x.fillRect(X,0,5,FY);x.globalAlpha=1;
-  let y=story?190:120;
-  txt(`WEEK ${P.week} ROOTING GUIDE`,72,y,F(700,34,'a'),c[2]);y+=story?150:120;
-  const h1=`${nick(T)} fans,`;txt(h1,64,y,F(700,fit(h1,W-128,700,story?140:118,'n'),'n'),c[2]);y+=story?140:112;
-  txt(allDone?'here’s how it went':'root for',64,y,F(700,story?140:118,'n'),c[2]);y+=story?70:56;
-  if(why){x.globalAlpha=.85;txt(why,72,y,F(600,30,'a'),c[2]);x.globalAlpha=1}
-  y+=story?60:40;const statH=story?150:120,rowH=items.length?Math.max(128,Math.min(story?290:175,(FY-statH-30-y)/items.length)):128,k=rowH/128;
-  items.forEach(it=>{const tc=L.TEAMC[it.w]||['#333','#777','#fff'];rr(64,y,W-128,rowH-18,26);x.fillStyle='#fff';x.fill();
-   x.save();rr(64,y,W-128,rowH-18,26);x.clip();x.fillStyle=tc[0];x.fillRect(64,y,16,rowH-18);x.restore();
-   const big=it.mine?`${nick(it.w)} win`:nick(it.w);const bs=fit(big,W-128-300,700,Math.round(58*Math.min(k,story?1.75:1.35)),'n');
-   txt(big,112,y+(rowH-18)/2+4,F(700,bs,'n'),'#14181d');x.font=F(700,bs,'n');const bw=x.measureText(big).width;
-   if(!it.mine)txt(`over ${nick(it.l)}`,112+bw+18,y+(rowH-18)/2+4,F(500,34,'a'),'#5c6670');
-   txt(it.st==='todo'?it.sub:it.sub.replace('Final: ',''),112,y+(rowH-18)/2+4+Math.round(40*Math.min(k,story?1.75:1.3)),F(400,Math.round(24*Math.min(k,story?1.5:1.25)),'a'),'#7a838c');
-   if(it.st!=='todo')tick(W-64-24-62,y+(rowH-18)/2-31,62,it.st,'#999');
+  const ink=c[2];
+  let y=story?170:100;
+  txt(`WEEK ${P.week} ROOTING GUIDE`,72,y,F(700,story?36:32,'a'),ink);
+  const ns=fit(N,W-420,700,story?220:170,'n');y+=story?220:170;txt(N,60,y,F(700,ns,'n'),ink);
+  txt(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-72,y,F(700,story?100:82,'n'),ink,'right');
+  y+=story?40:26;x.globalAlpha=.5;x.fillStyle=ink;x.fillRect(64,y,W-128,4);x.globalAlpha=1;
+  y+=story?110:84;txt(title,64,y,F(700,story?88:72,'n'),ink);
+  if(why){y+=story?56:46;x.globalAlpha=.85;txt(why,68,y,F(500,story?34:30,'a'),ink);x.globalAlpha=1}
+  y+=story?60:40;
+  const statH=story?190:130,rowH=items.length?Math.max(120,Math.min(story?280:170,(FY-statH-y)/items.length)):120,k=Math.min(rowH/124,story?1.75:1.3);
+  const s2=Math.round(68*k),bs0=Math.round(56*k);
+  const box=(X,Y,st)=>{if(st!=='todo')return tick(X,Y,s2,st);rr(X,Y,s2,s2,12);x.lineWidth=7;x.strokeStyle=ink;x.stroke()};
+  items.forEach(it=>{box(68,y,it.st);
+   const line=`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-s2-40,700,bs0,'n');
+   x.globalAlpha=it.st==='no'?.55:1;txt(line,68+s2+34,y+s2*.66,F(700,bs,'n'),ink);
+   x.globalAlpha=it.st==='no'?.5:.8;txt(it.sub,68+s2+36,y+s2*.66+Math.round(40*k),F(400,Math.round(26*Math.min(k,1.4)),'a'),ink);x.globalAlpha=1;
    y+=rowH});
-  if(!items.length){txt('Nothing big on the line this week.',72,y+40,F(600,36,'a'),c[2]);y+=80}
-  y=Math.max(y+(story?20:10),FY-statH);rr(64,y,W-128,story?110:92,20);x.globalAlpha=.25;x.fillStyle='#000';x.fill();x.globalAlpha=1;
-  txt(goalStat(t,goal||'po'),W/2,y+(story?72:61),F(700,story?52:46,'n'),c[2],'center');
- } else {
-  const HH=story?520:360;x.fillStyle='#f4f1ea';x.fillRect(0,0,W,FY);x.fillStyle=c[0];x.fillRect(0,0,W,HH);
-  x.globalAlpha=.08;x.fillStyle='#fff';for(let X=120;X<W;X+=120)x.fillRect(X,0,5,HH);x.globalAlpha=1;x.fillStyle=c[1];x.fillRect(0,HH,W,12);
-  txt(`WEEK ${P.week} ROOTING GUIDE`,72,story?150:96,F(700,32,'a'),c[2]);
-  const ns=fit(N,W-400,700,story?210:180,'n');txt(N,60,story?400:290,F(700,ns,'n'),c[2]);
-  txt(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-72,story?400:290,F(700,story?96:84,'n'),c[2],'right');
-  let y=HH+(story?150:120);txt(title,64,y,F(700,story?92:78,'n'),'#14181d');
-  if(why){y+=story?60:52;txt(why,68,y,F(500,32,'a'),'#5c6670')}
-  y+=story?60:42;const statH=story?170:120,rowH=items.length?Math.max(132,Math.min(story?300:180,(FY-statH-y)/items.length)):132,k=rowH/132,bs0=Math.round(56*Math.min(k,story?1.75:1.3));
-  items.forEach(it=>{const s2=Math.round(70*Math.min(k,story?1.75:1.3));tick(68,y,s2,it.st,c[0]);
-   const line=it.mine?`${nick(it.w)} beat ${nick(it.l)}`:`${nick(it.w)} beat ${nick(it.l)}`;
-   const bs=fit(line,W-128-s2-40,700,bs0,'n');txt(line,68+s2+34,y+s2*.62,F(700,bs,'n'),it.st==='no'?'#8a8f94':'#14181d');
-   txt(it.sub,68+s2+36,y+s2*.62+Math.round(40*Math.min(k,story?1.75:1.3)),F(400,Math.round(26*Math.min(k,story?1.5:1.25)),'a'),'#7a838c');y+=rowH});
-  if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),'#5c6670');y+=90}
-  y=Math.max(y+6,FY-statH+(story?40:24));x.fillStyle=c[0];x.fillRect(64,y,8,story?70:58);
-  txt(goalStat(t,goal||'po'),94,y+(story?52:44),F(700,story?54:46,'n'),'#14181d');
+  if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),ink);y+=90}
+  y=Math.max(y+10,FY-statH+(story?40:20));rr(64,y,W-128,story?110:92,20);x.globalAlpha=.25;x.fillStyle='#000';x.fill();x.globalAlpha=1;
+  txt(goalStat(t,goal||'po'),W/2,y+(story?72:61),F(700,story?54:46,'n'),ink,'center');
  }
  footer();
  return cv;
@@ -902,8 +889,7 @@ async function shareGuide(T){
  let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
  const paint=async()=>{sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share rooting guide"><div class="shh"><b>Share ${E(nick(T))} rooting guide</b><button data-shx aria-label="Close">✕</button></div>
   <div class="shimg"><p class="note">Drawing…</p></div>
-  <div class="segc" role="group" aria-label="Style"><button data-sst="check" aria-pressed="${SHST==='check'}">Checklist</button><button data-sst="head" aria-pressed="${SHST==='head'}">Headline</button></div>
-  <div class="segc" role="group" aria-label="Size" style="margin-top:6px"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story</button></div>
+  <div class="segc" role="group" aria-label="Size"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post size</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story size</button></div>
   <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">Pick X, Instagram, Facebook or a text. The image and a link are attached, and you can add your own words.</p></div>`;
   sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
   sh.querySelectorAll('[data-sst]').forEach(b=>b.onclick=()=>{SHST=b.dataset.sst;paint()});
