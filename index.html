@@ -386,12 +386,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='c6d3d58cbc';
+<script>window.GC_BUILD='731e1fa8cc';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=c6d3d58cbc"></script>
+<script src="core.js?v=731e1fa8cc"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -918,12 +918,12 @@ function seasonBlock(t,T,goal,c){
  const r=t.road;if(!r)return '';const key=goal,done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1,dead=goal==='po'?t.epo:goal==='dv'?t.ediv:false;
  const hd=roadHead(t,T,goal),its=done||dead?[]:seasonItems(L.D.po,T,goal),forced=((r[goal]||{}).season||{}).forced;
  let lastWk=null;const rows=its.map(it=>{const h=it.wk!==lastWk?`<li class="wkh">Week ${it.wk}${it.wk===L.D.po.week?' · this week':''}</li>`:'';lastWk=it.wk;
-  return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.d>=0?'helped':'hurt'} ${it.d>=0?'+':'−'}${Math.round(Math.abs(it.d)*100)}`:it.lo!=null&&!forced?` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`:''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
+  return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.d>=0?'helped':'hurt'} ${it.d>=0?'+':'−'}${Math.round(Math.abs(it.d)*100)}`:it.lo!=null?` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`:''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
  const tb=(r.table||[]).filter(x=>x.n>=.003),firstSure=tb.slice().reverse().find(x=>x[key]>=.95);
  return `<section class="gpanel spanel" style="--tc1:${c[0]}"><h2 class="sptitle">${ROADT[goal]}</h2>
   ${hd?`<p class="rd ${hd.cls}">${hd.html}</p>`:''}
   ${r.remaining&&!done&&!dead?`<p class="note">${r.remaining} game${r.remaining>1?'s':''} left · chance ${T} wins out: ${pctTxt(r.p_winout)}${firstSure?` · ${firstSure.w}–${firstSure.l}${t.tie?'–'+t.tie:''} or better almost certainly does it`:''}</p>`:''}
-  ${rows?`<ul class="ckl">${rows}</ul>${forced?`<p class="note">Assumes ${T} wins out. These are the results that make the difference.</p>`:''}`:''}
+  ${rows?`<ul class="ckl">${rows}</ul>${forced?`<p class="note">For other games, the odds shown assume ${T} wins out: that's what each result is worth on top of winning every game.</p>`:''}`:''}
   ${rows?`<button class="bigshare alt" data-share="road"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share the ${ROADT[goal].toLowerCase().replace('road to the ','road to ')}</button>`:''}
   ${tb.length>1&&!done&&!dead?`<details class="sec" data-sec="rtb"><summary><span class="sx" aria-hidden="true">+</span><b>What record gets ${T} there</b></summary><div class="sb"><table class="ls rtb"><thead><tr><th>Final record</th><th class="n">How likely</th><th class="n">Then ${E(GOALS[goal][0].toLowerCase())}</th></tr></thead><tbody>${tb.map(x=>`<tr><td>${x.w}–${x.l}${t.tie?'–'+t.tie:''}</td><td class="n">${pctTxt(x.n)}</td><td class="n"><span class="rbar"><i style="width:${Math.round(x[key]*100)}%"></i></span><span class="rpc">${pctTxt(x[key])}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}
  </section>`}
