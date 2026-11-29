@@ -303,6 +303,24 @@ header .hr{display:flex;align-items:center;gap:10px}
 .pks li.drag .pkrow{cursor:grabbing}.pkd{font-size:22px;color:var(--mute);line-height:1}.pkt{flex:1;min-width:0}.pks .pkn{background:var(--yel);border:0;color:var(--on)}
 .pkmv{display:flex;flex-direction:column;gap:2px}.pkmv button{min-height:24px;width:34px;padding:0;font-size:11px;line-height:1}.pkrm{min-height:40px;width:36px;padding:0}
 .pkx{display:flex;justify-content:flex-end;margin-top:8px}.pkx button{min-height:40px;font-size:14px}
+.steps3{margin:10px 0 6px}.steps3 button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:50px;font-weight:700}.steps3 button small{font-weight:500;font-size:11px;opacity:.8}
+.slist2{display:grid;gap:6px;margin-top:8px}
+.srow2{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;min-height:58px;padding:8px 10px;background:var(--bg2);border:1px solid var(--rule);border-radius:12px;cursor:pointer}
+.srow2:focus-visible,.mc:focus-visible{outline:2px solid var(--yel);outline-offset:-2px}.srow2.off{opacity:.6;cursor:default}.srow2.lkd{opacity:.8}
+.srow2.hid{flex-wrap:wrap;cursor:default}.opn2{all:unset;flex:1 1 140px;min-width:0;cursor:pointer}
+.mu2{flex:1;min-width:0;display:flex;flex-direction:column}.mu2 b{font:700 16px "Archivo Narrow",sans-serif;color:var(--ink)}.mu2 small{color:var(--mute);font-size:12px}.mu2 .fs{color:var(--ink)}
+.chip2{flex:none;font:700 12px Archivo,sans-serif;border-radius:9px;padding:7px 9px;white-space:nowrap;border:1px solid transparent;min-height:0}
+.chip2.go{background:var(--yel);color:var(--on)}.chip2.ok{color:var(--win);border-color:color-mix(in srgb,var(--win) 45%,transparent)}.chip2.dim{color:var(--mute);border:1px dashed var(--rule);background:transparent}
+.two2{display:flex;gap:6px;flex-wrap:wrap}.two2 .chip2{min-height:36px}
+.srow2 .chev{color:var(--mute);font:700 18px Archivo,sans-serif}
+.bt2{display:flex;flex-direction:column;align-items:flex-end;font:700 14px "Archivo Narrow",sans-serif;color:var(--ink)}.bt2 small{color:var(--mute);font:500 11px Archivo,sans-serif}
+.skipl{display:block;width:100%;margin-top:8px;background:transparent;border:0;color:var(--mute);text-decoration:underline;min-height:44px;font-size:14px}
+.tot2{display:flex;justify-content:space-between;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--rule);font-weight:700}
+.mcl{display:grid;gap:6px;margin-top:8px}
+.mc{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg2);border:1px solid var(--rule);border-radius:12px;cursor:pointer}
+.mct{flex:1;min-width:0;display:flex;flex-direction:column}.mct b{font:700 17px "Archivo Narrow",sans-serif;color:var(--ink)}.mct small{color:var(--mute);font-size:12px}
+.mc .when{color:var(--mute);font-size:12px;white-space:nowrap}
+.ball{flex:none;width:24px;height:15px;border-radius:50%;background:var(--ink);transform:rotate(-24deg)}.ball.W{background:var(--win)}.ball.L{background:var(--loss)}.ball.P{background:var(--mute)}
 .shs{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.shh b{font:700 18px "Archivo Narrow",sans-serif}.shh button{min-height:40px;width:40px;padding:0}
@@ -395,12 +413,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='e412d5a0e3';
+<script>window.GC_BUILD='7662e58e0f';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=e412d5a0e3"></script>
+<script src="core.js?v=7662e58e0f"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -505,7 +523,7 @@ function lockSound(ids){
 }
 
 let NX=false;try{NX=localStorage.getItem('gc.nx')==='1'||/[?&]nx=1/.test(location.search)}catch(e){}document.documentElement.toggleAttribute('data-nx',NX);
-let PM='blind';try{PM=localStorage.getItem('gc.pm')||'blind'}catch(e){}
+let PM='blind',STEP=null; // straight picks are now per game ("Skip, pick a side")
 let VIEW='list',ONE=null,SEC={best:true,inj:false,pv:false};try{Object.assign(SEC,JSON.parse(localStorage.getItem('gc.sec')||'{}'))}catch(e){}
 const NICK={ARI:'cardinals',ATL:'falcons',BAL:'ravens',BUF:'bills',CAR:'panthers',CHI:'bears',CIN:'bengals',CLE:'browns',DAL:'cowboys',DEN:'broncos',DET:'lions',GB:'packers',HOU:'texans',IND:'colts',JAX:'jaguars',KC:'chiefs',LA:'rams',LAC:'chargers',LV:'raiders',MIA:'dolphins',MIN:'vikings',NE:'patriots',NO:'saints',NYG:'giants',NYJ:'jets',PHI:'eagles',PIT:'steelers',SEA:'seahawks',SF:'49ers',TB:'buccaneers',TEN:'titans',WAS:'commanders'};
 function preview(g,revealed,mpLine){
@@ -562,7 +580,8 @@ function gut(){
    ${['a','h'].map(sd=>{const t=sd==='h'?g.h:g.a,c=L.TEAMC[t]||['#444','#888','#fff'],on=fav===sd,dim=fav&&fav!=='pk'&&!on;
      return `<div class="tcol"><span class="hl">${sd==='h'?'HOME':'AWAY'}</span><button class="team tc${on?' on':''}${dim?' dim':''}" data-f="${sd}" aria-pressed="${on}" aria-label="${E(t+(sd==='h'?' (home)':' (away)')+' favored')}" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}"><b>${E(t)}</b><span>${mine(t)||'&nbsp;'}</span>${on?'<i class="ck" aria-hidden="true">✓</i>':''}</button></div>`}).join('')}</div>
   <div class="adj2"><button class="st" data-s="-1" aria-label="Half point less" ${fav==null||fav==='pk'?'disabled':''}>−</button><button class="ev2${fav&&fav!=='pk'?' set':''}" data-f="pk" aria-pressed="${fav==='pk'}" aria-label="${fav&&fav!=='pk'?'Set to even (pick’em)':'Even (pick’em)'}" ${fav&&fav!=='pk'?`style="--tc1:${(L.TEAMC[fav==='h'?g.h:g.a]||['#444'])[0]};--tct:${(L.TEAMC[fav==='h'?g.h:g.a]||['#444','#888','#fff'])[2]}"`:''}><b>${fav&&fav!=='pk'?E(fav==='h'?g.h:g.a)+' −'+Math.abs(v):'EVEN'}</b><small>${fav&&fav!=='pk'?'tap for even':fav==='pk'?'pick’em':'or tap for pick’em'}</small></button><button class="st" data-s="1" aria-label="Half point more" ${fav==null||fav==='pk'?'disabled':''}>+</button></div>
-  ${v!=null?`<button class="commit" data-rev="${E(g.id)}">Commit my line<small>Shows the Vegas line · your line can’t change after</small></button>`:''}`}
+  ${v!=null?`<button class="commit" data-rev="${E(g.id)}">Lock my line<small>Shows the Vegas line · your line can’t change after</small></button>`:''}
+  <button class="skipl" data-skip="${E(g.id)}">Skip the line, just pick a side</button>`}
   </li>`};
  const card=g=>{const v=gut.picks[g.id],l=v.rl??g.l,gl={...g,l},locked=st(g)==='D',diff=Math.round((v.m-l)*10)/10,read=diff===0?null:(diff>0?g.h:g.a);
   const yours=L.lineText(g,v.m),real=L.lineText(g,l),side=L.betSide(g,v),res=locked&&side?L.cover(g,side,l):null,u=v.u||1;
@@ -633,22 +652,38 @@ function gut(){
    ${cell('You',you,'you')}${cell('Vegas',vegas)}${cell('Bet',bet,'bt')}<span class="chev" aria-hidden="true">›</span></button>`};
  const c=L.closer(gut,{week:gutWk});
  const pkN=pickItems(gutWk).length;
- if(NX)return chips+`<p class="wkst">${PM==='straight'?'Straight picks':'Blind line'} · ${done.length} of ${games.length} locked${c.n?` · closer than Vegas ${c.you} of ${c.n}`:''}</p>
- ${br.n?readout({...L.grade([]),...br,suPct:null,mae:null}).replace('class="ro"','class="ro" style="position:static"'):''}
- <div class="slist"><div class="shead"><span>Game</span><span>You</span><span>Vegas</span><span>Bet</span><span></span></div>${games.map(row).join('')}</div>
- ${pkN?`<button class="sharebtn" data-act="sharepicks">Share my picks · week ${gutWk}</button>`:''}
- ${nB||nC?`<div class="act" style="grid-template-columns:${nB&&nC?'1fr 1fr':'minmax(0,1fr)'}">${nB?`<button class="commit" style="margin:0;min-height:48px" data-act="revall">Commit all · ${nB}</button>`:''}${nC?`<button data-act="lockall">Lock all decided · ${nC}</button>`:''}</div>`:''}
- ${nSet?`<button id="resetWk" class="quiet" style="margin-top:16px">Start week ${gutWk} over</button>`:''}`;
- return chips+`<div class="segc pmode" role="group" aria-label="How you pick"><button data-pm="blind" aria-pressed="${PM!=='straight'}">Blind line</button><button data-pm="straight" aria-pressed="${PM==='straight'}">Straight picks</button></div>
- <p class="note">${PM==='straight'?'Vegas line shown up front. Tap a game, pick a side or pass, then lock.':live?'Tap a game to set your line, commit it to see Vegas, then bet, fade or pass.':'Practice week: tap a game to play it. Results show once you lock.'}</p>
- ${live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`}
- <div class="prog" aria-hidden="true"><i style="width:${games.length?nRev/games.length*100:0}%"></i></div>
- <p class="note" style="margin-top:4px">${nSet} set · ${nRev} committed · ${done.length} locked of ${games.length}${c.n?` · closer than Vegas <b class="yel">${c.you} of ${c.n}</b>`:''}</p>
- ${br.n?readout({...L.grade([]),...br,suPct:null,mae:null}).replace('class="ro"','class="ro" style="position:static"'):''}
- <div class="slist"><div class="shead"><span>Game</span><span>You</span><span>Vegas</span><span>Bet</span><span></span></div>${games.map(row).join('')}</div>
- ${pkN?`<button class="sharebtn" data-act="sharepicks">Share my picks · week ${gutWk}</button>`:''}
- ${nSet?`<button id="resetWk" style="margin-top:12px">Start week ${gutWk} over</button>`:''}
- ${nB||nC?`<div class="act" style="grid-template-columns:${nB&&nC?'1fr 1fr':'minmax(0,1fr)'}">${nB?`<button class="commit" style="margin:0;min-height:48px" data-act="revall">Commit all · ${nB}</button>`:''}${nC?`<button data-act="lockall">Lock all decided · ${nC}</button>`:''}</div>`:''}`;
+ // ---- step tabs: 1 Set lines · 2 Picks · 3 My card (Vegas stays hidden in step 2 until your line is locked or you skip it)
+ const closedG=g=>live&&L.started(g),gs1=games.filter(g=>{const s=st(g);return (s==='A'||s==='B')&&!closedG(g)}),gs2=games.filter(g=>st(g)==='C');
+ if(STEP==null)STEP=gs1.length?1:gs2.length?2:3;
+ const finS=g=>showScore(g)?`<small class="fs">Final ${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs}</small>`:'';
+ const mu=(g,sub)=>`<span class="mu2"><b>${E(g.a)} @ ${E(g.h)}</b><small>${E(shortKick(g))}${sub?' · '+sub:''}</small>${finS(g)}</span>`;
+ const chip=(t,k)=>`<span class="chip2 ${k}">${t}</span>`;
+ const tabs=`<div class="segc steps3" role="group" aria-label="Steps">${[[1,'1 · Set lines',gs1.length?`${gs1.length} left`:'all set'],[2,'2 · Picks',gs2.length?`${gs2.length} to pick`:'none waiting'],[3,'3 · My card',`${done.length} locked`]].map(([k,t,s])=>`<button data-step="${k}" aria-pressed="${STEP===k}">${t}<small>${s}</small></button>`).join('')}</div>`;
+ const row1=g=>{const v=gut.picks[g.id],s=st(g);
+  const ch=v&&v.qp?chip('Skipped','dim'):(s==='C'||s==='D')?chip('✓ Locked','ok'):closedG(g)?chip('Closed','dim'):s==='B'?chip('Lock line','go'):chip('Set line','go');
+  return `<button class="srow2" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}">${mu(g,v&&!v.qp?'your line '+E(L.lineText(g,v.m)):'')}${ch}<span class="chev" aria-hidden="true">›</span></button>`};
+ const row2=g=>{const v=gut.picks[g.id],s=st(g),l=v&&v.rl!=null?v.rl:g.l,gl={...g,l};
+  if(s==='A'||s==='B'){if(closedG(g))return '';
+   return `<div class="srow2 hid"><button class="opn2" data-open="${E(g.id)}">${mu(g,'Vegas hidden')}</button><span class="two2"><button class="chip2 go" data-open="${E(g.id)}">${s==='B'?'Lock my line':'Set my line'}</button><button class="chip2 dim" data-skip="${E(g.id)}">Skip, pick a side</button></span></div>`}
+  const vs=`${v.qp?'':`you ${E(L.lineText(g,v.m))} · `}Vegas ${E(L.lineText(g,l))}`;
+  let ch;if(s==='D'){const side=L.betSide(g,v),res=side?L.cover(g,side,l):null;ch=side?`<span class="bt2">${E(L.betText(gl,side))}${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:'<small>locked</small>'}</span>`:chip('Passed','dim')}
+  else ch=v.dec?chip('Lock it','go'):chip('Decide','go');
+  return `<button class="srow2${s==='D'?' lkd':''}" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}">${mu(g,vs)}${ch}<span class="chev" aria-hidden="true">›</span></button>`};
+ const mine=done.map(g=>({g,v:gut.picks[g.id]})).map(o=>({...o,l:o.v.rl??o.g.l,side:L.betSide(o.g,o.v)}));
+ const card3=o=>{const {g,v,l,side}=o,res=L.cover(g,side,l),sp=side===g.h?-l:l,opp=side===g.h?g.a:g.h;
+  return `<button class="mc" data-open="${E(g.id)}"><i class="ball ${res||''}" aria-hidden="true"></i><span class="mct"><b>${E(nick(side))} ${E(L.sg(sp))}</b><small>${side===g.h?'vs':'at'} ${E(nick(opp))}${v.qp?'':` · my line ${E(L.lineText(g,v.m))}`}${v.dec==='fade'?' · fade':''} · ${v.u||1}u</small></span>${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:`<span class="when">${E(shortKick(g))}</span>`}</button>`};
+ const picked=mine.filter(o=>o.side),passed=mine.filter(o=>!o.side),wkR=L.betRecord(gut,{week:gutWk}),openN=picked.filter(o=>!L.cover(o.g,o.side,o.l)).length;
+ const body1=`<p class="note">Set your own spread for each game before you see Vegas. Locking your line shows Vegas in Step 2.</p><div class="slist2">${games.map(row1).join('')}</div>
+  ${nB?`<div class="act" style="grid-template-columns:minmax(0,1fr)"><button class="commit" style="margin:0;min-height:48px" data-act="revall">Lock all set lines · ${nB}</button></div>`:''}`;
+ const body2=`<p class="note">Your line next to Vegas. Bet your read, fade it or pass, then lock. Games without a line keep Vegas hidden until you set one or skip.</p><div class="slist2">${games.map(row2).join('')}</div>
+  ${nC?`<div class="act" style="grid-template-columns:minmax(0,1fr)"><button data-act="lockall">Lock all decided · ${nC}</button></div>`:''}`;
+ const body3=`${picked.length||passed.length?`<div class="tot2"><span>Week ${gutWk}</span><span>${wkR.n?L.rec(wkR):'0–0'}${openN?` · ${openN} open`:''}${wkR.n?` · ${wkR.units>0?'+':''}${wkR.units}u`:''}</span></div>`:''}
+  ${picked.length?`<div class="mcl">${picked.map(card3).join('')}</div>`:`<p class="note">No locked picks yet this week. Lock a pick in Step 2 and it shows up here.</p>`}
+  ${passed.length?`<p class="note">Passed: ${passed.map(o=>E(o.g.a+' @ '+o.g.h)).join(' · ')}</p>`:''}
+  ${c.n?`<p class="note">Closer than Vegas on <b class="yel">${c.you} of ${c.n}</b> this week.</p>`:''}
+  ${pkN?`<button class="sharebtn" data-act="sharepicks">Share my picks · week ${gutWk}</button>`:''}
+  ${nSet?`<button id="resetWk" class="quiet" style="margin-top:16px">Start week ${gutWk} over</button>`:''}`;
+ return chips+(live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`)+tabs+(STEP===1?body1:STEP===2?body2:body3);
 }
 function badge(t,sm){const c=L.TEAMC[t]||['#444','#888','#fff'];return `<span class="badge${sm?' sm':''}" style="background:${c[0]};color:${c[2]};--b2:${c[1]}" aria-hidden="true">${E(t)}</span>`}
 
@@ -673,8 +708,8 @@ function shopCell(x){
 }
 
 function bindGut(){
- document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{gutWk=+b.dataset.wk;ONE=null;VIEW='list';render()});
- const ws=$('#wkS');if(ws)ws.onchange=()=>{gutWk=+ws.value;ONE=null;VIEW='list';render()};
+ document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{gutWk=+b.dataset.wk;ONE=null;VIEW='list';STEP=null;render()});
+ const ws=$('#wkS');if(ws)ws.onchange=()=>{gutWk=+ws.value;ONE=null;VIEW='list';STEP=null;render()};
  const hb=document.querySelector('[data-help]');if(hb)hb.onclick=()=>{const h=document.querySelector('.helpx');if(!h)return;h.hidden=!h.hidden;hb.setAttribute('aria-expanded',String(!h.hidden))};
  const setView=v=>{VIEW=v;render();scrollTo(0,0)};
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
@@ -704,6 +739,8 @@ function bindGut(){
  const la=document.querySelector('[data-act=lockall]');if(la)la.onclick=()=>{if(!la.dataset.sure){SFX.play('tap');la.dataset.sure=1;la.textContent='Lock them? Tap again';return}
   const ids=[];gs().forEach(g=>{const v=gut().picks[g.id];if(v&&v.dec&&L.isRev(gut(),g,v)&&!L.isLk(gut(),g,v)){L.store.lockGame(g.id);ids.push(g.id)}});lockSound(ids);toast('Locked');render()};
  const sp=document.querySelector('[data-act=sharepicks]');if(sp)sp.onclick=()=>sharePicks(gutWk);
+ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{STEP=+b.dataset.step;render();scrollTo(0,0)});
+ document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.skip,g=L.D.byId[id];if(!g||g.l==null)return;L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);ONE=id;STEP=2;setView('one')});
  const rw=$('#resetWk');if(rw)rw.onclick=()=>{if(!rw.dataset.sure){rw.dataset.sure=1;rw.textContent='Erase this week’s picks? Tap again';return}L.store.resetWeek(gutWk);toast('Week '+gutWk+' cleared');render();scrollTo(0,0)};
 }
 function picksView(){
@@ -799,7 +836,7 @@ function bindRecord(){
 function settingsView(){
  const D=L.D,cur=document.documentElement.dataset.pal,wk=D.current_week,mine=L.store.state.profiles.length;
  return `<section class="set"><h2>New look (preview)</h2><label class="bk" style="min-height:44px"><input type="checkbox" id="nxT" ${NX?'checked':''}> Try the new layout and colors</label><p class="note" style="margin:4px 0 0">A cleaner design we're testing. Your picks aren't affected; switch back anytime.</p></section>
- ${NX?`<section class="set"><h2>How you pick</h2><div class="segc" role="group" aria-label="How you pick"><button data-pm="blind" aria-pressed="${PM!=='straight'}">Blind line</button><button data-pm="straight" aria-pressed="${PM==='straight'}">Straight picks</button></div><p class="note" style="margin:6px 0 0">Blind line: set your own spread before you see Vegas. Straight picks: see Vegas first and just pick a side.</p></section>`:''}
+
  <section class="set"><h2>Colors</h2><div class="pals" role="group" aria-label="Color scheme">${PALS.map(([id,n,a,b,c])=>`<button data-pal="${id}" aria-pressed="${id===cur}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${E(n)}</button>`).join('')}</div></section>
  <section class="set"><h2>Your sportsbooks</h2>${L.books().length?`<p class="note" style="margin:0 0 8px">Line shopping only checks the books you pick. None picked = all of them.</p><div class="bkl">${L.books().map(([k,t])=>`<label class="bk"><input type="checkbox" data-book="${E(k)}" ${(L.store.state.books||[]).includes(k)?'checked':''}> ${E(t)}</label>`).join('')}</div>`:`<p class="note" style="margin:0">The list of sportsbooks appears once live odds are connected (the GitHub setup). Then you can pick the ones you have accounts with.</p>`}</section>
  <section class="set"><h2>Your data</h2><p class="note" style="margin:0">${L.store.synced()?'Playbooks and picks are saved to your account and follow you across devices.':'Playbooks and picks are saved on this device only.'}<br>Stats and injuries updated ${E(D.updated)}.${D.lines_updated?` Live lines updated ${E(D.lines_updated)}.`:` Lines from the daily data feed.`} ${E(D.inj_note)}</p></section>
