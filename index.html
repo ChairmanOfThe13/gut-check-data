@@ -298,17 +298,60 @@ header .hr{display:flex;align-items:center;gap:10px}
 .shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.shh b{font:700 18px "Archivo Narrow",sans-serif}.shh button{min-height:40px;width:40px;padding:0}
 .shimg{display:flex;justify-content:center;margin-bottom:10px}.shimg img{max-width:100%;max-height:52vh;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+
+/* ---------- new look (preview): neutral UI, orange only for the next step, green/red only for results ---------- */
+:root[data-nx]{--sel:var(--ink);--onsel:var(--bg)}
+:root[data-nx] header{padding-bottom:4px}
+:root[data-nx] .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;border:0;border-top:1px solid var(--rule);background:var(--bg);display:flex;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));overflow:visible}
+:root[data-nx] .tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:4px 2px;border:0;border-radius:12px;font:600 12px Archivo,sans-serif;color:var(--mute)}
+:root[data-nx] .tabs button[aria-selected=true]{color:var(--ink);background:var(--bg2)}
+:root[data-nx] .tabs button[aria-selected=true] svg{color:var(--yel)}
+:root[data-nx] main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+:root[data-nx] .onavb{bottom:calc(64px + env(safe-area-inset-bottom))}
+:root[data-nx] .wsel{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
+:root[data-nx] .wsel select{flex:1;min-width:0;min-height:44px;font:700 18px "Archivo Narrow",sans-serif;padding:0 34px 0 12px;border-radius:12px;background:var(--bg2);color:var(--ink);border:1px solid var(--rule)}
+:root[data-nx] .pmtag{flex:1;min-width:0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-nx] .sc.you{color:var(--ink)}
+:root[data-nx] .help{width:40px;min-height:40px;padding:0;border-radius:50%;font:800 17px Archivo,sans-serif}
+:root[data-nx] .wkst{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+:root[data-nx] .quiet{background:transparent;border-color:var(--rule);color:var(--mute);width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root[data-nx] .steps{list-style:none;display:flex;gap:4px;margin:8px 0;padding:0;counter-reset:s}
+:root[data-nx] .steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);text-align:center;position:relative}
+:root[data-nx] .steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Archivo,sans-serif;background:var(--bg2);border:2px solid var(--rule);color:var(--mute)}
+:root[data-nx] .steps li.done i{background:var(--bg2);border-color:var(--mute);color:var(--ink)}
+:root[data-nx] .steps li.now{color:var(--ink);font-weight:700}:root[data-nx] .steps li.now i{background:var(--yel);border-color:var(--yel);color:var(--on)}
+/* one accent: the next step */
+:root[data-nx] .commit{background:var(--yel);border-color:var(--yel);color:var(--on)}
+:root[data-nx] .lockb.bet,:root[data-nx] .lockb.fade,:root[data-nx] .lockb.pass{background:var(--yel);border-color:var(--yel);color:var(--on)}
+:root[data-nx] .sharebtn{background:var(--yel);border-color:var(--yel);color:var(--on)}
+/* selections are neutral */
+:root[data-nx] .dec button[aria-pressed=true],:root[data-nx] .units button[aria-pressed=true],:root[data-nx] .segc button[aria-pressed=true],:root[data-nx] .chips button[aria-pressed=true]{background:var(--sel)!important;border-color:var(--sel)!important;color:var(--onsel)!important}
+:root[data-nx] .dec button[aria-pressed=true] small{color:var(--onsel)!important}
+:root[data-nx] .rc.bet,:root[data-nx] .rc.fade,:root[data-nx] .rc.pass{background:var(--bg2);border-left-color:var(--edge)}
+:root[data-nx] .srow.bet,:root[data-nx] .srow.fade,:root[data-nx] .srow.pass{border-left-color:var(--edge)}
+:root[data-nx] .pill.you{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+:root[data-nx] .vs2>div:first-child .vl{color:var(--mute)}
+:root[data-nx] .sx{color:var(--mute)}
+:root[data-nx] .yel,:root[data-nx] .yg{color:var(--ink)}
+:root[data-nx] .gapb{color:var(--mute)}
+:root[data-nx] .rg.mine{border-color:var(--edge)}
+:root[data-nx] .path{border-color:var(--edge)}:root[data-nx] .path h3{color:var(--ink)}
+:root[data-nx] .rd{border-left-color:var(--edge)}
+:root[data-nx] .ppt tr.grp td{color:var(--mute);border-bottom-color:var(--rule)}:root[data-nx] .ppt tr.me td{color:var(--ink);background:var(--bg2)}
+:root[data-nx] .sdist i{background:var(--ink)}
+:root[data-nx] .st2.brink,:root[data-nx] .st2.long{border-color:var(--edge)}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='01424d7d59';
+<script>window.GC_BUILD='df066269dd';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=01424d7d59"></script>
+<script src="core.js?v=df066269dd"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -412,6 +455,7 @@ function lockSound(ids){
  if(best)setTimeout(()=>SFX.play(best),260);
 }
 
+let NX=false;try{NX=localStorage.getItem('gc.nx')==='1'||/[?&]nx=1/.test(location.search)}catch(e){}document.documentElement.toggleAttribute('data-nx',NX);
 let PM='blind';try{PM=localStorage.getItem('gc.pm')||'blind'}catch(e){}
 let VIEW='list',ONE=null,SEC={best:true,inj:false,pv:false};try{Object.assign(SEC,JSON.parse(localStorage.getItem('gc.sec')||'{}'))}catch(e){}
 const NICK={ARI:'cardinals',ATL:'falcons',BAL:'ravens',BUF:'bills',CAR:'panthers',CHI:'bears',CIN:'bengals',CLE:'browns',DAL:'cowboys',DEN:'broncos',DET:'lions',GB:'packers',HOU:'texans',IND:'colts',JAX:'jaguars',KC:'chiefs',LA:'rams',LAC:'chargers',LV:'raiders',MIA:'dolphins',MIN:'vikings',NE:'patriots',NO:'saints',NYG:'giants',NYJ:'jets',PHI:'eagles',PIT:'steelers',SEA:'seahawks',SF:'49ers',TB:'buccaneers',TEN:'titans',WAS:'commanders'};
@@ -447,7 +491,9 @@ function gut(){
  const rec=t=>(D.records[t]||[0,0]).slice(0,2).join('–');
  const st=g=>{const v=gut.picks[g.id];return !v?'A':L.isLk(gut,g,v)?'D':L.isRev(gut,g,v)?'C':'B'};
  const showScore=g=>g.m!=null&&(live||SHOWSC||st(g)==='D');
- const chips=`<div class="chips" role="group" aria-label="Week" style="margin-top:8px">${wks.map(w=>`<button data-wk="${w}" aria-pressed="${w===gutWk}">Wk ${w}${w>=D.current_week?'':' · practice'}</button>`).join('')}</div>`;
+ const helpTxt=PM==='straight'?'Straight picks: the Vegas line shows up front. Pick a side or pass, choose your size, then lock. Switch to blind lines in Settings.':'Blind line: set your own spread before you see Vegas. Commit it to reveal the Vegas line, then bet your read, fade it or pass, and lock. Locked bets count toward your rank.';
+ const chips=NX?`<div class="wsel"><label class="sr" for="wkS">Week</label><select id="wkS">${wks.map(w=>`<option value="${w}" ${w===gutWk?'selected':''}>Week ${w}${w>=D.current_week?'':' · practice'}</option>`).join('')}</select><button class="help" data-help aria-label="How this works" aria-expanded="false">?</button></div><p class="note helpx" hidden>${helpTxt}</p>`
+  :`<div class="chips" role="group" aria-label="Week" style="margin-top:8px">${wks.map(w=>`<button data-wk="${w}" aria-pressed="${w===gutWk}">Wk ${w}${w>=D.current_week?'':' · practice'}</button>`).join('')}</div>`;
  const straight=g=>{const closed=live&&L.started(g),c=t=>L.TEAMC[t]||['#444','#888','#fff'];
   const tb=(t,d)=>`<button class="team tc qpb" data-qp="${d}" data-id="${E(g.id)}" style="--tc1:${c(t)[0]};--tc2:${c(t)[1]};--tct:${c(t)[2]}" ${closed?'disabled':''}><span class="hl">${t===g.h?'HOME':'AWAY'}</span><b>${E(t)}</b><span>${E(L.betText(g,t))}</span></button>`;
   return `<li class="gi" data-g="${E(g.id)}"><p class="note" style="margin:0">${E(L.kick(g))}</p>
@@ -502,7 +548,10 @@ function gut(){
   const v=gut.picks[g.id];
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
   const inj=injBlock(g);
-  return chips+`<div class="one">${body}</div>
+  const qpm=(v&&v.qp)||(PM==='straight'&&!v),steps=qpm?['Pick a side','Lock']:['Your line','See Vegas','Decide','Lock'];
+  const at=qpm?(state==='D'?2:state==='C'?1:0):(state==='D'?4:state==='C'?(v.dec?3:2):0);
+  const tracker=NX?`<ol class="steps" aria-label="Steps">${steps.map((t,j)=>`<li class="${j<at?'done':j===at?'now':''}" ${j===at?'aria-current="step"':''}><i>${j<at?'✓':j+1}</i>${t}</li>`).join('')}</ol>`:'';
+  return chips+tracker+`<div class="one">${body}</div>
    ${state==='C'&&g.bk?sec('best','Best odds','your books',bestBlock(g,v.rl??g.l)):''}
    ${sec('inj','Injuries',inj?E(`${g.a} −${g.ia.toFixed(1)} · ${g.h} −${g.ih.toFixed(1)} pts`):'none listed',inj||'<p class="note" style="margin:0">No key absences reported.</p>')}
    ${sec('pv','Game preview','ranks · last 5',preview(g,state==='C'||state==='D',L.lineText(g,Math.round(MP[g.i]*2)/2)))}
@@ -534,6 +583,11 @@ function gut(){
    <span class="sg"><span class="mu"><b>${E(g.a)} @ ${E(g.h)}</b><small>${E(shortKick(g))}</small>${fin}</span></span>
    ${cell('You',you,'you')}${cell('Vegas',vegas)}${cell('Bet',bet,'bt')}<span class="chev" aria-hidden="true">›</span></button>`};
  const c=L.closer(gut,{week:gutWk});
+ if(NX)return chips+`<p class="wkst">${PM==='straight'?'Straight picks':'Blind line'} · ${done.length} of ${games.length} locked${c.n?` · closer than Vegas ${c.you} of ${c.n}`:''}</p>
+ ${br.n?readout({...L.grade([]),...br,suPct:null,mae:null}).replace('class="ro"','class="ro" style="position:static"'):''}
+ <div class="slist"><div class="shead"><span>Game</span><span>You</span><span>Vegas</span><span>Bet</span><span></span></div>${games.map(row).join('')}</div>
+ ${nB||nC?`<div class="act" style="grid-template-columns:${nB&&nC?'1fr 1fr':'minmax(0,1fr)'}">${nB?`<button class="commit" style="margin:0;min-height:48px" data-act="revall">Commit all · ${nB}</button>`:''}${nC?`<button data-act="lockall">Lock all decided · ${nC}</button>`:''}</div>`:''}
+ ${nSet?`<button id="resetWk" class="quiet" style="margin-top:16px">Start week ${gutWk} over</button>`:''}`;
  return chips+`<div class="segc pmode" role="group" aria-label="How you pick"><button data-pm="blind" aria-pressed="${PM!=='straight'}">Blind line</button><button data-pm="straight" aria-pressed="${PM==='straight'}">Straight picks</button></div>
  <p class="note">${PM==='straight'?'Vegas line shown up front. Tap a game, pick a side or pass, then lock.':live?'Tap a game to set your line, commit it to see Vegas, then bet, fade or pass.':'Practice week: tap a game to play it. Results show once you lock.'}</p>
  ${live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`}
@@ -568,6 +622,8 @@ function shopCell(x){
 
 function bindGut(){
  document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{gutWk=+b.dataset.wk;ONE=null;VIEW='list';render()});
+ const ws=$('#wkS');if(ws)ws.onchange=()=>{gutWk=+ws.value;ONE=null;VIEW='list';render()};
+ const hb=document.querySelector('[data-help]');if(hb)hb.onclick=()=>{const h=document.querySelector('.helpx');if(!h)return;h.hidden=!h.hidden;hb.setAttribute('aria-expanded',String(!h.hidden))};
  const setView=v=>{VIEW=v;render();scrollTo(0,0)};
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ONE=b.dataset.open;setView('one')});
@@ -678,7 +734,9 @@ function bindRecord(){document.querySelectorAll('[data-rm]').forEach(b=>b.onclic
 
 function settingsView(){
  const D=L.D,cur=document.documentElement.dataset.pal,wk=D.current_week,mine=L.store.state.profiles.length;
- return `<section class="set"><h2>Colors</h2><div class="pals" role="group" aria-label="Color scheme">${PALS.map(([id,n,a,b,c])=>`<button data-pal="${id}" aria-pressed="${id===cur}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${E(n)}</button>`).join('')}</div></section>
+ return `<section class="set"><h2>New look (preview)</h2><label class="bk" style="min-height:44px"><input type="checkbox" id="nxT" ${NX?'checked':''}> Try the new layout and colors</label><p class="note" style="margin:4px 0 0">A cleaner design we're testing. Your picks aren't affected; switch back anytime.</p></section>
+ ${NX?`<section class="set"><h2>How you pick</h2><div class="segc" role="group" aria-label="How you pick"><button data-pm="blind" aria-pressed="${PM!=='straight'}">Blind line</button><button data-pm="straight" aria-pressed="${PM==='straight'}">Straight picks</button></div><p class="note" style="margin:6px 0 0">Blind line: set your own spread before you see Vegas. Straight picks: see Vegas first and just pick a side.</p></section>`:''}
+ <section class="set"><h2>Colors</h2><div class="pals" role="group" aria-label="Color scheme">${PALS.map(([id,n,a,b,c])=>`<button data-pal="${id}" aria-pressed="${id===cur}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${E(n)}</button>`).join('')}</div></section>
  <section class="set"><h2>Your sportsbooks</h2>${L.books().length?`<p class="note" style="margin:0 0 8px">Line shopping only checks the books you pick. None picked = all of them.</p><div class="bkl">${L.books().map(([k,t])=>`<label class="bk"><input type="checkbox" data-book="${E(k)}" ${(L.store.state.books||[]).includes(k)?'checked':''}> ${E(t)}</label>`).join('')}</div>`:`<p class="note" style="margin:0">The list of sportsbooks appears once live odds are connected (the GitHub setup). Then you can pick the ones you have accounts with.</p>`}</section>
  <section class="set"><h2>Your data</h2><p class="note" style="margin:0">${L.store.synced()?'Playbooks and picks are saved to your account and follow you across devices.':'Playbooks and picks are saved on this device only.'}<br>Stats and injuries updated ${E(D.updated)}.${D.lines_updated?` Live lines updated ${E(D.lines_updated)}.`:` Lines from the daily data feed.`} ${E(D.inj_note)}</p></section>
  <section class="set"><h2>Reset</h2>
@@ -696,6 +754,8 @@ function bindSettings(){
  document.querySelectorAll('[data-book]').forEach(c=>c.onchange=()=>{L.store.setBooks([...document.querySelectorAll('[data-book]:checked')].map(x=>x.dataset.book));toast('Saved')});
  const sx=$('#sfxT');if(sx)sx.onchange=()=>{SFX.set(sx.checked,null);if(sx.checked)SFX.play('win')};const vb=$('#vibT');if(vb)vb.onchange=()=>SFX.set(null,vb.checked);
  const sc=$('#scT');if(sc)sc.onchange=()=>{SHOWSC=sc.checked;try{localStorage.setItem('gc.scores',SHOWSC?'1':'0')}catch(e){};toast('Saved')};
+ const nt=$('#nxT');if(nt)nt.onchange=()=>{NX=nt.checked;try{localStorage.setItem('gc.nx',NX?'1':'0')}catch(e){};document.documentElement.toggleAttribute('data-nx',NX);render();scrollTo(0,0)};
+ document.querySelectorAll('.set [data-pm]').forEach(b=>b.onclick=()=>{PM=b.dataset.pm;try{localStorage.setItem('gc.pm',PM)}catch(e){};toast(PM==='straight'?'Straight picks':'Blind line');render()});
  const lt=$('#labT');if(lt)lt.onchange=()=>{LAB=lt.checked;try{localStorage.setItem('gc.lab',LAB?'1':'0')}catch(e){};render()};
  document.querySelectorAll('[data-pal]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{setPal(b.dataset.pal);render()}});
  const de=$('#defE');if(de)de.onchange=e=>{minE=Math.max(0,+e.target.value||0);try{localStorage.setItem('gc.minE',minE)}catch(_){};toast('Saved')};
@@ -905,7 +965,11 @@ async function shareGuide(T){
 }
 
 let LAB=false;try{LAB=localStorage.getItem('gc.lab')==='1'}catch(e){}
-function renderTabs(){const t=[['gut','Gut Instincts'],['record','My Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="sr">Settings</span>']];
+const ICO={gut:'<path d="M4 6h16M4 12h16M4 18h10"/>',record:'<path d="M5 20V10M12 20V4M19 20v-7"/>',team:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'};
+function renderTabsNX(){const t=[['gut','Picks'],['record','Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
+ if(!t.some(x=>x[0]===view))view='gut';
+ document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${ICO[v]?`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[v]}</svg>`:''}<span>${n}</span></button>`).join('');}
+function renderTabs(){if(NX)return renderTabsNX();const t=[['gut','Gut Instincts'],['record','My Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="sr">Settings</span>']];
  if(!t.some(x=>x[0]===view))view='gut';
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${n}</button>`).join('');}
 
