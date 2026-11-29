@@ -386,12 +386,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='6bb438fc93';
+<script>window.GC_BUILD='5f77ca6b4e';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=6bb438fc93"></script>
+<script src="core.js?v=5f77ca6b4e"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -835,8 +835,10 @@ function teamStatus(t){
 function guideRows(P,T,goal){
  const i=TORD.indexOf(T),k=[(goal||'po')+'_h',(goal||'po')+'_a'];
  return P.games.map(g=>{const ph=g[k[0]][i]/1000,pa=g[k[1]][i]/1000,mine=g.h===T||g.a===T;
-  const root=ph>=pa?g.h:g.a,over=root===g.h?g.a:g.h;return {g,ph,pa,mine,root,over,hi:Math.max(ph,pa),lo:Math.min(ph,pa),sw:Math.abs(ph-pa)}})
-  .sort((a,b)=>(b.mine-a.mine)||(b.sw-a.sw))}
+  const w=g['w_'+(goal||'po')],wi=w?w[i]:null,rel=mine||(w?wi!=='.':Math.abs(ph-pa)>=.01);
+  const root=wi&&wi!=='.'?(wi==='h'?g.h:g.a):ph>=pa?g.h:g.a,over=root===g.h?g.a:g.h,rh=root===g.h;
+  return {g,ph,pa,mine,rel,root,over,hi:rh?ph:pa,lo:rh?pa:ph,sw:Math.abs(ph-pa)}})
+  .sort((a,b)=>(b.mine-a.mine)||(b.rel-a.rel)||(b.sw-a.sw))}
 function teamView(){
  const P=L.D.po;
  if(!P)return `<p class="note">Playoff odds aren't available yet. They're added with the next data update.</p>`;
@@ -848,9 +850,9 @@ function teamView(){
  const T=CUR=(PEEK&&P.teams[PEEK]&&PEEK!==MYT)?PEEK:MYT,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],[sk,st]=teamStatus(t);
  const rec=`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`;
  const now=t.seed_now?`#${t.seed_now} seed`:'out of the playoffs';
- const G=goalsFor(P,T),goal=G.cur,rows=goal?guideRows(P,T,goal):[],own=rows.filter(r=>r.mine),rest=rows.filter(r=>!r.mine);
- const big=rest.filter(r=>r.sw>=.01),small=rest.filter(r=>r.sw<.01);
- const early=rest.length&&!rest.some(r=>r.sw>=.01);
+ const G=goalsFor(P,T),goal=G.cur,rows=goal?guideRows(P,T,goal):[],own=rows.filter(r=>r.mine),rest=rows.filter(r=>!r.mine&&r.rel);
+ const small=rows.filter(r=>!r.mine&&!r.rel);
+ const early=!rest.length&&small.length;
  const gr=r=>`<li class="rg ${r.mine?'mine':''}"><div class="rgt">${r.mine?'<span class="yg">Your game</span>':''}<span class="rf">Root for</span>${badge(r.root,1)}<b>${E(r.root)}</b><span class="note">over ${E(r.over)}</span><span class="sw">${r.sw>=.01?'+'+Math.round(r.sw*100):''}</span></div>
    <div class="rgb"><span>${E(r.root)} win: <b>${pctTxt(r.hi)}</b></span><span>${E(r.over)} win: ${pctTxt(r.lo)}</span><span class="note">${E(shortWhen(r.g))}</span></div></li>`;
  const conf=TORD.filter(x=>P.teams[x].conf===t.conf).sort((a,b)=>(P.teams[a].seed_now||99)-(P.teams[b].seed_now||99)||P.teams[b].po-P.teams[a].po);
@@ -864,15 +866,15 @@ function teamView(){
    <i class="stripes" aria-hidden="true"></i></div>`})()}
   ${(()=>{const tabs=['po','dv','s1'],val=k=>k==='po'?(t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)):k==='dv'?(t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)):(t.c1?'YES':pctTxt(t.s1));
    const items=goal?shareItems(P,T,40):[];const fin=it=>it.st!=='todo';
-   const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.d>=0?'helped':'hurt'} ${it.d>=0?'+':'−'}${Math.round(Math.abs(it.d)*100)}`:it.lo!=null?` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`:''}</small></div>${!fin(it)&&it.sw!=null&&it.sw>=.01&&!it.mine?`<em>+${Math.round(it.sw*100)}</em>`:''}</li>`;
+   const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null&&it.sw>=.01&&!it.mine?`<em>+${Math.round(it.sw*100)}</em>`:''}</li>`;
    return `<div class="gtabs" role="tablist" aria-label="What to root for" style="--tc1:${c[0]};--tct:${c[2]}">${tabs.map(k=>{const on=k===goal,avail=G.list.includes(k);return `<button role="tab" data-rg="${k}" aria-selected="${on}" ${avail?'':'aria-disabled="true"'}><span>${GOALS[k][0]}</span><b>${val(k)}</b></button>`}).join('')}</div>
    <section class="gpanel" style="--tc1:${c[0]}">
    ${!goal?`<p class="note" style="margin:0">${t.epo?`${T} is out, so this week's games don't change anything for them.`:`${T} has it all locked up. Enjoy the show.`}</p>`:`
     ${G.list.includes(goal)&&goal!==G.auto?'':`<p class="note" style="margin:0 0 6px">Most at stake this week: <b>${GOALS[goal][1]}</b>.</p>`}
     <h3 class="cktitle">Week ${P.week} checklist</h3>
-    ${goal==='po'&&t.po<.01&&path&&path.found?`<p class="note">A long shot. Here's what has to go right this week:</p>`:early?(P.week<=5?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet.</p>`:`<p class="note">No other game this week moves ${T}'s odds much.</p>`):''}
+    ${goal==='po'&&t.po<.01&&path&&path.found?`<p class="note">A long shot. Here's what has to go right this week:</p>`:early?(P.week<=5?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet.</p>`:`<p class="note">No other game this week can affect ${E(nick(T))}.</p>`):''}
     <ul class="ckl">${items.map(row).join('')}</ul>
-    ${small.length&&!early?`<details class="sec" data-sec="dm"><summary><span class="sx" aria-hidden="true">+</span><b>Doesn't matter much</b><small class="note">${small.length} game${small.length>1?'s':''}</small></summary><div class="sb"><p class="note" style="margin:0">${small.map(r=>E(r.g.a+' @ '+r.g.h)).join(' · ')}</p></div></details>`:''}
+    ${small.length?`<details class="sec" data-sec="dm"><summary><span class="sx" aria-hidden="true">+</span><b>Can't affect the ${E(nick(T))}</b><small class="note">${small.length} game${small.length>1?'s':''}</small></summary><div class="sb"><p class="note" style="margin:0">${small.map(r=>E(r.g.a+' @ '+r.g.h)).join(' · ')}</p></div></details>`:''}
     ${goal==='po'&&!t.cpo&&!t.epo&&t.po>=.005?`<div class="sdist" aria-label="Chance of each seed">${(()=>{const v=[...sd,1-t.po],mx=Math.max(...v,.01);return v.map((x,j)=>`<div class="${j===7?'out':''}"><span>${x>=.005?Math.round(x*100)+'%':''}</span><i style="height:${x>0?Math.max(2,Math.round(x/mx*56)):0}px"></i><small>${j===7?'Out':'#'+(j+1)}</small></div>`).join('')})()}</div><p class="note" style="margin:2px 0 0;text-align:center;font-size:12px">Chance of each playoff seed</p>`:''}
     ${path&&goal==='po'?`<section class="path"><h3>How ${T} gets in</h3>${path.found?`<p>Win out${path.must.length?`, and these have to happen this week: <b>${path.must.map(E).join(', ')}</b>`:''}${path.helps.length?`. Biggest help this week: <b>${path.helps.map(x=>E(x)+' wins').join(', ')}</b>`:''}.</p>`:`<p>No path found in our simulations, but ${T} isn't mathematically eliminated yet.</p>`}</section>`:''}
 `}
@@ -894,10 +896,11 @@ function condTxt(c,T){
 function playedBlock(P,T,goal){
  const i=TORD.indexOf(T),pl=(P.played||[]);if(!pl.length)return '';
  const rows=pl.map(g=>{const h=g[goal+'_h'][i]/1000,a=g[goal+'_a'][i]/1000,mine=g.h===T||g.a===T,got=g.win==='h'?h:a,alt=g.win==='h'?a:h;
-  return {g,mine,d:got-alt}}).filter(r=>r.mine||Math.abs(r.d)>=.01).sort((a,b)=>(b.mine-a.mine)||Math.abs(b.d)-Math.abs(a.d));
+  const w=g['w_'+goal],rel=mine||(w?w[i]!=='.':Math.abs(got-alt)>=.01);
+  return {g,mine,rel,d:got-alt}}).filter(r=>r.rel).sort((a,b)=>(b.mine-a.mine)||Math.abs(b.d)-Math.abs(a.d));
  const line=r=>{const g=r.g,w=g.win==='h'?g.h:g.a,l=g.win==='h'?g.a:g.h,ws=g.win==='h'?g.hs:g.as_,ls=g.win==='h'?g.as_:g.hs,good=r.d>=0;
-  return `<li class="pg ${good?'good':'bad'}"><span class="pi" aria-hidden="true">${good?'✓':'✗'}</span><span>${g.win==='t'?`${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs} (tie)`:`${E(w)} ${ws}, ${E(l)} ${ls}`}${r.mine?' <small class="note">your game</small>':''}</span><b>${good?'Helped':'Hurt'} ${r.d>=0?'+':'−'}${Math.round(Math.abs(r.d)*100)}</b></li>`};
- return `<h3 class="ph">Already played this week</h3>${rows.length?`<ul class="pgl">${rows.map(line).join('')}</ul>`:''}<p class="note" style="margin-top:4px">${pl.length-rows.length?`${pl.length-rows.length} other result${pl.length-rows.length>1?'s':''} barely mattered for ${T}.`:''}</p>`}
+  return `<li class="pg ${good?'good':'bad'}"><span class="pi" aria-hidden="true">${good?'✓':'✗'}</span><span>${g.win==='t'?`${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs} (tie)`:`${E(w)} ${ws}, ${E(l)} ${ls}`}${r.mine?' <small class="note">your game</small>':''}</span><b>${good?'Helped':'Hurt'} ${Math.abs(r.d)<.005?'a little':(r.d>=0?'+':'−')+Math.round(Math.abs(r.d)*100)}</b></li>`};
+ return `<h3 class="ph">Already played this week</h3>${rows.length?`<ul class="pgl">${rows.map(line).join('')}</ul>`:''}<p class="note" style="margin-top:4px">${pl.length-rows.length?`${pl.length-rows.length} other result${pl.length-rows.length>1?'s':''} couldn't affect ${E(nick(T))}.`:''}</p>`}
 const ROADT={po:'Road to the playoffs',dv:'Road to the division title',s1:'Road to the #1 seed'};
 function seasonItems(P,T,goal){
  const t=P.teams[T],r=(t.road||{})[goal]||{},out=[];
@@ -918,7 +921,7 @@ function seasonBlock(t,T,goal,c){
  const r=t.road;if(!r)return '';const key=goal,done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1,dead=goal==='po'?t.epo:goal==='dv'?t.ediv:false;
  const hd=roadHead(t,T,goal),its=done||dead?[]:seasonItems(L.D.po,T,goal),forced=((r[goal]||{}).season||{}).forced;
  let lastWk=null;const rows=its.map(it=>{const h=it.wk!==lastWk?`<li class="wkh">Week ${it.wk}${it.wk===L.D.po.week?' · this week':''}</li>`:'';lastWk=it.wk;
-  return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.d>=0?'helped':'hurt'} ${it.d>=0?'+':'−'}${Math.round(Math.abs(it.d)*100)}`:it.lo!=null?` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`:''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
+  return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
  const tb=(r.table||[]).filter(x=>x.n>=.003),firstSure=tb.slice().reverse().find(x=>x[key]>=.95);
  return `<section class="gpanel spanel" style="--tc1:${c[0]}"><h2 class="sptitle">${ROADT[goal]}</h2>
   ${hd?`<p class="rd ${hd.cls}">${hd.html}</p>`:''}
@@ -977,13 +980,14 @@ function shareItems(P,T,max){
  const t=P.teams[T],goal=goalsFor(P,T).cur,i=TORD.indexOf(T),out=[];
  const fin=g=>{const hw=g.win==='h';return `Final: ${hw?g.h:g.a} ${hw?g.hs:g.as_}, ${hw?g.a:g.h} ${hw?g.as_:g.hs}`};
  (P.played||[]).forEach(g=>{const mine=g.h===T||g.a===T;let want,imp=0;
-  if(mine)want=T;else if(goal){const h=g[goal+'_h'][i],a=g[goal+'_a'][i];imp=Math.abs(h-a)/1000;if(imp<.01)return;want=h>=a?g.h:g.a}else return;
+  if(mine)want=T;else if(goal){const h=g[goal+'_h'][i],a=g[goal+'_a'][i],w=g['w_'+goal];imp=Math.abs(h-a)/1000;
+   if(w){if(w[i]==='.')return;want=w[i]==='h'?g.h:g.a}else{if(imp<.01)return;want=h>=a?g.h:g.a}}else return;
   const won=g.win==='h'?g.h:g.win==='a'?g.a:null;
   const got=goal?(g.win==='h'?g[goal+'_h'][i]:g[goal+'_a'][i])/1000:null,alt=goal?(g.win==='h'?g[goal+'_a'][i]:g[goal+'_h'][i])/1000:null;
   out.push({w:want,l:want===g.h?g.a:g.h,mine,imp:mine?9:imp,st:won===want?'yes':'no',sub:fin(g),d:goal?got-alt:null})});
  const longshot=goal==='po'&&t.po<.01&&t.path&&t.path.found,pick=longshot?[...t.path.must,...t.path.helps]:[];
  (goal?guideRows(P,T,goal):P.games.filter(g=>g.h===T||g.a===T).map(g=>({g,mine:1,root:T,over:g.h===T?g.a:g.h,sw:1}))).forEach(r=>{
-  if(!r.mine){if(longshot){if(!pick.includes(r.root)&&!pick.includes(r.over))return;if(pick.includes(r.over)){const z=r.root;r.root=r.over;r.over=z}}else if(r.sw<.01)return}
+  if(!r.mine){if(longshot){if(!pick.includes(r.root)&&!pick.includes(r.over))return;if(pick.includes(r.over)){const z=r.root;r.root=r.over;r.over=z}}else if(!r.rel)return}
   out.push({w:r.mine?T:r.root,l:r.mine?(r.g.h===T?r.g.a:r.g.h):r.over,mine:!!r.mine,imp:r.mine?9:(longshot?1:r.sw),st:'todo',sub:shortWhen(r.g),lo:longshot?null:r.lo,hi:longshot?null:r.hi,sw:longshot?null:r.sw})});
  return out.sort((a,b)=>b.imp-a.imp).slice(0,max)}
 function goalStat(t,goal){
