@@ -386,12 +386,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='fed40ea733';
+<script>window.GC_BUILD='c6d3d58cbc';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=fed40ea733"></script>
+<script src="core.js?v=c6d3d58cbc"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -901,7 +901,6 @@ function playedBlock(P,T,goal){
 const ROADT={po:'Road to the playoffs',dv:'Road to the division title',s1:'Road to the #1 seed'};
 function seasonItems(P,T,goal){
  const t=P.teams[T],r=(t.road||{})[goal]||{},out=[];
- shareItems(P,T,40).filter(i=>i.st!=='todo').forEach(i=>out.push({...i,wk:P.week,imp:i.mine?9:Math.abs(i.d||0)}));
  ((r.season||{}).games||[]).forEach(g=>{const l=g.want===g.h?g.a:g.h;
   out.push({wk:g.wk,w:g.want,l,mine:g.mine,st:'todo',sub:shortWhen(g),lo:g.lo,hi:g.hi,sw:g.hi!=null?g.hi-g.lo:null,must:g.mine&&g.lo!=null&&g.lo<.01&&g.hi>.02,imp:g.mine?9:(g.hi!=null?g.hi-g.lo:0)})});
  return out}
@@ -1001,7 +1000,7 @@ async function drawShare(T,style,size){
  const txt=(s,X,Y,font,col,al)=>{x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left'};
  const fit=(s,maxW,w,sz,f)=>{x.font=F(w,sz,f);while(x.measureText(s).width>maxW&&sz>20){sz-=2;x.font=F(w,sz,f)}return sz};
  const G=goalsFor(P,T),goal=G.cur,road=style==='road'&&goal,N=nick(T).toUpperCase();
- const items=road?(()=>{const a=seasonItems(P,T,goal),mx=story?8:6,done=a.filter(i=>i.st!=='todo').sort((p,q)=>q.imp-p.imp),own=a.filter(i=>i.mine&&i.st==='todo'),out=done.map(i=>({...i,sub:`Week ${i.wk} · ${i.sub}`,tag:`WK ${i.wk}`}));
+ const items=road?(()=>{const a=seasonItems(P,T,goal),done=[],own=a.filter(i=>i.mine&&i.st==='todo'),out=done.map(i=>({...i,sub:`Week ${i.wk} · ${i.sub}`,tag:`WK ${i.wk}`}));
    if(own.length)out.push({w:T,l:own[0].l,mine:true,st:'todo',line:own.length>1?`${nick(T)} win their last ${own.length}`:`${nick(T)} beat ${nick(own[0].l)}`,sub:own.length>1?own.map(i=>(i.l)).join(' · '):`Week ${own[0].wk} · ${own[0].sub}`,tag:own.length>1?'':`WK ${own[0].wk}`,keepSub:own.length>1});
    const help=a.filter(i=>!i.mine&&i.st==='todo'),byL={};help.forEach(i=>{(byL[i.l]=byL[i.l]||[]).push(i)});
    const need=((t.road||{})[goal]||{}).need||[],grp=[];
