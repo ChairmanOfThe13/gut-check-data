@@ -395,12 +395,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='fa029215e5';
+<script>window.GC_BUILD='e412d5a0e3';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=fa029215e5"></script>
+<script src="core.js?v=e412d5a0e3"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1146,8 +1146,8 @@ async function drawPicks(w,ids,size){
  const city=T?(CITY[T]||'').toUpperCase():'';
  if(city){x.save();x.globalAlpha=.07;x.fillStyle=ink;x.translate(W/2,FY*.62);x.rotate(-Math.PI/14);x.font=tf(story?260:210);x.textAlign='center';x.fillText(city,0,0);x.fillText(city,0,story?300:240);x.restore();x.textAlign='left'}
  const done=items.length&&items.every(i=>i.res),wr={w:0,l:0,p:0};items.forEach(i=>{if(i.res==='W')wr.w++;else if(i.res==='L')wr.l++;else if(i.res==='P')wr.p++});
- let y=story?150:92;
- x.font=F(700,story?34:30,'a');x.fillStyle=acc;x.fillText(`${city?city+'  ·  ':''}WEEK ${w} ${done?'RESULTS':'PICKS'}`.split('').join(String.fromCharCode(8202)),70,y);
+ let y=story?200:134;
+ {const wsz=story?112:96,wt=`WEEK ${w}`;txt(wt,64,y,F(700,wsz,'n'),acc);if(done){x.font=F(700,wsz,'n');txt('RESULTS',64+x.measureText(wt+'  ').width,y,F(700,wsz,'n'),ink)}}y-=story?24:20;
  const title=items.length===1?'MY TOP PICK':`MY TOP ${items.length} PICKS`,ns=fitT(title,done?W-400:W-130,story?200:160);y+=Math.round((story?200:160)*TF.k*.9)+(story?40:30);jersey(title,62,y,ns);
  if(done)jersey(L.rec(wr),W-70,y,story?110:90,'right');
  y+=story?44:32;x.fillStyle=acc;x.fillRect(0,y,W,story?18:14);x.fillStyle=ink;x.fillRect(0,y+(story?26:20),W,story?8:6);x.fillStyle=acc;x.fillRect(0,y+(story?42:32),W,story?18:14);
