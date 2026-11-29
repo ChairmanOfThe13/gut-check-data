@@ -346,12 +346,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='df066269dd';
+<script>window.GC_BUILD='e9733b0431';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=df066269dd"></script>
+<script src="core.js?v=e9733b0431"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -868,6 +868,17 @@ function bindTeam(){
  document.querySelectorAll('details.sec').forEach(d=>d.ontoggle=()=>{const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});
  const sb=document.querySelector('[data-share]');if(sb)sb.onclick=()=>shareGuide(CUR);
 }
+
+const CITY={ARI:'Arizona',ATL:'Atlanta',BAL:'Baltimore',BUF:'Buffalo',CAR:'Carolina',CHI:'Chicago',CIN:'Cincinnati',CLE:'Cleveland',DAL:'Dallas',DEN:'Denver',DET:'Detroit',GB:'Green Bay',HOU:'Houston',IND:'Indianapolis',JAX:'Jacksonville',KC:'Kansas City',LA:'Los Angeles',LAC:'Los Angeles',LV:'Las Vegas',MIA:'Miami',MIN:'Minnesota',NE:'New England',NO:'New Orleans',NYG:'New York',NYJ:'New York',PHI:'Philadelphia',PIT:'Pittsburgh',SF:'San Francisco',SEA:'Seattle',TB:'Tampa Bay',TEN:'Tennessee',WAS:'Washington'};
+// free (SIL Open Font License) athletic fonts, matched to each team's general feel; not the teams' own fonts
+const TFONTS={classic:['GC Classic','fonts/Graduate-Regular.ttf',.82],slab:['GC Slab','fonts/AlfaSlabOne-Regular.ttf',.86],modern:['GC Modern','fonts/RussoOne-Regular.ttf',.9],block:['GC Block','fonts/BebasNeue-Regular.ttf',1.18]};
+const TSTYLE={GB:'classic',CHI:'classic',NYG:'classic',DET:'classic',WAS:'classic',KC:'classic',IND:'classic',PIT:'slab',CLE:'slab',DAL:'slab',LV:'slab',NO:'slab',NYJ:'slab',MIA:'block',LA:'block',SF:'block',BUF:'block',PHI:'block'};
+const _tf={};
+async function teamFont(T){const k=TSTYLE[T]||'modern',[fam,url,sc]=TFONTS[k];
+ if(!_tf[k])_tf[k]=(async()=>{try{const f=new FontFace(fam,`url(${url})`);await f.load();document.fonts.add(f);return true}catch(e){return false}})();
+ const ok=await _tf[k];return ok?{fam,k:sc}:{fam:'Archivo Narrow',k:1}}
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const contrastOn=(bg,fg)=>{const a=lum(bg),b=lum(fg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=2.2};
 // ---- share image: Checklist (default) or Headline style; post 1080x1350 or story 1080x1920
 const TAGS={ARI:'#BirdGang',ATL:'#RiseUp',BAL:'#RavensFlock',BUF:'#BillsMafia',CAR:'#KeepPounding',CHI:'#DaBears',CIN:'#RuleTheJungle',CLE:'#DawgPound',DAL:'#CowboysNation',DEN:'#BroncosCountry',DET:'#OnePride',GB:'#GoPackGo',HOU:'#HTownMade',IND:'#ForTheShoe',JAX:'#DUUUVAL',KC:'#ChiefsKingdom',LV:'#RaiderNation',LAC:'#BoltUp',LA:'#RamsHouse',MIA:'#FinsUp',MIN:'#Skol',NE:'#ForeverNE',NO:'#WhoDat',NYG:'#TogetherBlue',NYJ:'#TakeFlight',PHI:'#FlyEaglesFly',PIT:'#HereWeGo',SF:'#FTTB',SEA:'#GoHawks',TB:'#GoBucs',TEN:'#TitanUp',WAS:'#HTTC'};
 const nick=t=>t==='SF'?'49ers':(NICK[t]||t).replace(/^./,c=>c.toUpperCase());
@@ -916,18 +927,24 @@ async function drawShare(T,style,size){
  const title=allDone?`Week ${P.week} results`:anyDone?`Week ${P.week} checklist`:story?`Week ${P.week} checklist`:'Sunday checklist';
  const why=!goal?(t.epo?'Playing spoiler':'All locked up'):G.list.length>1?`Rooting for ${GOALS[goal][1]}`:'';
  {
-  // one design: team-color background, checklist lines all the same size
-  x.fillStyle=c[0];x.fillRect(0,0,W,FY);x.globalAlpha=.08;x.fillStyle='#fff';for(let X=120;X<W;X+=120)x.fillRect(X,0,5,FY);x.globalAlpha=1;
-  const ink=c[2];
-  let y=story?170:100;
-  txt(`WEEK ${P.week} ROOTING GUIDE`,72,y,F(700,story?36:32,'a'),ink);
-  const ns=fit(N,W-420,700,story?220:170,'n');y+=story?220:170;txt(N,60,y,F(700,ns,'n'),ink);
-  txt(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-72,y,F(700,story?100:82,'n'),ink,'right');
-  y+=story?40:26;x.globalAlpha=.5;x.fillStyle=ink;x.fillRect(64,y,W-128,4);x.globalAlpha=1;
-  y+=story?110:84;txt(title,64,y,F(700,story?88:72,'n'),ink);
+  // team-styled: team colors, a free athletic font matched to the team's feel, jersey outline, sleeve stripes, city watermark
+  const ink=c[2],acc=contrastOn(c[0],c[1])?c[1]:ink,TF=await teamFont(T),tf=(sz)=>`${Math.round(sz*TF.k)}px "${TF.fam}",Archivo,sans-serif`;
+  const fitT=(s,maxW,sz)=>{x.font=tf(sz);while(x.measureText(s).width>maxW&&sz>20){sz-=2;x.font=tf(sz)}return sz};
+  const jersey=(s,X,Y,sz,al)=>{x.font=tf(sz);x.textAlign=al||'left';x.lineJoin='round';x.lineWidth=Math.max(6,sz*TF.k*.09);x.strokeStyle=acc===ink?'rgba(0,0,0,.35)':acc;x.strokeText(s,X,Y);x.fillStyle=ink;x.fillText(s,X,Y);x.textAlign='left'};
+  x.fillStyle=c[0];x.fillRect(0,0,W,FY);
+  // city watermark
+  const city=(CITY[T]||'').toUpperCase();x.save();x.globalAlpha=.07;x.fillStyle=ink;x.translate(W/2,FY*.62);x.rotate(-Math.PI/14);
+  x.font=tf(story?260:210);x.textAlign='center';x.fillText(city,0,0);x.fillText(city,0,story?300:240);x.restore();x.textAlign='left';
+  let y=story?150:92;
+  x.font=F(700,story?34:30,'a');x.fillStyle=acc;x.fillText(`${city}  ·  WEEK ${P.week} ROOTING GUIDE`.split('').join(String.fromCharCode(8202)),70,y);
+  const ns=fitT(N,W-400,story?200:160);y+=Math.round((story?200:160)*TF.k*.9)+(story?40:30);jersey(N,62,y,ns);
+  jersey(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-70,y,story?110:90,'right');
+  // sleeve stripes
+  y+=story?44:32;x.fillStyle=acc;x.fillRect(0,y,W,story?18:14);x.fillStyle=ink;x.fillRect(0,y+(story?26:20),W,story?8:6);x.fillStyle=acc;x.fillRect(0,y+(story?42:32),W,story?18:14);
+  y+=story?150:118;x.font=tf(story?80:64);x.fillStyle=ink;x.fillText(title,64,y);
   if(why){y+=story?56:46;x.globalAlpha=.85;txt(why,68,y,F(500,story?34:30,'a'),ink);x.globalAlpha=1}
   y+=story?60:40;
-  const statH=story?190:130,rowH=items.length?Math.max(120,Math.min(story?280:170,(FY-statH-y)/items.length)):120,k=Math.min(rowH/124,story?1.75:1.3);
+  const statH=story?190:130,rowH=items.length?Math.max(116,Math.min(story?280:165,(FY-statH-y)/items.length)):116,k=Math.min(rowH/124,story?1.75:1.3);
   const s2=Math.round(68*k),bs0=Math.round(56*k);
   const box=(X,Y,st)=>{if(st!=='todo')return tick(X,Y,s2,st);rr(X,Y,s2,s2,12);x.lineWidth=7;x.strokeStyle=ink;x.stroke()};
   items.forEach(it=>{box(68,y,it.st);
@@ -936,8 +953,9 @@ async function drawShare(T,style,size){
    x.globalAlpha=it.st==='no'?.5:.8;txt(it.sub,68+s2+36,y+s2*.66+Math.round(40*k),F(400,Math.round(26*Math.min(k,1.4)),'a'),ink);x.globalAlpha=1;
    y+=rowH});
   if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),ink);y+=90}
-  y=Math.max(y+10,FY-statH+(story?40:20));rr(64,y,W-128,story?110:92,20);x.globalAlpha=.25;x.fillStyle='#000';x.fill();x.globalAlpha=1;
-  txt(goalStat(t,goal||'po'),W/2,y+(story?72:61),F(700,story?54:46,'n'),ink,'center');
+  y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);
+  x.fillStyle=acc===ink?'rgba(0,0,0,.28)':acc;x.fill();
+  txt(goalStat(t,goal||'po'),W/2,y+sh*.66,F(700,story?54:46,'n'),acc===ink?ink:(lum(acc)>.45?'#111':'#fff'),'center');
  }
  footer();
  return cv;
