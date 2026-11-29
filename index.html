@@ -386,12 +386,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='731e1fa8cc';
+<script>window.GC_BUILD='6bb438fc93';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=731e1fa8cc"></script>
+<script src="core.js?v=6bb438fc93"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -911,7 +911,7 @@ function roadHead(t,T,goal){
  if(dead)return {cls:'bad',html:`${T} can no longer ${nm}.`};
  if(!r.remaining)return null;
  if(g.winout>=.995)return {cls:'good',html:`<b>${T} controls its own destiny.</b> Win out and it will ${nm}.`};
- if(g.need)return {cls:'',html:`<b>Win out, and ${g.need.map(c=>E(condTxt(c,T))).join(', and ')}.</b>${g.p_need!=null?`<br><span class="note">If ${T} wins out, that help comes through about ${pctTxt(g.p_need)} of the time.</span>`:''}`};
+ if(g.need)return {cls:'',html:`<b>A sure way in: win out, and ${g.need.map(c=>E(condTxt(c,T))).join(', and ')}.</b> Less help can still work; every result below improves the odds.${g.p_need!=null?`<br><span class="note">If ${T} wins out, that help comes through about ${pctTxt(g.p_need)} of the time.</span>`:''}`};
  if(g.helps&&g.winout>0)return {cls:'',html:`<b>${T} needs help.</b> Even winning out only gets it done ${pctTxt(g.winout)} of the time. What helps most: ${g.helps.map(c=>E(condTxt(c,T))).join('; ')}.`};
  return {cls:'bad',html:`Even winning out isn't enough in our simulations, but it isn't mathematically over.`}}
 function seasonBlock(t,T,goal,c){
@@ -971,7 +971,7 @@ const nick=t=>t==='SF'?'49ers':(NICK[t]||t).replace(/^./,c=>c.toUpperCase());
 function roadLine(t,T,goal){const r=t.road||{},g=r[goal]||{},nm={po:'it\'s in',dv:'it wins the division',s1:'it gets the #1 seed'}[goal];
  const done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1;if(done)return 'Clinched.';if(!r.remaining)return '';
  if(g.winout>=.995)return `Controls its own destiny: win out and ${nm}.`;
- if(g.need)return `Win out, and ${g.need.map(c=>condTxt(c,T)).join(', and ')}.`;
+ if(g.need)return `A sure way in: win out, and ${g.need.map(c=>condTxt(c,T)).join(', and ')}.`;
  if(g.helps&&g.winout>0)return `Needs help even if it wins out. Biggest help: ${condTxt(g.helps[0],T)}.`;return ''}
 function shareItems(P,T,max){
  const t=P.teams[T],goal=goalsFor(P,T).cur,i=TORD.indexOf(T),out=[];
@@ -1003,12 +1003,12 @@ async function drawShare(T,style,size){
  const items=road?(()=>{const a=seasonItems(P,T,goal),done=[],own=a.filter(i=>i.mine&&i.st==='todo'),out=done.map(i=>({...i,sub:`Week ${i.wk} · ${i.sub}`,tag:`WK ${i.wk}`}));
    if(own.length)out.push({w:T,l:own[0].l,mine:true,st:'todo',line:own.length>1?`${nick(T)} win their last ${own.length}`:`${nick(T)} beat ${nick(own[0].l)}`,sub:own.length>1?own.map(i=>(i.l)).join(' · '):`Week ${own[0].wk} · ${own[0].sub}`,tag:own.length>1?'':`WK ${own[0].wk}`,keepSub:own.length>1});
    const help=a.filter(i=>!i.mine&&i.st==='todo'),byL={};help.forEach(i=>{(byL[i.l]=byL[i.l]||[]).push(i)});
-   const need=((t.road||{})[goal]||{}).need||[],grp=[];
+   const rg=((t.road||{})[goal]||{}),need=(rg.need||[]).concat(rg.helps||[]),grp=[];
    Object.entries(byL).forEach(([L2,gs])=>{gs.sort((p,q)=>p.wk-q.wk);const imp=gs.reduce((z,i)=>z+i.imp,0);
     if(gs.length===1){const i=gs[0];grp.push({...i,sub:`Week ${i.wk} · ${i.sub}`,tag:`WK ${i.wk}`,imp});return}
     const nd=need.find(c=>c.k==='loses'&&c.tm===L2),n=nd?nd.n:null;
     grp.push({w:gs[0].w,l:L2,mine:false,st:'todo',imp,wk:gs[0].wk,keepSub:true,tag:'',
-     line:n&&n<gs.length?`${nick(L2)} lose ${n}+ of these ${gs.length}`:n?`${nick(L2)} lose all ${gs.length}`:`${nick(L2)} lose (each one helps)`,
+     line:n&&nd.of&&nd.of!==gs.length&&!nd.other?`${nick(L2)} lose ${n}+ of their last ${nd.of}`:n&&n<gs.length?`${nick(L2)} lose ${n}+ of these ${gs.length}`:n?`${nick(L2)} lose all ${gs.length}`:`${nick(L2)} lose (each one helps)`,
      sub:'vs '+gs.map(i=>`${i.w} wk${i.wk}`).join(' · ')})});
    grp.sort((p,q)=>q.imp-p.imp).slice(0,Math.max(0,(story?12:9)-out.length)).forEach(i=>out.push(i));return out})():shareItems(P,T,story?6:4);
  const anyDone=items.some(i=>i.st!=='todo'),allDone=items.length&&items.every(i=>i.st!=='todo');
