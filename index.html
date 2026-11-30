@@ -346,6 +346,18 @@ header .hr{display:flex;align-items:center;gap:10px}
 .alldone{margin:8px 0;padding:12px;border-radius:12px;background:var(--bg2);border:1px solid var(--rule);text-align:center;font-weight:700}
 :root[data-nx] .sharebtn.sec{background:transparent;color:var(--yel);border:2px solid var(--yel);margin-top:4px}
 .ginfo>.sb{padding-top:4px}.ginfo .sec{margin:6px 0}
+.cmp{margin-top:8px;padding:10px 4px 4px}.cmph{margin:0 0 6px;text-align:center;font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.flag{position:relative;height:52px}.flag span{position:absolute;left:var(--lx);transform:translateX(-50%);white-space:nowrap;border-radius:10px;padding:3px 10px;text-align:center;font:700 17px "Archivo Narrow",sans-serif;line-height:1.15}
+.flag span small{display:block;font:800 10px Archivo,sans-serif;letter-spacing:.08em}
+.flag i{position:absolute;left:var(--x);width:4px;transform:translateX(-50%);border-radius:2px}
+.flag.you span{top:0;background:var(--yel);color:var(--on)}.flag.you i{bottom:0;height:12px;background:var(--yel)}
+.flag.veg span{bottom:0;background:#fff;color:#111}.flag.veg i{top:0;height:12px;background:#fff}
+.flag.veg.flip span{animation:vflip .7s ease-out}
+.bar2{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ca) 0 50%,var(--ch) 50%)}
+.bar2 .mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6;transform:translateX(-50%)}
+.bar2 .gapz{position:absolute;top:-3px;bottom:-3px;border-radius:3px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.85) 0 3px,rgba(0,0,0,.25) 3px 6px);box-shadow:0 0 0 2px var(--yel)}
+.ends2{display:flex;justify-content:space-between;margin-top:6px;font:700 12px Archivo,sans-serif;color:var(--mute)}
+.gapl{margin:8px 0 0;text-align:center;font-size:14px;color:var(--mute)}.gapl b{color:var(--yel)}
 .shs{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.shh b{font:700 18px "Archivo Narrow",sans-serif}.shh button{min-height:40px;width:40px;padding:0}
@@ -438,12 +450,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='e779a4daa8';
+<script>window.GC_BUILD='bac316bbb1';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=e779a4daa8"></script>
+<script src="core.js?v=bac316bbb1"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -600,7 +612,16 @@ function gut(){
    <button class="skipl" data-skip="${E(g.id)}">Already seen the Vegas line? Just pick a side</button></div>`};
  const pickBlock=g=>{const v=gut.picks[g.id],l=v.rl??g.l,diff=Math.round((v.m-l)*10)/10,read=v.qp||diff===0?null:(diff>0?g.h:g.a),s=st(g),locked=s==='D',shut=locked||closed(g),side=sideOf(g,v),res=locked&&side?L.cover(g,side,l):null;
   const fl=JUSTREV===g.id?' flip':'';
-  const boxes=v.qp?`<div class="vs2 solo"><div><span class="vl">Vegas</span><div class="pill vegas${fl}">${E(L.lineText(g,l))}</div></div></div>`:`<div class="vs2"><div><span class="vl">Your line</span><div class="pill you">${E(L.lineText(g,v.m))}</div></div><div><span class="vl">Vegas</span><div class="pill vegas${fl}">${E(L.lineText(g,l))}</div></div></div>`;
+  // one bar (same as the slider): your pin above, Vegas's pin below, the gap between them shaded
+  const words=x=>x===0?'Even':`${nick(x>0?g.h:g.a)} by ${Math.abs(x)}`,R=Math.max(7,Math.ceil(Math.max(Math.abs(v.m),Math.abs(l)))+3),X=x=>(x+R)/(2*R)*100,LX=x=>Math.max(22,Math.min(78,X(x)));
+  const pin=(k,lab,x)=>`<div class="flag ${k}${k==='veg'?fl:''}" style="--x:${X(x).toFixed(1)}%;--lx:${LX(x).toFixed(1)}%"><span><small>${lab}</small>${E(words(x))}</span><i></i></div>`;
+  const gapPts=Math.abs(Math.round((v.m-l)*10)/10),lo=Math.min(X(v.m),X(l)),hi=Math.max(X(v.m),X(l));
+  const boxes=`<div class="cmp" style="--ca:${tc(g.a)[0]};--ch:${tc(g.h)[0]}"><p class="cmph">Who’s favored, and by how much</p>
+   ${v.qp?'':pin('you','YOUR LINE',v.m)}
+   <div class="bar2">${v.qp?'':`<b class="gapz" style="left:${lo.toFixed(1)}%;width:${Math.max(.8,hi-lo).toFixed(1)}%"></b>`}<i class="mid"></i></div>
+   ${pin('veg','VEGAS',l)}
+   <div class="ends2"><span>◀ ${E(nick(g.a))}</span><span>Even</span><span>${E(nick(g.h))} ▶</span></div>
+   ${v.qp?'':`<p class="gapl">${gapPts?`<b>${gapPts} point${gapPts===1?'':'s'}</b> between your line and Vegas`:'<b>Same as Vegas</b>'}</p>`}</div>`;
   const fav=l>0?g.h:l<0?g.a:null,say=v.qp?`Vegas has ${fav?`the ${nick(fav)} by ${Math.abs(l)}`:'it even'}.`:read?`You like the ${nick(read)} more than Vegas does, by ${Math.abs(diff)} point${Math.abs(diff)===1?'':'s'}.`:'You matched Vegas exactly.';
   const ask=shut?'':read?` Want the ${nick(read)} ${L.sg(read===g.h?-l:l)}?`:' Which side do you want?';
   const sb=t=>{const c=tc(t),on=side===t;return `<button class="sidebtn${on?' on':''}${side&&!on?' dim':''}" data-side="${E(t)}" aria-pressed="${on}" ${shut?'disabled':''} style="--tc1:${c[0]};--tct:${c[2]}"><small>${on?'✓ YOUR PICK':t===read?'YOUR SIDE':t===g.h?'HOME':'AWAY'}</small><b>${E(sideTxt(g,t,l))}</b></button>`};
