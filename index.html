@@ -322,14 +322,6 @@ header .hr{display:flex;align-items:center;gap:10px}
 .mc .when{color:var(--mute);font-size:12px;white-space:nowrap}
 .ball{flex:none;width:24px;height:15px;border-radius:50%;background:var(--ink);transform:rotate(-24deg)}.ball.W{background:var(--win)}.ball.L{background:var(--loss)}.ball.P{background:var(--mute)}
 .ghd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ghd b{font:700 22px "Archivo Narrow",sans-serif;color:var(--ink)}.ghd small{width:100%;color:var(--mute);font-size:13px}
-.lnbig{text-align:center;font:700 30px "Archivo Narrow",sans-serif;color:var(--ink);margin:6px 0 10px;min-height:38px}
-.sld{display:flex;align-items:center;gap:8px}.sld span{flex:none;width:44px;text-align:center;font:800 14px Archivo,sans-serif;border-radius:8px;padding:6px 0}
-.sld .sa{background:var(--ca);color:var(--ta)}.sld .sh{background:var(--ch);color:var(--th)}
-.sld input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ca) 0 49.5%,var(--rule) 49.5% 50.5%,var(--ch) 50.5%);outline:none;margin:14px 0;touch-action:pan-y}
-.sld input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--yel);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:grab}
-.sld input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--yel);box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.sld input:focus-visible{box-shadow:0 0 0 3px var(--yel)}
-.fine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}.fine button{min-height:44px;font-weight:700}
 .vegas.flip{animation:vflip .7s ease-out}@keyframes vflip{0%{transform:rotateY(90deg);opacity:.2}60%{transform:rotateY(-12deg)}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.vegas.flip{animation:none}}
 .say{margin:10px 0 8px;padding:10px 12px;border-left:4px solid var(--yel);background:var(--bg2);border-radius:8px;color:var(--ink);font-size:15px}
@@ -358,6 +350,10 @@ header .hr{display:flex;align-items:center;gap:10px}
 .bar2 .gapz{position:absolute;top:-3px;bottom:-3px;border-radius:3px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.85) 0 3px,rgba(0,0,0,.25) 3px 6px);box-shadow:0 0 0 2px var(--yel)}
 .ends2{display:flex;justify-content:space-between;margin-top:6px;font:700 12px Archivo,sans-serif;color:var(--mute)}
 .gapl{margin:8px 0 0;text-align:center;font-size:14px;color:var(--mute)}.gapl b{color:var(--yel)}
+.flag span.ghost{left:var(--lx);background:transparent!important;color:var(--mute)!important;border:1px dashed var(--rule)}
+.two3{margin-top:12px}.two3 .team b{font-size:20px}
+.adj3{display:grid;grid-template-columns:54px 1fr 54px;gap:6px;margin-top:8px}.adj3>button{min-height:56px;font-size:26px;font-weight:700}
+.ev3{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.ev3 b{font:700 20px "Archivo Narrow",sans-serif}.ev3 small{font-size:11px;color:var(--mute);font-weight:500}
 .shs{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.shh b{font:700 18px "Archivo Narrow",sans-serif}.shh button{min-height:40px;width:40px;padding:0}
@@ -450,12 +446,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='bac316bbb1';
+<script>window.GC_BUILD='2749fa264b';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=bac316bbb1"></script>
+<script src="core.js?v=2749fa264b"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -599,29 +595,30 @@ function gut(){
  const tc=t=>L.TEAMC[t]||['#444','#888','#fff'];
  const sideTxt=(g,side,l)=>`${nick(side)} ${L.sg(side===g.h?-l:l)}`;
  const shortKick=g=>{const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'a':'p'}`};
- const helpTxt='For each game: 1) drag the slider to set your own line before you see Vegas, and lock it. 2) Vegas shows. Tap the team you want, or No pick. You can change your pick until kickoff, then it locks and counts toward your rank.';
+ const helpTxt='For each game: 1) tap who’s favored and use − / + to set your own line before you see Vegas, and lock it. 2) Vegas shows. Tap the team you want, or No pick. You can change your pick until kickoff, then it locks and counts toward your rank.';
  const chips=`<div class="wsel"><label class="sr" for="wkS">Week</label><select id="wkS">${wks.map(w=>`<option value="${w}" ${w===gutWk?'selected':''}>Week ${w}${w>=D.current_week?'':' · practice'}</option>`).join('')}</select><button class="help" data-help aria-label="How this works" aria-expanded="false">?</button></div><p class="note helpx" hidden>${helpTxt}</p>`;
  const sideOf=(g,v)=>L.betSide(g,v);
- const lineBlock=g=>{const v=gut.picks[g.id]?.m,set=v!=null;
-  const big=!set?'Drag toward the team you think wins':v===0?'Even game':`${nick(v>0?g.h:g.a)} by ${Math.abs(v)}`;
-  return `<div class="pk1"><h3 class="favq">Who wins, and by how much?</h3>
-   <div class="lnbig" id="lnbig" aria-live="polite">${E(big)}</div>
-   <div class="sld" style="--ca:${tc(g.a)[0]};--ch:${tc(g.h)[0]};--ta:${tc(g.a)[2]};--th:${tc(g.h)[2]}"><span class="sa">${E(g.a)}</span><input type="range" id="ln" data-id="${E(g.id)}" min="-21" max="21" step="0.5" value="${set?v:0}" aria-label="${E('Your line: left favors '+g.a+', right favors '+g.h)}"><span class="sh">${E(g.h)}</span></div>
-   <div class="fine"><button data-nudge="-0.5" aria-label="${E('Half point more for '+g.a)}">‹ ½</button><button data-even>Even</button><button data-nudge="0.5" aria-label="${E('Half point more for '+g.h)}">½ ›</button></div>
+ // the bar: team-colored like the matchup, Even in the middle; pins for your line (above) and Vegas (below)
+ const cbar=(g,mine,vegas,fl)=>{const words=x=>x===0?'Even':`${nick(x>0?g.h:g.a)} by ${Math.abs(x)}`,R=Math.max(7,Math.ceil(Math.max(Math.abs(mine??0),Math.abs(vegas??0)))+3),X=x=>(x+R)/(2*R)*100,LX=x=>Math.max(22,Math.min(78,X(x)));
+  const pin=(k,lab,x)=>`<div class="flag ${k}${k==='veg'?fl||'':''}" style="--x:${X(x).toFixed(1)}%;--lx:${LX(x).toFixed(1)}%"><span><small>${lab}</small>${E(words(x))}</span><i></i></div>`;
+  const both=mine!=null&&vegas!=null,gp=both?Math.abs(Math.round((mine-vegas)*10)/10):0,lo=both?Math.min(X(mine),X(vegas)):0,hi=both?Math.max(X(mine),X(vegas)):0;
+  return `<div class="cmp" style="--ca:${tc(g.a)[0]};--ch:${tc(g.h)[0]}"><p class="cmph">Who’s favored, and by how much</p>
+   ${mine!=null?pin('you','YOUR LINE',mine):'<div class="flag you"><span class="ghost" style="--lx:50%"><small>YOUR LINE</small>Pick who’s favored</span></div>'}
+   <div class="bar2">${both?`<b class="gapz" style="left:${lo.toFixed(1)}%;width:${Math.max(.8,hi-lo).toFixed(1)}%"></b>`:''}<i class="mid"></i></div>
+   ${vegas!=null?pin('veg','VEGAS',vegas):'<div class="flag veg"><span class="ghost" style="--lx:50%"><small>VEGAS</small>Hidden until you lock</span></div>'}
+   <div class="ends2"><span>◀ ${E(nick(g.a))}</span><span>Even</span><span>${E(nick(g.h))} ▶</span></div>
+   ${both?`<p class="gapl">${gp?`<b>${gp} point${gp===1?'':'s'}</b> between your line and Vegas`:'<b>Same as Vegas</b>'}</p>`:''}</div>`};
+ const lineBlock=g=>{const v=gut.picks[g.id]?.m,set=v!=null,fav=!set?null:v>0?'h':v<0?'a':'pk';
+  const tb=sd=>{const t=sd==='h'?g.h:g.a,c=tc(t),on=fav===sd;return `<button class="team tc${on?' on':''}${fav&&fav!=='pk'&&!on?' dim':''}" data-f="${sd}" aria-pressed="${on}" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}"><span class="hl">${sd==='h'?'HOME':'AWAY'}</span><b>${E(nick(t))}</b>${on?'<i class="ck" aria-hidden="true">✓</i>':''}</button>`};
+  const mid=!set?'Tap who’s favored':v===0?'Even game':`${nick(v>0?g.h:g.a)} by ${Math.abs(v)}`;
+  return `<div class="pk1">${cbar(g,set?v:null,null)}
+   <div class="tm2 two3" role="group" aria-label="Who is favored">${tb('a')}${tb('h')}</div>
+   <div class="adj3"><button data-s="-1" aria-label="Half point less" ${fav==null||fav==='pk'?'disabled':''}>−</button><button class="ev3" data-f="pk" aria-pressed="${fav==='pk'}"><b>${E(mid)}</b><small>${fav&&fav!=='pk'?'tap for even':'or tap for even'}</small></button><button data-s="1" aria-label="Half point more" ${fav==null||fav==='pk'?'disabled':''}>+</button></div>
    <button class="commit" data-rev="${E(g.id)}" ${set?'':'disabled'}>Lock my line<small>Then you’ll see Vegas. Your line can’t change after.</small></button>
    <button class="skipl" data-skip="${E(g.id)}">Already seen the Vegas line? Just pick a side</button></div>`};
  const pickBlock=g=>{const v=gut.picks[g.id],l=v.rl??g.l,diff=Math.round((v.m-l)*10)/10,read=v.qp||diff===0?null:(diff>0?g.h:g.a),s=st(g),locked=s==='D',shut=locked||closed(g),side=sideOf(g,v),res=locked&&side?L.cover(g,side,l):null;
   const fl=JUSTREV===g.id?' flip':'';
-  // one bar (same as the slider): your pin above, Vegas's pin below, the gap between them shaded
-  const words=x=>x===0?'Even':`${nick(x>0?g.h:g.a)} by ${Math.abs(x)}`,R=Math.max(7,Math.ceil(Math.max(Math.abs(v.m),Math.abs(l)))+3),X=x=>(x+R)/(2*R)*100,LX=x=>Math.max(22,Math.min(78,X(x)));
-  const pin=(k,lab,x)=>`<div class="flag ${k}${k==='veg'?fl:''}" style="--x:${X(x).toFixed(1)}%;--lx:${LX(x).toFixed(1)}%"><span><small>${lab}</small>${E(words(x))}</span><i></i></div>`;
-  const gapPts=Math.abs(Math.round((v.m-l)*10)/10),lo=Math.min(X(v.m),X(l)),hi=Math.max(X(v.m),X(l));
-  const boxes=`<div class="cmp" style="--ca:${tc(g.a)[0]};--ch:${tc(g.h)[0]}"><p class="cmph">Who’s favored, and by how much</p>
-   ${v.qp?'':pin('you','YOUR LINE',v.m)}
-   <div class="bar2">${v.qp?'':`<b class="gapz" style="left:${lo.toFixed(1)}%;width:${Math.max(.8,hi-lo).toFixed(1)}%"></b>`}<i class="mid"></i></div>
-   ${pin('veg','VEGAS',l)}
-   <div class="ends2"><span>◀ ${E(nick(g.a))}</span><span>Even</span><span>${E(nick(g.h))} ▶</span></div>
-   ${v.qp?'':`<p class="gapl">${gapPts?`<b>${gapPts} point${gapPts===1?'':'s'}</b> between your line and Vegas`:'<b>Same as Vegas</b>'}</p>`}</div>`;
+  const boxes=cbar(g,v.qp?null:v.m,l,fl).replace('<div class="flag you"><span class="ghost" style="--lx:50%"><small>YOUR LINE</small>Pick who’s favored</span></div>','');
   const fav=l>0?g.h:l<0?g.a:null,say=v.qp?`Vegas has ${fav?`the ${nick(fav)} by ${Math.abs(l)}`:'it even'}.`:read?`You like the ${nick(read)} more than Vegas does, by ${Math.abs(diff)} point${Math.abs(diff)===1?'':'s'}.`:'You matched Vegas exactly.';
   const ask=shut?'':read?` Want the ${nick(read)} ${L.sg(read===g.h?-l:l)}?`:' Which side do you want?';
   const sb=t=>{const c=tc(t),on=side===t;return `<button class="sidebtn${on?' on':''}${side&&!on?' dim':''}" data-side="${E(t)}" aria-pressed="${on}" ${shut?'disabled':''} style="--tc1:${c[0]};--tct:${c[2]}"><small>${on?'✓ YOUR PICK':t===read?'YOUR SIDE':t===g.h?'HOME':'AWAY'}</small><b>${E(sideTxt(g,t,l))}</b></button>`};
@@ -703,14 +700,10 @@ function bindGut(){
  const sg=$('#scG');if(sg)sg.onchange=()=>{SHOWSC=sg.checked;try{localStorage.setItem('gc.scores',SHOWSC?'1':'0')}catch(e){};render()};
  const keep=f=>{const y=scrollY;f();render();scrollTo(0,y)};
  const mode=gutWk>=L.D.current_week?'live':'practice';
- // line slider: live text while dragging, saved when let go
- const ln=$('#ln');if(ln){const id=ln.dataset.id,g=L.D.byId[id],big=$('#lnbig'),rb=document.querySelector('[data-rev]');
-  const txt=v=>v===0?'Even game':`${nick(v>0?g.h:g.a)} by ${Math.abs(v)}`;
-  const put=v=>{v=Math.max(-21,Math.min(21,Math.round(v*2)/2));ln.value=v;big.textContent=txt(v);if(rb)rb.disabled=false;return v};
-  ln.oninput=()=>put(+ln.value);ln.onchange=()=>L.store.setGut(id,put(+ln.value),mode);
-  document.querySelectorAll('[data-nudge]').forEach(b=>b.onclick=()=>{const cur=L.store.gut().picks[id]?.m??0;L.store.setGut(id,put(cur+ +b.dataset.nudge),mode)});
-  const ev=document.querySelector('[data-even]');if(ev)ev.onclick=()=>L.store.setGut(id,put(0),mode)}
- document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rev;if(!L.store.gut().picks[id]){const ln2=$('#ln');L.store.setGut(id,+(ln2?ln2.value:0),mode)}L.store.revealGame(id);JUSTREV=id;keep(()=>{})});
+ // your line: tap who's favored, then − / + by half points; Even in the middle
+ document.querySelectorAll('.pk1 [data-f]').forEach(b=>b.onclick=()=>{const id=ONE,cur=Math.abs(L.store.gut().picks[id]?.m||0)||3,f=b.dataset.f;keep(()=>L.store.setGut(id,f==='pk'?0:f==='h'?cur:-cur,mode))});
+ document.querySelectorAll('.pk1 [data-s]').forEach(b=>b.onclick=()=>{const id=ONE,cur=L.store.gut().picks[id]?.m;if(!cur)return;const n=Math.abs(cur)+0.5*+b.dataset.s;keep(()=>L.store.setGut(id,n<=0?0:Math.sign(cur)*n,mode))});
+ document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rev;if(!L.store.gut().picks[id])return;L.store.revealGame(id);JUSTREV=id;keep(()=>{})});
  document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.skip,g=L.D.byId[id];if(!g||g.l==null)return;L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);JUSTREV=id;ONE=id;setView('one')});
  document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{const id=ONE,g=L.D.byId[id],v=L.store.gut().picks[id];if(!g||!v)return;const t=b.dataset.side,l=v.rl??g.l,diff=v.m-l,read=v.qp||diff===0?null:(diff>0?g.h:g.a);
   const dec=t==='pass'?'pass':read?(t===read?'bet':'fade'):(t===g.h?'home':'away');
