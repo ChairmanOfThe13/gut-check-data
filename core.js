@@ -200,7 +200,7 @@
   // ----- per-game state (older whole-week reveals/locks still count) -----
   L.wk = g => g.s + '-' + g.w;
   L.isRev = (gut, g, v) => !!(v && g && (v.rev || (gut.submitted || {})[L.wk(g)]));
-  L.isLk = (gut, g, v) => !!(v && g && (v.lk || (gut.locked || {})[L.wk(g)]));
+  L.isLk = (gut, g, v) => !!(v && g && (v.lk || (gut.locked || {})[L.wk(g)] || (v.dec && L.isRev(gut, g, v) && L.started(g))));   // a saved pick locks itself at kickoff
   L.started = g => {   // kickoff has passed (schedule times are Eastern)
     if (!g.t) return false; const mo = +g.d.slice(5, 7), off = (mo >= 11 || mo <= 3) ? '-05:00' : '-04:00';
     return Date.now() >= new Date(`${g.d}T${g.t}:00${off}`).getTime();
@@ -350,7 +350,13 @@
       g.picks = p; g.submitted = s; g.locked = lk; this.save();
     },
     resetGut() { this.state.gut = { picks: {}, submitted: {}, locked: {} }; this.save(); },
-    setDecision(gid, dec, u) { const g = this.state.gut, v = g.picks[gid]; if (!v) return; g.picks = { ...g.picks, [gid]: { ...v, dec, u: dec === 'pass' ? undefined : (u || v.u || 1) } }; this.save(); },
+    setDecision(gid, dec, u) {
+      const g = this.state.gut, v = g.picks[gid], x = L.D.byId[gid]; if (!v) return;
+      const nv = { ...v, dec, u: dec && dec !== 'pass' ? (u || v.u || 1) : undefined };
+      const side = x && dec ? L.betSide(x, nv) : null, b = side ? L.bestLine(x, side, this.state.books) : null;
+      nv.bestB = b ? { side, k: b.k, t: b.t, pt: b.pt, pr: b.pr } : null;
+      g.picks = { ...g.picks, [gid]: nv }; this.save();
+    },
     lockBets(week) {
       const g = this.state.gut, p = { ...g.picks };
       L.weekGames(week).forEach(x => {

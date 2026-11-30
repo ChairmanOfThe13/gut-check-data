@@ -321,6 +321,31 @@ header .hr{display:flex;align-items:center;gap:10px}
 .mct{flex:1;min-width:0;display:flex;flex-direction:column}.mct b{font:700 17px "Archivo Narrow",sans-serif;color:var(--ink)}.mct small{color:var(--mute);font-size:12px}
 .mc .when{color:var(--mute);font-size:12px;white-space:nowrap}
 .ball{flex:none;width:24px;height:15px;border-radius:50%;background:var(--ink);transform:rotate(-24deg)}.ball.W{background:var(--win)}.ball.L{background:var(--loss)}.ball.P{background:var(--mute)}
+.ghd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ghd b{font:700 22px "Archivo Narrow",sans-serif;color:var(--ink)}.ghd small{width:100%;color:var(--mute);font-size:13px}
+.lnbig{text-align:center;font:700 30px "Archivo Narrow",sans-serif;color:var(--ink);margin:6px 0 10px;min-height:38px}
+.sld{display:flex;align-items:center;gap:8px}.sld span{flex:none;width:44px;text-align:center;font:800 14px Archivo,sans-serif;border-radius:8px;padding:6px 0}
+.sld .sa{background:var(--ca);color:var(--ta)}.sld .sh{background:var(--ch);color:var(--th)}
+.sld input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ca) 0 49.5%,var(--rule) 49.5% 50.5%,var(--ch) 50.5%);outline:none;margin:14px 0;touch-action:pan-y}
+.sld input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--yel);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:grab}
+.sld input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--yel);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.sld input:focus-visible{box-shadow:0 0 0 3px var(--yel)}
+.fine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px}.fine button{min-height:44px;font-weight:700}
+.vegas.flip{animation:vflip .7s ease-out}@keyframes vflip{0%{transform:rotateY(90deg);opacity:.2}60%{transform:rotateY(-12deg)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.vegas.flip{animation:none}}
+.say{margin:10px 0 8px;padding:10px 12px;border-left:4px solid var(--yel);background:var(--bg2);border-radius:8px;color:var(--ink);font-size:15px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sidebtn{min-height:68px;border-radius:12px;background:var(--tc1);color:var(--tct);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sidebtn small{font:800 11px Archivo,sans-serif;letter-spacing:.06em;opacity:.9}.sidebtn b{font:700 21px "Archivo Narrow",sans-serif}
+.sidebtn.on{border-color:#fff;box-shadow:0 0 0 2px var(--yel)}.sidebtn.dim{opacity:.45}.sidebtn:disabled{cursor:default}
+.nopick{width:100%;margin-top:8px;min-height:44px;background:transparent;border:1px dashed var(--rule);color:var(--mute);font-weight:700}.nopick[aria-pressed=true]{border-style:solid;border-color:var(--ink);color:var(--ink)}
+.stl{margin:10px 0 0;text-align:center;color:var(--mute);font-size:14px}.stl b{color:var(--ink)}
+.steps.two{max-width:260px;margin-inline:auto}
+.wkp{margin:10px 0 8px}.wkpt{display:flex;justify-content:space-between;font-size:14px}.wkpt span{color:var(--mute)}
+.nextg{width:100%;min-height:62px;margin:6px 0 4px;background:var(--yel);border-color:var(--yel);color:var(--on);font:800 18px Archivo,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px}
+.nextg small{font:600 13px Archivo,sans-serif;opacity:.85}
+.alldone{margin:8px 0;padding:12px;border-radius:12px;background:var(--bg2);border:1px solid var(--rule);text-align:center;font-weight:700}
+:root[data-nx] .sharebtn.sec{background:transparent;color:var(--yel);border:2px solid var(--yel);margin-top:4px}
+.ginfo>.sb{padding-top:4px}.ginfo .sec{margin:6px 0}
 .shs{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .shp{background:var(--bg);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.shh b{font:700 18px "Archivo Narrow",sans-serif}.shh button{min-height:40px;width:40px;padding:0}
@@ -413,12 +438,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='7662e58e0f';
+<script>window.GC_BUILD='e779a4daa8';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=7662e58e0f"></script>
+<script src="core.js?v=e779a4daa8"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -522,7 +547,7 @@ function lockSound(ids){
  if(best)setTimeout(()=>SFX.play(best),260);
 }
 
-let NX=false;try{NX=localStorage.getItem('gc.nx')==='1'||/[?&]nx=1/.test(location.search)}catch(e){}document.documentElement.toggleAttribute('data-nx',NX);
+const NX=true;document.documentElement.toggleAttribute('data-nx',true); // the New look is now the only look
 let PM='blind',STEP=null; // straight picks are now per game ("Skip, pick a side")
 let VIEW='list',ONE=null,SEC={best:true,inj:false,pv:false};try{Object.assign(SEC,JSON.parse(localStorage.getItem('gc.sec')||'{}'))}catch(e){}
 const NICK={ARI:'cardinals',ATL:'falcons',BAL:'ravens',BUF:'bills',CAR:'panthers',CHI:'bears',CIN:'bengals',CLE:'browns',DAL:'cowboys',DEN:'broncos',DET:'lions',GB:'packers',HOU:'texans',IND:'colts',JAX:'jaguars',KC:'chiefs',LA:'rams',LAC:'chargers',LV:'raiders',MIA:'dolphins',MIN:'vikings',NE:'patriots',NO:'saints',NYG:'giants',NYJ:'jets',PHI:'eagles',PIT:'steelers',SEA:'seahawks',SF:'49ers',TB:'buccaneers',TEN:'titans',WAS:'commanders'};
@@ -546,144 +571,82 @@ function preview(g,revealed,mpLine){
   ${statRows?`<h3 class="ph">Season rankings <span class="note">(1 = best in NFL)</span></h3><table class="ls pvt"><thead><tr><th class="n">${E(g.a)}</th><th style="text-align:center">Stat</th><th class="n">${E(g.h)}</th></tr></thead><tbody>${statRows}</tbody></table>`:''}
   <div class="pv2"><div><h3 class="ph">${E(g.a)} last 5</h3><ul class="l5">${last5(g.a)}</ul></div><div><h3 class="ph">${E(g.h)} last 5</h3><ul class="l5">${last5(g.h)}</ul></div></div>
   <h3 class="ph">Recent meetings</h3><ul class="l5">${met}</ul>
-  ${revealed?`<p class="note">Model's line: <b>${E(mpLine)}</b> (a second opinion, shown after you commit)</p>`:`<p class="note">Vegas and model lines stay hidden until you commit your line, so they can't anchor your gut.</p>`}
+  ${revealed?'':`<p class="note">Vegas stays hidden until you lock your line, so it can't anchor your gut.</p>`}
   <h3 class="ph">Expert previews</h3><p class="note" style="margin:0">${nfl?`<a href="${nfl}" target="_blank" rel="noopener">NFL.com game page</a> · `:''}<a href="${espn}" target="_blank" rel="noopener">ESPN week ${g.w} scoreboard</a></p>
  </section>`;
 }
 
+// ---------- Picks: per game, 1) your line (slider) → Vegas reveal → 2) your pick (tap a team; saved, changeable until kickoff, locks at kickoff)
+let JUSTREV=null;
 function gut(){
  const D=L.D; if(gutWk==null)gutWk=D.current_week;
  const wks=L.weeks().filter(w=>L.weekGames(w).some(g=>g.l!=null)).reverse();
- const gut=L.store.gut(),games=L.weekGames(gutWk).filter(g=>g.l!=null),live=gutWk>=D.current_week,MP=L.predict(L.D.presets[0]);
- const rec=t=>(D.records[t]||[0,0]).slice(0,2).join('–');
+ const gut=L.store.gut(),games=L.weekGames(gutWk).filter(g=>g.l!=null),live=gutWk>=D.current_week;
  const st=g=>{const v=gut.picks[g.id];return !v?'A':L.isLk(gut,g,v)?'D':L.isRev(gut,g,v)?'C':'B'};
- const showScore=g=>g.m!=null&&(live||SHOWSC||st(g)==='D');
- const helpTxt=PM==='straight'?'Straight picks: the Vegas line shows up front. Pick a side or pass, choose your size, then lock. Switch to blind lines in Settings.':'Blind line: set your own spread before you see Vegas. Commit it to reveal the Vegas line, then bet your read, fade it or pass, and lock. Locked bets count toward your rank.';
- const chips=NX?`<div class="wsel"><label class="sr" for="wkS">Week</label><select id="wkS">${wks.map(w=>`<option value="${w}" ${w===gutWk?'selected':''}>Week ${w}${w>=D.current_week?'':' · practice'}</option>`).join('')}</select><button class="help" data-help aria-label="How this works" aria-expanded="false">?</button></div><p class="note helpx" hidden>${helpTxt}</p>`
-  :`<div class="chips" role="group" aria-label="Week" style="margin-top:8px">${wks.map(w=>`<button data-wk="${w}" aria-pressed="${w===gutWk}">Wk ${w}${w>=D.current_week?'':' · practice'}</button>`).join('')}</div>`;
- const straight=g=>{const closed=live&&L.started(g),c=t=>L.TEAMC[t]||['#444','#888','#fff'];
-  const tb=(t,d)=>`<button class="team tc qpb" data-qp="${d}" data-id="${E(g.id)}" style="--tc1:${c(t)[0]};--tc2:${c(t)[1]};--tct:${c(t)[2]}" ${closed?'disabled':''}><span class="hl">${t===g.h?'HOME':'AWAY'}</span><b>${E(t)}</b><span>${E(L.betText(g,t))}</span></button>`;
-  return `<li class="gi" data-g="${E(g.id)}"><p class="note" style="margin:0">${E(L.kick(g))}</p>
-   <h3 class="favq">Pick a side</h3>
-   <div class="vs2 solo"><div><span class="vl">Vegas</span><div class="pill vegas">${E(L.lineText(g,g.l))}</div></div></div>
-   ${closed?'<p class="note">This game has started. Picks are closed.</p>':`<div class="tm2">${tb(g.a,'away')}${tb(g.h,'home')}</div>
-   <button class="qpass" data-qp="pass" data-id="${E(g.id)}">Pass on this game</button>`}</li>`};
- const entry=g=>{if(PM==='straight'&&!gut.picks[g.id])return straight(g);const v=gut.picks[g.id]?.m;const fav=v==null?null:v>0?'h':v<0?'a':'pk';
-  const mine=t=>fav==null?'':fav==='pk'?'PK':(fav==='h')===(t===g.h)?'−'+Math.abs(v):'+'+Math.abs(v);
-  const closed=live&&L.started(g);
-  const hdr=`<small>${E(L.kick(g))}${g.n?' · neutral site':''}</small><small>${E(g.a)} ${rec(g.a)} · ${E(g.h)} ${rec(g.h)}${VIEW==='list'?'<span class="chev" aria-hidden="true">›</span>':''}</small>`;
-  return `<li class="gi" data-g="${E(g.id)}">${VIEW==='list'?`<button class="opn" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h+' with game preview')}">${hdr}</button>`:`<div class="top">${hdr}</div>`}
-  ${showScore(g)?scoreRow(g):''}
-  ${closed?`<p class="note" style="margin:10px 0 4px">${badge(g.a,1)} ${E(g.a)} @ ${E(g.h)} ${badge(g.h,1)} — kicked off. Picks are closed for this game.</p>`:`
-  <h3 class="favq">${fav==null?'Who’s favored?':fav==='pk'?'Even game':'Your line'}</h3>
-  <div class="tm2" role="group" aria-label="${E('Who is favored, '+g.a+' at '+g.h)}">
-   ${['a','h'].map(sd=>{const t=sd==='h'?g.h:g.a,c=L.TEAMC[t]||['#444','#888','#fff'],on=fav===sd,dim=fav&&fav!=='pk'&&!on;
-     return `<div class="tcol"><span class="hl">${sd==='h'?'HOME':'AWAY'}</span><button class="team tc${on?' on':''}${dim?' dim':''}" data-f="${sd}" aria-pressed="${on}" aria-label="${E(t+(sd==='h'?' (home)':' (away)')+' favored')}" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}"><b>${E(t)}</b><span>${mine(t)||'&nbsp;'}</span>${on?'<i class="ck" aria-hidden="true">✓</i>':''}</button></div>`}).join('')}</div>
-  <div class="adj2"><button class="st" data-s="-1" aria-label="Half point less" ${fav==null||fav==='pk'?'disabled':''}>−</button><button class="ev2${fav&&fav!=='pk'?' set':''}" data-f="pk" aria-pressed="${fav==='pk'}" aria-label="${fav&&fav!=='pk'?'Set to even (pick’em)':'Even (pick’em)'}" ${fav&&fav!=='pk'?`style="--tc1:${(L.TEAMC[fav==='h'?g.h:g.a]||['#444'])[0]};--tct:${(L.TEAMC[fav==='h'?g.h:g.a]||['#444','#888','#fff'])[2]}"`:''}><b>${fav&&fav!=='pk'?E(fav==='h'?g.h:g.a)+' −'+Math.abs(v):'EVEN'}</b><small>${fav&&fav!=='pk'?'tap for even':fav==='pk'?'pick’em':'or tap for pick’em'}</small></button><button class="st" data-s="1" aria-label="Half point more" ${fav==null||fav==='pk'?'disabled':''}>+</button></div>
-  ${v!=null?`<button class="commit" data-rev="${E(g.id)}">Lock my line<small>Shows the Vegas line · your line can’t change after</small></button>`:''}
-  <button class="skipl" data-skip="${E(g.id)}">Skip the line, just pick a side</button>`}
-  </li>`};
- const card=g=>{const v=gut.picks[g.id],l=v.rl??g.l,gl={...g,l},locked=st(g)==='D',diff=Math.round((v.m-l)*10)/10,read=diff===0?null:(diff>0?g.h:g.a);
-  const yours=L.lineText(g,v.m),real=L.lineText(g,l),side=L.betSide(g,v),res=locked&&side?L.cover(g,side,l):null,u=v.u||1;
-  const kind=!v.dec?'':v.dec==='fade'?'fade':v.dec==='pass'?'pass':'bet';
-  const opts=read?[['bet','Bet it',L.betText(gl,read)],['fade','Fade',L.betText(gl,L.other(g,read))],['pass','Pass','stay away']]
-                 :[['away',`Take ${g.a}`,L.betText(gl,g.a)],['home',`Take ${g.h}`,L.betText(gl,g.h)],['pass','Pass','stay away']];
-  const readLine=read?`Your read: <b>${E(L.betText(gl,read))}</b>`:locked?'You matched Vegas exactly':'You matched Vegas exactly — pick a side or pass';
-  let foot;
-  if(!locked){
-   foot=`<div class="dec" role="group" aria-label="${E('Decision for '+g.a+' at '+g.h)}">${opts.map(([d,t,sm])=>`<button data-dec="${d}" aria-pressed="${v.dec===d}">${E(t)}<small>${E(sm)}</small></button>`).join('')}</div>
-    ${v.dec&&v.dec!=='pass'?`<div class="units" role="group" aria-label="Bet size"><span class="note">Size</span>${[1,2,3].map(n=>`<button data-u="${n}" aria-pressed="${u===n}">${n}u</button>`).join('')}</div>`:''}
-    <button class="lockb ${kind}" data-lockg="${E(g.id)}" ${v.dec?'':'disabled'}>${!v.dec?'Choose Bet it, Fade or Pass':v.dec==='pass'?'Lock pass':v.dec==='fade'?'Lock fade · '+E(L.betText(gl,side||L.other(g,read)))+' · '+u+'u':'Lock bet · '+E(L.betText(gl,L.betSide(g,v)))+' · '+u+'u'}</button>`;
-  } else {
-   const what=side?`${E(L.betText(gl,side))} · ${u}u`:'Passed';
-   const bb=v.bestB?` <span class="note">· best ${E(v.bestB.t)} ${E(L.sg(v.bestB.pt))} (${E(L.price(v.bestB.pr))})</span>`:'';
-   const rawRes=read?L.cover(g,read,l):null;
-   foot=`<div class="out"><span class="m">${what}</span>${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:''}${bb}</div>${clvLine(g,v)}
-    ${kind==='pass'&&rawRes?`<p class="note" style="margin:2px 0 0">Your read (${E(L.betText(gl,read))}) would have ${rawRes==='W'?'won':rawRes==='L'?'lost':'pushed'}.</p>`:''}
-    ${kind==='fade'&&rawRes?`<p class="note" style="margin:2px 0 0">Your read (${E(L.betText(gl,read))}) went ${rawRes}.</p>`:''}`;
-  }
-  return `<article class="rc ${kind}" data-g="${E(g.id)}">
-   <div class="rh"><span class="mt">${badge(g.a,1)}<span class="num">${E(g.a)} @ ${E(g.h)}</span>${badge(g.h,1)}</span>${v.qp?'<span class="gapb">straight</span>':`<span class="gapb"><small>gap</small> ${Math.abs(diff).toFixed(1)}</span>`}</div>
-   ${VIEW==='list'?`<button class="opn" data-open="${E(g.id)}" aria-label="Open with game preview"><small>${E(L.kick(g))}</small><small>preview<span class="chev" aria-hidden="true">›</span></small></button>`:`<p class="note" style="margin:2px 0 0">${E(L.kick(g))}</p>`}
-   ${showScore(g)?scoreRow(g)+verdict(g,v):''}
-   ${v.qp?`<div class="vs2 solo"><div><span class="vl">Vegas</span><div class="pill vegas">${E(real)}</div></div></div>`:`<div class="vs2"><div><span class="vl">Your line</span><div class="pill you">${E(yours)}</div></div><div><span class="vl">Vegas</span><div class="pill vegas">${E(real)}</div></div></div>`}
-   <p class="why">${v.qp?(locked?'Straight pick':'Straight pick: choose a side or pass'):readLine} <span class="note">· model ${E(L.lineText(g,Math.round(MP[g.i]*2)/2))}</span></p>
-   ${foot}</article>`};
+ const closed=g=>live&&L.started(g),showScore=g=>g.m!=null&&(live||SHOWSC||st(g)==='D');
+ const tc=t=>L.TEAMC[t]||['#444','#888','#fff'];
+ const sideTxt=(g,side,l)=>`${nick(side)} ${L.sg(side===g.h?-l:l)}`;
+ const shortKick=g=>{const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'a':'p'}`};
+ const helpTxt='For each game: 1) drag the slider to set your own line before you see Vegas, and lock it. 2) Vegas shows. Tap the team you want, or No pick. You can change your pick until kickoff, then it locks and counts toward your rank.';
+ const chips=`<div class="wsel"><label class="sr" for="wkS">Week</label><select id="wkS">${wks.map(w=>`<option value="${w}" ${w===gutWk?'selected':''}>Week ${w}${w>=D.current_week?'':' · practice'}</option>`).join('')}</select><button class="help" data-help aria-label="How this works" aria-expanded="false">?</button></div><p class="note helpx" hidden>${helpTxt}</p>`;
+ const sideOf=(g,v)=>L.betSide(g,v);
+ const lineBlock=g=>{const v=gut.picks[g.id]?.m,set=v!=null;
+  const big=!set?'Drag toward the team you think wins':v===0?'Even game':`${nick(v>0?g.h:g.a)} by ${Math.abs(v)}`;
+  return `<div class="pk1"><h3 class="favq">Who wins, and by how much?</h3>
+   <div class="lnbig" id="lnbig" aria-live="polite">${E(big)}</div>
+   <div class="sld" style="--ca:${tc(g.a)[0]};--ch:${tc(g.h)[0]};--ta:${tc(g.a)[2]};--th:${tc(g.h)[2]}"><span class="sa">${E(g.a)}</span><input type="range" id="ln" data-id="${E(g.id)}" min="-21" max="21" step="0.5" value="${set?v:0}" aria-label="${E('Your line: left favors '+g.a+', right favors '+g.h)}"><span class="sh">${E(g.h)}</span></div>
+   <div class="fine"><button data-nudge="-0.5" aria-label="${E('Half point more for '+g.a)}">‹ ½</button><button data-even>Even</button><button data-nudge="0.5" aria-label="${E('Half point more for '+g.h)}">½ ›</button></div>
+   <button class="commit" data-rev="${E(g.id)}" ${set?'':'disabled'}>Lock my line<small>Then you’ll see Vegas. Your line can’t change after.</small></button>
+   <button class="skipl" data-skip="${E(g.id)}">Already seen the Vegas line? Just pick a side</button></div>`};
+ const pickBlock=g=>{const v=gut.picks[g.id],l=v.rl??g.l,diff=Math.round((v.m-l)*10)/10,read=v.qp||diff===0?null:(diff>0?g.h:g.a),s=st(g),locked=s==='D',shut=locked||closed(g),side=sideOf(g,v),res=locked&&side?L.cover(g,side,l):null;
+  const fl=JUSTREV===g.id?' flip':'';
+  const boxes=v.qp?`<div class="vs2 solo"><div><span class="vl">Vegas</span><div class="pill vegas${fl}">${E(L.lineText(g,l))}</div></div></div>`:`<div class="vs2"><div><span class="vl">Your line</span><div class="pill you">${E(L.lineText(g,v.m))}</div></div><div><span class="vl">Vegas</span><div class="pill vegas${fl}">${E(L.lineText(g,l))}</div></div></div>`;
+  const fav=l>0?g.h:l<0?g.a:null,say=v.qp?`Vegas has ${fav?`the ${nick(fav)} by ${Math.abs(l)}`:'it even'}.`:read?`You like the ${nick(read)} more than Vegas does, by ${Math.abs(diff)} point${Math.abs(diff)===1?'':'s'}.`:'You matched Vegas exactly.';
+  const ask=shut?'':read?` Want the ${nick(read)} ${L.sg(read===g.h?-l:l)}?`:' Which side do you want?';
+  const sb=t=>{const c=tc(t),on=side===t;return `<button class="sidebtn${on?' on':''}${side&&!on?' dim':''}" data-side="${E(t)}" aria-pressed="${on}" ${shut?'disabled':''} style="--tc1:${c[0]};--tct:${c[2]}"><small>${on?'✓ YOUR PICK':t===read?'YOUR SIDE':t===g.h?'HOME':'AWAY'}</small><b>${E(sideTxt(g,t,l))}</b></button>`};
+  const stl=locked?(side?`<b>Locked</b> · ${E(sideTxt(g,side,l))}${res?` <span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:''}`:'No pick')
+   :closed(g)?'Kicked off without a pick.'
+   :v.dec?(v.dec==='pass'?'No pick saved. You can change it until kickoff.':`Saved. You can change it until kickoff (${E(shortKick(g))}).`):'Tap a team. You can change it until kickoff.';
+  return `${boxes}<p class="say">${E(say+ask)}</p>
+   <div class="sides">${sb(g.a)}${sb(g.h)}</div>
+   <button class="nopick" data-side="pass" aria-pressed="${v.dec==='pass'}" ${shut?'disabled':''}>No pick</button>
+   <p class="stl">${stl}</p>${locked?clvLine(g,v):''}`};
+ // ---- one game
  if(VIEW==='one'&&games.length){
-  if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>st(g)!=='D')||games[0]).id;
-  const i=games.findIndex(g=>g.id===ONE),g=games[i],state=st(g);
-  const body=(state==='C'||state==='D')?card(g):`<ul class="gl">${entry(g)}</ul>`;
-  const v=gut.picks[g.id];
+  if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>!closed(g)&&(st(g)!=='D'))||games[0]).id;
+  const i=games.findIndex(g=>g.id===ONE),g=games[i],s=st(g),v=gut.picks[g.id],rev=s==='C'||s==='D';
+  const step=rev?2:1,steps=['Your line','Your pick'];
+  const tracker=`<ol class="steps two" aria-label="Steps">${steps.map((t,j)=>`<li class="${j+1<step||s==='D'?'done':j+1===step?'now':''}" ${j+1===step?'aria-current="step"':''}><i>${j+1<step||s==='D'?'✓':j+1}</i>${t}</li>`).join('')}</ol>`;
+  const head=`<div class="ghd">${badge(g.a,1)}<b>${E(nick(g.a))} @ ${E(nick(g.h))}</b>${badge(g.h,1)}<small>${E(L.kick(g))}${g.n?' · neutral site':''}</small></div>`;
+  const body=rev?pickBlock(g):closed(g)?`<p class="note">This game has kicked off. Picks are closed.</p>`:lineBlock(g);
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
   const inj=injBlock(g);
-  const qpm=(v&&v.qp)||(PM==='straight'&&!v),steps=qpm?['Pick a side','Lock']:['Your line','See Vegas','Decide','Lock'];
-  const at=qpm?(state==='D'?2:state==='C'?1:0):(state==='D'?4:state==='C'?(v.dec?3:2):0);
-  const tracker=NX?`<ol class="steps" aria-label="Steps">${steps.map((t,j)=>`<li class="${j<at?'done':j===at?'now':''}" ${j===at?'aria-current="step"':''}><i>${j<at?'✓':j+1}</i>${t}</li>`).join('')}</ol>`:'';
-  return chips+tracker+`<div class="one">${body}</div>
-   ${state==='C'&&g.bk?sec('best','Best odds','your books',bestBlock(g,v.rl??g.l)):''}
+  const info=`<details class="sec ginfo" data-sec="info" ${SEC.info?'open':''}><summary><span class="sx" aria-hidden="true">${SEC.info?'−':'+'}</span><b>Game info</b><small class="note">${rev&&g.bk?'best odds · ':''}injuries · preview</small></summary><div class="sb">
+   ${rev&&g.bk?sec('best','Best odds','your books',bestBlock(g,v.rl??g.l)):''}
    ${sec('inj','Injuries',inj?E(`${g.a} −${g.ia.toFixed(1)} · ${g.h} −${g.ih.toFixed(1)} pts`):'none listed',inj||'<p class="note" style="margin:0">No key absences reported.</p>')}
-   ${sec('pv','Game preview','ranks · last 5',preview(g,state==='C'||state==='D',L.lineText(g,Math.round(MP[g.i]*2)/2)))}
+   ${sec('pv','Game preview','ranks · last 5',preview(g,rev))}</div></details>`;
+  JUSTREV=null;
+  return chips+tracker+`<div class="one"><article class="rc gcard">${head}${showScore(g)?scoreRow(g)+(v?verdict(g,v):''):''}${body}</article></div>${info}
    <div class="onavb"><button data-nav="prev" ${i?'':'disabled'} aria-label="Previous game">‹ Prev</button><button data-nav="list" aria-label="Back to the game list">☰ List <small class="note">${i+1}/${games.length}</small></button><button data-nav="next" ${i<games.length-1?'':'disabled'} aria-label="Next game">Next ›</button></div>`;
  }
- const open=games.filter(g=>st(g)!=='D'), done=games.filter(g=>st(g)==='D');
- const nSet=games.filter(g=>gut.picks[g.id]).length, nRev=games.filter(g=>'CD'.includes(st(g))).length;
- const grp=(k,t)=>{const list=done.filter(g=>{const d=gut.picks[g.id].dec||'pass';return k==='bet'?(d==='bet'||d==='home'||d==='away'):d===k});
-  if(!list.length) return '';
-  const r=k==='bet'?[L.betRecord(gut,{week:gutWk,dec:'bet'}),L.betRecord(gut,{week:gutWk,dec:'match'}),L.betRecord(gut,{week:gutWk,dec:'straight'})].reduce((a,b)=>({w:a.w+b.w,l:a.l+b.l,p:a.p+b.p,n:a.n+b.n,units:Math.round((a.units+b.units)*10)/10})):L.betRecord(gut,{week:gutWk,dec:k});
-  return `<section class="grp ${k}"><h3 class="gh2"><span>${t} <small>(${list.length})</small></span>${r.n?`<span>${L.rec(r)}${k!=='pass'?` · ${r.units>0?'+':''}${r.units}u`:' if bet'}</span>`:''}</h3>${list.map(card).join('')}</section>`};
- const br=L.betRecord(gut,{week:gutWk});
- const nB=open.filter(g=>st(g)==='B'&&!(live&&L.started(g))).length, nC=open.filter(g=>st(g)==='C'&&gut.picks[g.id].dec).length;
- const shortKick=g=>{const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'a':'p'}`};
- const cell=(lab,val,cls)=>`<span class="sc ${cls||''}">${val}</span>`;
- const row=g=>{const v=gut.picks[g.id],state=st(g),closed=live&&L.started(g)&&(state==='A'||state==='B');
-  const l=v&&v.rl!=null?v.rl:g.l,gl={...g,l};
-  const you=v&&!v.qp?E(L.lineText(g,v.m)):'—', vegas=(state==='C'||state==='D'||(PM==='straight'&&!v))?E(L.lineText(g,l)):'<span class="note">hidden</span>';
-  let bet,kind='';
-  if(state==='D'){const side=L.betSide(g,v);kind=v.dec==='fade'?'fade':v.dec==='pass'?'pass':'bet';
-   const res=side?L.cover(g,side,l):null;
-   bet=side?`${E(L.betText(gl,side))}<small>${v.u||1}u${v.dec==='fade'?' · fade':''}</small>${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:''}`:'<b class="psd">Pass</b>';}
-  else if(closed) bet='<span class="note">Closed</span>';
-  else if(state==='C') bet=v.dec?`<span class="todo">Lock it</span>`:`<span class="todo">Decide</span>`;
-  else if(state==='B') bet=`<span class="todo cm">Commit</span>`;
-  else bet=`<span class="note">${PM==='straight'?'Pick':'Set line'}</span>`;
-  const fin=showScore(g)?`<small class="fs">Final ${g.as_}–${g.hs}</small>`:'';
-  return `<button class="srow ${kind}" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}">
-   <span class="sg"><span class="mu"><b>${E(g.a)} @ ${E(g.h)}</b><small>${E(shortKick(g))}</small>${fin}</span></span>
-   ${cell('You',you,'you')}${cell('Vegas',vegas)}${cell('Bet',bet,'bt')}<span class="chev" aria-hidden="true">›</span></button>`};
- const c=L.closer(gut,{week:gutWk});
- const pkN=pickItems(gutWk).length;
- // ---- step tabs: 1 Set lines · 2 Picks · 3 My card (Vegas stays hidden in step 2 until your line is locked or you skip it)
- const closedG=g=>live&&L.started(g),gs1=games.filter(g=>{const s=st(g);return (s==='A'||s==='B')&&!closedG(g)}),gs2=games.filter(g=>st(g)==='C');
- if(STEP==null)STEP=gs1.length?1:gs2.length?2:3;
- const finS=g=>showScore(g)?`<small class="fs">Final ${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs}</small>`:'';
- const mu=(g,sub)=>`<span class="mu2"><b>${E(g.a)} @ ${E(g.h)}</b><small>${E(shortKick(g))}${sub?' · '+sub:''}</small>${finS(g)}</span>`;
- const chip=(t,k)=>`<span class="chip2 ${k}">${t}</span>`;
- const tabs=`<div class="segc steps3" role="group" aria-label="Steps">${[[1,'1 · Set lines',gs1.length?`${gs1.length} left`:'all set'],[2,'2 · Picks',gs2.length?`${gs2.length} to pick`:'none waiting'],[3,'3 · My card',`${done.length} locked`]].map(([k,t,s])=>`<button data-step="${k}" aria-pressed="${STEP===k}">${t}<small>${s}</small></button>`).join('')}</div>`;
- const row1=g=>{const v=gut.picks[g.id],s=st(g);
-  const ch=v&&v.qp?chip('Skipped','dim'):(s==='C'||s==='D')?chip('✓ Locked','ok'):closedG(g)?chip('Closed','dim'):s==='B'?chip('Lock line','go'):chip('Set line','go');
-  return `<button class="srow2" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}">${mu(g,v&&!v.qp?'your line '+E(L.lineText(g,v.m)):'')}${ch}<span class="chev" aria-hidden="true">›</span></button>`};
- const row2=g=>{const v=gut.picks[g.id],s=st(g),l=v&&v.rl!=null?v.rl:g.l,gl={...g,l};
-  if(s==='A'||s==='B'){if(closedG(g))return '';
-   return `<div class="srow2 hid"><button class="opn2" data-open="${E(g.id)}">${mu(g,'Vegas hidden')}</button><span class="two2"><button class="chip2 go" data-open="${E(g.id)}">${s==='B'?'Lock my line':'Set my line'}</button><button class="chip2 dim" data-skip="${E(g.id)}">Skip, pick a side</button></span></div>`}
-  const vs=`${v.qp?'':`you ${E(L.lineText(g,v.m))} · `}Vegas ${E(L.lineText(g,l))}`;
-  let ch;if(s==='D'){const side=L.betSide(g,v),res=side?L.cover(g,side,l):null;ch=side?`<span class="bt2">${E(L.betText(gl,side))}${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:'<small>locked</small>'}</span>`:chip('Passed','dim')}
-  else ch=v.dec?chip('Lock it','go'):chip('Decide','go');
-  return `<button class="srow2${s==='D'?' lkd':''}" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}">${mu(g,vs)}${ch}<span class="chev" aria-hidden="true">›</span></button>`};
- const mine=done.map(g=>({g,v:gut.picks[g.id]})).map(o=>({...o,l:o.v.rl??o.g.l,side:L.betSide(o.g,o.v)}));
- const card3=o=>{const {g,v,l,side}=o,res=L.cover(g,side,l),sp=side===g.h?-l:l,opp=side===g.h?g.a:g.h;
-  return `<button class="mc" data-open="${E(g.id)}"><i class="ball ${res||''}" aria-hidden="true"></i><span class="mct"><b>${E(nick(side))} ${E(L.sg(sp))}</b><small>${side===g.h?'vs':'at'} ${E(nick(opp))}${v.qp?'':` · my line ${E(L.lineText(g,v.m))}`}${v.dec==='fade'?' · fade':''} · ${v.u||1}u</small></span>${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:`<span class="when">${E(shortKick(g))}</span>`}</button>`};
- const picked=mine.filter(o=>o.side),passed=mine.filter(o=>!o.side),wkR=L.betRecord(gut,{week:gutWk}),openN=picked.filter(o=>!L.cover(o.g,o.side,o.l)).length;
- const body1=`<p class="note">Set your own spread for each game before you see Vegas. Locking your line shows Vegas in Step 2.</p><div class="slist2">${games.map(row1).join('')}</div>
-  ${nB?`<div class="act" style="grid-template-columns:minmax(0,1fr)"><button class="commit" style="margin:0;min-height:48px" data-act="revall">Lock all set lines · ${nB}</button></div>`:''}`;
- const body2=`<p class="note">Your line next to Vegas. Bet your read, fade it or pass, then lock. Games without a line keep Vegas hidden until you set one or skip.</p><div class="slist2">${games.map(row2).join('')}</div>
-  ${nC?`<div class="act" style="grid-template-columns:minmax(0,1fr)"><button data-act="lockall">Lock all decided · ${nC}</button></div>`:''}`;
- const body3=`${picked.length||passed.length?`<div class="tot2"><span>Week ${gutWk}</span><span>${wkR.n?L.rec(wkR):'0–0'}${openN?` · ${openN} open`:''}${wkR.n?` · ${wkR.units>0?'+':''}${wkR.units}u`:''}</span></div>`:''}
-  ${picked.length?`<div class="mcl">${picked.map(card3).join('')}</div>`:`<p class="note">No locked picks yet this week. Lock a pick in Step 2 and it shows up here.</p>`}
-  ${passed.length?`<p class="note">Passed: ${passed.map(o=>E(o.g.a+' @ '+o.g.h)).join(' · ')}</p>`:''}
+ // ---- week list
+ const need=g=>{if(closed(g))return null;const s=st(g),v=gut.picks[g.id];return s==='A'||s==='B'?'line':s==='C'&&!v.dec?'pick':null};
+ const nxt=games.find(g=>need(g)),doneN=games.filter(g=>{const v=gut.picks[g.id];return (v&&v.dec&&L.isRev(gut,g,v))||closed(g)}).length;
+ const row=g=>{const v=gut.picks[g.id],s=st(g),n=need(g),l=v&&v.rl!=null?v.rl:g.l;let ch;
+  if(n==='line')ch=`<span class="chip2 go">${s==='B'?'Lock line':'Your line'}</span>`;
+  else if(n==='pick')ch='<span class="chip2 go">Your pick</span>';
+  else if(!v||!v.dec||!L.isRev(gut,g,v))ch='<span class="chip2 dim">Missed</span>';
+  else if(v.dec==='pass')ch='<span class="chip2 dim">No pick</span>';
+  else{const side=sideOf(g,v),res=s==='D'?L.cover(g,side,l):null;ch=`<span class="bt2">${E(sideTxt(g,side,l))}${res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:`<small>${s==='D'?'locked':'saved'}</small>`}</span>`}
+  return `<button class="srow2" data-open="${E(g.id)}" aria-label="${E('Open '+g.a+' at '+g.h)}"><span class="mu2"><b>${E(g.a)} @ ${E(g.h)}</b><small>${E(shortKick(g))}${v&&!v.qp&&v.m!=null?' · your line '+E(L.lineText(g,v.m)):''}</small>${showScore(g)?`<small class="fs">Final ${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs}</small>`:''}</span>${ch}<span class="chev" aria-hidden="true">›</span></button>`};
+ const br=L.betRecord(gut,{week:gutWk}),c=L.closer(gut,{week:gutWk}),pkN=pickItems(gutWk).length,nSet=games.filter(g=>gut.picks[g.id]).length;
+ return chips+(live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`)
+  +`<div class="wkp"><div class="wkpt"><b>${doneN} of ${games.length} done</b>${br.n?`<span>Week ${gutWk}: ${L.rec(br)}</span>`:''}</div><div class="prog" aria-hidden="true"><i style="width:${games.length?doneN/games.length*100:0}%"></i></div></div>
+  ${nxt?`<button class="nextg" data-open="${E(nxt.id)}">Next game: ${E(nxt.a)} @ ${E(nxt.h)}<small>${need(nxt)==='line'?'set your line':'make your pick'} ›</small></button>`:`<p class="alldone">${games.some(g=>!closed(g))?'All picked for week '+gutWk+'. You can change picks until each kickoff.':'Week '+gutWk+' is closed.'}</p>`}
+  ${pkN?`<button class="sharebtn sec" data-act="sharepicks">Share my picks · week ${gutWk}</button>`:''}
+  <div class="slist2">${games.map(row).join('')}</div>
   ${c.n?`<p class="note">Closer than Vegas on <b class="yel">${c.you} of ${c.n}</b> this week.</p>`:''}
-  ${pkN?`<button class="sharebtn" data-act="sharepicks">Share my picks · week ${gutWk}</button>`:''}
   ${nSet?`<button id="resetWk" class="quiet" style="margin-top:16px">Start week ${gutWk} over</button>`:''}`;
- return chips+(live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`)+tabs+(STEP===1?body1:STEP===2?body2:body3);
 }
 function badge(t,sm){const c=L.TEAMC[t]||['#444','#888','#fff'];return `<span class="badge${sm?' sm':''}" style="background:${c[0]};color:${c[2]};--b2:${c[1]}" aria-hidden="true">${E(t)}</span>`}
 
@@ -708,39 +671,32 @@ function shopCell(x){
 }
 
 function bindGut(){
- document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{gutWk=+b.dataset.wk;ONE=null;VIEW='list';STEP=null;render()});
- const ws=$('#wkS');if(ws)ws.onchange=()=>{gutWk=+ws.value;ONE=null;VIEW='list';STEP=null;render()};
+ const ws=$('#wkS');if(ws)ws.onchange=()=>{gutWk=+ws.value;ONE=null;VIEW='list';render()};
  const hb=document.querySelector('[data-help]');if(hb)hb.onclick=()=>{const h=document.querySelector('.helpx');if(!h)return;h.hidden=!h.hidden;hb.setAttribute('aria-expanded',String(!h.hidden))};
  const setView=v=>{VIEW=v;render();scrollTo(0,0)};
- document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ONE=b.dataset.open;setView('one')});
  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const gs=L.weekGames(gutWk).filter(g=>g.l!=null),i=gs.findIndex(g=>g.id===ONE);
   if(b.dataset.nav==='list')return setView('list');
   const j=b.dataset.nav==='next'?i+1:i-1;if(gs[j]){ONE=gs[j].id;render();scrollTo(0,0)}});
- document.querySelectorAll('details.sec').forEach(d=>d.ontoggle=()=>{SEC[d.dataset.sec]=d.open;try{localStorage.setItem('gc.sec',JSON.stringify(SEC))}catch(e){};const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});
+ document.querySelectorAll('details.sec').forEach(d=>d.ontoggle=()=>{SEC[d.dataset.sec]=d.open;try{localStorage.setItem('gc.sec',JSON.stringify(SEC))}catch(e){};const x=d.querySelector(':scope>summary .sx');if(x)x.textContent=d.open?'−':'+'});
  const sg=$('#scG');if(sg)sg.onchange=()=>{SHOWSC=sg.checked;try{localStorage.setItem('gc.scores',SHOWSC?'1':'0')}catch(e){};render()};
  const keep=f=>{const y=scrollY;f();render();scrollTo(0,y)};
  const mode=gutWk>=L.D.current_week?'live':'practice';
- document.querySelectorAll('.gi[data-g]').forEach(el=>{const id=el.dataset.g;
-  const set=m=>keep(()=>L.store.setGut(id,m,mode));
-  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const cur=Math.abs(L.store.gut().picks[id]?.m||3)||3;const f=b.dataset.f;set(f==='pk'?0:f==='h'?cur:-cur)});
-  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const cur=L.store.gut().picks[id]?.m;if(!cur)return toast('Pick who’s favored first');{const n=Math.abs(cur)+0.5*+b.dataset.s;set(n<=0?0:Math.sign(cur)*n)}});
- });
- document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>keep(()=>L.store.revealGame(b.dataset.rev)));
- document.querySelectorAll('[data-qp]').forEach(b=>b.onclick=()=>{const id=b.dataset.id,g=L.D.byId[id];if(!g||g.l==null)return;
-  keep(()=>{L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);L.store.setDecision(id,b.dataset.qp)})});
- document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PM=b.dataset.pm;try{localStorage.setItem('gc.pm',PM)}catch(e){};const y=scrollY;render();scrollTo(0,y)});
- document.querySelectorAll('.rc[data-g]').forEach(tr=>{const id=tr.dataset.g;
-  tr.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>keep(()=>L.store.setDecision(id,b.dataset.dec)));
-  tr.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>keep(()=>L.store.setDecision(id,L.store.gut().picks[id].dec,+b.dataset.u)));});
- document.querySelectorAll('[data-lockg]').forEach(b=>b.onclick=()=>{const id=b.dataset.lockg;L.store.lockGame(id);lockSound([id]);toast('Locked');keep(()=>{})});
- const gs=()=>L.weekGames(gutWk).filter(g=>g.l!=null),gut=()=>L.store.gut(),live=gutWk>=L.D.current_week;
- const ra=document.querySelector('[data-act=revall]');if(ra)ra.onclick=()=>keep(()=>gs().forEach(g=>{const v=gut().picks[g.id];if(v&&!L.isRev(gut(),g,v)&&!(live&&L.started(g)))L.store.revealGame(g.id)}));
- const la=document.querySelector('[data-act=lockall]');if(la)la.onclick=()=>{if(!la.dataset.sure){SFX.play('tap');la.dataset.sure=1;la.textContent='Lock them? Tap again';return}
-  const ids=[];gs().forEach(g=>{const v=gut().picks[g.id];if(v&&v.dec&&L.isRev(gut(),g,v)&&!L.isLk(gut(),g,v)){L.store.lockGame(g.id);ids.push(g.id)}});lockSound(ids);toast('Locked');render()};
+ // line slider: live text while dragging, saved when let go
+ const ln=$('#ln');if(ln){const id=ln.dataset.id,g=L.D.byId[id],big=$('#lnbig'),rb=document.querySelector('[data-rev]');
+  const txt=v=>v===0?'Even game':`${nick(v>0?g.h:g.a)} by ${Math.abs(v)}`;
+  const put=v=>{v=Math.max(-21,Math.min(21,Math.round(v*2)/2));ln.value=v;big.textContent=txt(v);if(rb)rb.disabled=false;return v};
+  ln.oninput=()=>put(+ln.value);ln.onchange=()=>L.store.setGut(id,put(+ln.value),mode);
+  document.querySelectorAll('[data-nudge]').forEach(b=>b.onclick=()=>{const cur=L.store.gut().picks[id]?.m??0;L.store.setGut(id,put(cur+ +b.dataset.nudge),mode)});
+  const ev=document.querySelector('[data-even]');if(ev)ev.onclick=()=>L.store.setGut(id,put(0),mode)}
+ document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rev;if(!L.store.gut().picks[id]){const ln2=$('#ln');L.store.setGut(id,+(ln2?ln2.value:0),mode)}L.store.revealGame(id);JUSTREV=id;keep(()=>{})});
+ document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.skip,g=L.D.byId[id];if(!g||g.l==null)return;L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);JUSTREV=id;ONE=id;setView('one')});
+ document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{const id=ONE,g=L.D.byId[id],v=L.store.gut().picks[id];if(!g||!v)return;const t=b.dataset.side,l=v.rl??g.l,diff=v.m-l,read=v.qp||diff===0?null:(diff>0?g.h:g.a);
+  const dec=t==='pass'?'pass':read?(t===read?'bet':'fade'):(t===g.h?'home':'away');
+  L.store.setDecision(id,v.dec===dec&&dec!=='pass'?undefined:dec,1);
+  const nv=L.store.gut().picks[id];if(nv&&L.isLk(L.store.gut(),g,nv))lockSound([id]);
+  keep(()=>{})});
  const sp=document.querySelector('[data-act=sharepicks]');if(sp)sp.onclick=()=>sharePicks(gutWk);
- document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{STEP=+b.dataset.step;render();scrollTo(0,0)});
- document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.skip,g=L.D.byId[id];if(!g||g.l==null)return;L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);ONE=id;STEP=2;setView('one')});
  const rw=$('#resetWk');if(rw)rw.onclick=()=>{if(!rw.dataset.sure){rw.dataset.sure=1;rw.textContent='Erase this week’s picks? Tap again';return}L.store.resetWeek(gutWk);toast('Week '+gutWk+' cleared');render();scrollTo(0,0)};
 }
 function picksView(){
@@ -835,7 +791,7 @@ function bindRecord(){
 
 function settingsView(){
  const D=L.D,cur=document.documentElement.dataset.pal,wk=D.current_week,mine=L.store.state.profiles.length;
- return `<section class="set"><h2>New look (preview)</h2><label class="bk" style="min-height:44px"><input type="checkbox" id="nxT" ${NX?'checked':''}> Try the new layout and colors</label><p class="note" style="margin:4px 0 0">A cleaner design we're testing. Your picks aren't affected; switch back anytime.</p></section>
+ return `
 
  <section class="set"><h2>Colors</h2><div class="pals" role="group" aria-label="Color scheme">${PALS.map(([id,n,a,b,c])=>`<button data-pal="${id}" aria-pressed="${id===cur}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${E(n)}</button>`).join('')}</div></section>
  <section class="set"><h2>Your sportsbooks</h2>${L.books().length?`<p class="note" style="margin:0 0 8px">Line shopping only checks the books you pick. None picked = all of them.</p><div class="bkl">${L.books().map(([k,t])=>`<label class="bk"><input type="checkbox" data-book="${E(k)}" ${(L.store.state.books||[]).includes(k)?'checked':''}> ${E(t)}</label>`).join('')}</div>`:`<p class="note" style="margin:0">The list of sportsbooks appears once live odds are connected (the GitHub setup). Then you can pick the ones you have accounts with.</p>`}</section>
@@ -855,7 +811,6 @@ function bindSettings(){
  document.querySelectorAll('[data-book]').forEach(c=>c.onchange=()=>{L.store.setBooks([...document.querySelectorAll('[data-book]:checked')].map(x=>x.dataset.book));toast('Saved')});
  const sx=$('#sfxT');if(sx)sx.onchange=()=>{SFX.set(sx.checked,null);if(sx.checked)SFX.play('win')};const vb=$('#vibT');if(vb)vb.onchange=()=>SFX.set(null,vb.checked);
  const sc=$('#scT');if(sc)sc.onchange=()=>{SHOWSC=sc.checked;try{localStorage.setItem('gc.scores',SHOWSC?'1':'0')}catch(e){};toast('Saved')};
- const nt=$('#nxT');if(nt)nt.onchange=()=>{NX=nt.checked;try{localStorage.setItem('gc.nx',NX?'1':'0')}catch(e){};document.documentElement.toggleAttribute('data-nx',NX);render();scrollTo(0,0)};
  document.querySelectorAll('.set [data-pm]').forEach(b=>b.onclick=()=>{PM=b.dataset.pm;try{localStorage.setItem('gc.pm',PM)}catch(e){};toast(PM==='straight'?'Straight picks':'Blind line');render()});
  const lt=$('#labT');if(lt)lt.onchange=()=>{LAB=lt.checked;try{localStorage.setItem('gc.lab',LAB?'1':'0')}catch(e){};render()};
  document.querySelectorAll('[data-pal]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{setPal(b.dataset.pal);render()}});
@@ -1150,7 +1105,7 @@ async function shareGuide(T,kind){if(kind)SHST=kind;
 // ---- picks of the week: rank your locked live picks, share the top N in Gut Check's own colors (not team colors; the rooting guide keeps those); footballs fill in ✓/✕ as games finish
 const PK_MAX=8;
 function pickItems(w){const gut=L.store.gut();
- return L.weekGames(w).map(g=>{const v=gut.picks[g.id];if(!v||v.mode!=='live'||!L.isLk(gut,g,v))return null;const side=L.betSide(g,v);if(!side)return null;
+ return L.weekGames(w).map(g=>{const v=gut.picks[g.id];if(!v||v.mode!=='live'||!v.dec||!L.isRev(gut,g,v))return null;const side=L.betSide(g,v);if(!side)return null;
   const l=v.rl??g.l,sp=side===g.h?-l:l,res=g.m!=null?L.cover(g,side,l):null;
   return {g,v,side,opp:L.other(g,side),home:side===g.h,line:`${nick(side)} ${L.sg(sp)}`,u:v.u||1,res}}).filter(Boolean)}
 function pickDefault(items){return [...items].sort((a,b)=>b.u-a.u||(a.g.d+a.g.t).localeCompare(b.g.d+b.g.t)).map(i=>i.g.id)}
@@ -1218,7 +1173,7 @@ async function sharePicks(w){
  let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
  sh.onclick=e=>{if(e.target===sh)sh.remove()};
  const paint=async()=>{
-  if(step==='rank'){const byId=id=>items.find(i=>i.g.id===id),sub=i=>`${i.home?'vs':'at'} ${E(nick(i.opp))} · ${E(shortWhen(i.g))} · ${i.u}u${i.res?` · ${i.res==='W'?'won':i.res==='L'?'lost':'push'}`:''}`;
+  if(step==='rank'){const byId=id=>items.find(i=>i.g.id===id),sub=i=>`${i.home?'vs':'at'} ${E(nick(i.opp))} · ${E(shortWhen(i.g))}${i.res?` · ${i.res==='W'?'won':i.res==='L'?'lost':'push'}`:''}`;
    const rest=items.filter(i=>!sel.includes(i.g.id)),y0=(sh.querySelector('.shp')||{}).scrollTop||0;
    sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share my picks"><div class="shh"><b>Rank your week ${w} picks</b><button data-shx aria-label="Close">✕</button></div>
    ${sel.length?`<p class="pkh">Your ranking <span class="note">· drag ≡ to reorder</span></p>
