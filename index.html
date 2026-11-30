@@ -324,6 +324,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ghd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ghd b{font:700 22px "Archivo Narrow",sans-serif;color:var(--ink)}.ghd small{width:100%;color:var(--mute);font-size:13px}
 .vegas.flip{animation:vflip .7s ease-out}@keyframes vflip{0%{transform:rotateY(90deg);opacity:.2}60%{transform:rotateY(-12deg)}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.vegas.flip{animation:none}}
+.mkp{margin:16px 0 10px;text-align:center;font:800 30px "Archivo Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--yel)}
 .say{margin:10px 0 8px;padding:10px 12px;border-left:4px solid var(--yel);background:var(--bg2);border-radius:8px;color:var(--ink);font-size:15px}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sidebtn{min-height:68px;border-radius:12px;background:var(--tc1);color:var(--tct);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -446,12 +447,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='2749fa264b';
+<script>window.GC_BUILD='bc51d7b455';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=2749fa264b"></script>
+<script src="core.js?v=bc51d7b455"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -625,7 +626,7 @@ function gut(){
   const stl=locked?(side?`<b>Locked</b> · ${E(sideTxt(g,side,l))}${res?` <span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:''}`:'No pick')
    :closed(g)?'Kicked off without a pick.'
    :v.dec?(v.dec==='pass'?'No pick saved. You can change it until kickoff.':`Saved. You can change it until kickoff (${E(shortKick(g))}).`):'Tap a team. You can change it until kickoff.';
-  return `${boxes}<p class="say">${E(say+ask)}</p>
+  return `${boxes}<h3 class="mkp">${locked?'Your pick':closed(g)?'Picks closed':side||v.dec==='pass'?'Your pick is in':'Make your pick'}</h3>
    <div class="sides">${sb(g.a)}${sb(g.h)}</div>
    <button class="nopick" data-side="pass" aria-pressed="${v.dec==='pass'}" ${shut?'disabled':''}>No pick</button>
    <p class="stl">${stl}</p>${locked?clvLine(g,v):''}`};
