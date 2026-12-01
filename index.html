@@ -442,21 +442,38 @@ header .hr{display:flex;align-items:center;gap:10px}
 .rankh .ladder span.on{background:var(--tc2);color:#111}.rankh .ladder span.done{opacity:.85}.rankh .note{color:var(--tct);opacity:.9}.rankh summary{color:var(--tct)}
 .rankh .pbar{background:rgba(0,0,0,.3)}.rankh .pbar i{background:var(--tc2)}
 .sec.rp{margin-top:10px}.sec.rp>summary b{font:800 19px "Archivo Narrow",sans-serif}
+
+/* ---------- home screen: four tiles, the screen name is the biggest thing, live info small underneath ---------- */
+:root[data-home] .tabs{display:none}:root[data-home] main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}.home>.tile{align-self:stretch;height:auto;margin:0;width:auto}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;text-align:left;min-height:clamp(168px,46vw,210px);padding:16px;border-radius:20px;border:2px solid var(--rule);background:var(--bg2);color:var(--ink);font:inherit;overflow:hidden}
+.tile .ti{position:absolute;top:14px;left:16px;width:30px;height:30px;opacity:.9}
+.tile .tl{font:800 30px/1 "Archivo Narrow",sans-serif;letter-spacing:-.005em}
+.tile .tn{font:600 14px/1.3 Archivo,sans-serif;opacity:.88}.tile .tn b{font-weight:800;opacity:1}
+.tile .tgo{position:absolute;top:12px;right:14px;font:400 30px/1 Archivo,sans-serif;opacity:.6}
+.tile.pk{grid-column:1/-1;min-height:200px;background:var(--yel);border-color:var(--yel);color:var(--on)}.tile.pk .tl{font-size:46px}
+.tile.pk .tbar{width:100%;height:8px;border-radius:4px;background:rgba(0,0,0,.18);margin-top:4px}.tile.pk .tbar i{display:block;height:100%;border-radius:4px;background:var(--on)}
+.tile.rc .ti{color:var(--win)}.tile .good{color:var(--win)}.tile .bad{color:var(--loss)}
+.tile.tm{background:var(--tc1);border-color:var(--tc2);color:var(--tct)}
+.tile.st{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;background:transparent}
+.tile.st .ti{position:static;flex:none;color:var(--mute)}.tile.st .tl{font-size:26px}.tile.st .tn{color:var(--mute)}.tile.st .tgo{top:50%;transform:translateY(-50%)}
+.tile:active{transform:scale(.98)}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='b1e187c87e';
+<script>window.GC_BUILD='bcbb8baad8';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=b1e187c87e"></script>
+<script src="core.js?v=bcbb8baad8"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
-let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
+let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+document.querySelector('header h1').style.cursor='pointer';document.querySelector('header h1').onclick=()=>{view='home';render();scrollTo(0,0)};
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}});
 
 function readout(r){return `<div class="ro" aria-live="polite"><div><div class="num ${r.pct>=r.be?'good':'bad'}">${L.pct(r.pct)}</div><span>ATS win %</span></div><div><div class="num">${L.rec(r)}</div><span>record</span></div><div><div class="num ${r.units>=0?'good':'bad'}">${r.units>0?'+':''}${r.units}</div><span>units</span></div><div><div class="num">${L.pct(r.suPct)}</div><span>winners</span></div><div><div class="num">${r.mae}</div><span>avg miss</span></div></div>`}
@@ -1239,8 +1256,27 @@ async function sharePicks(w){
  await paint()}
 
 let LAB=false;try{LAB=localStorage.getItem('gc.lab')==='1'}catch(e){}
-const ICO={gut:'<path d="M4 6h16M4 12h16M4 18h10"/>',record:'<path d="M5 20V10M12 20V4M19 20v-7"/>',team:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'};
-function renderTabsNX(){const t=[['gut','Picks'],['record','Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
+const ICO={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',gut:'<path d="M4 6h16M4 12h16M4 18h10"/>',record:'<path d="M5 20V10M12 20V4M19 20v-7"/>',team:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'};
+function homeView(){
+ const D=L.D,gut=L.store.gut(),w=D.current_week,games=L.weekGames(w).filter(g=>g.l!=null),svg=(k,sz)=>`<svg class="ti" aria-hidden="true" width="${sz||30}" height="${sz||30}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+ const kick=g=>{const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'a':'p'}`};
+ const need=g=>{if(L.started(g))return false;const v=gut.picks[g.id];return !v||!L.isRev(gut,g,v)||!v.dec};
+ const doneN=games.filter(g=>{const v=gut.picks[g.id];return (v&&v.dec&&L.isRev(gut,g,v))||L.started(g)}).length,nxt=games.find(need);
+ const pkInfo=!games.length?'No games this week':nxt?`Week ${w} · <b>${doneN} of ${games.length} done</b><br>Next: ${E(nxt.a)} @ ${E(nxt.h)} · ${E(kick(nxt))}`:`Week ${w} · <b>all picked</b><br>${games.some(g=>!L.started(g))?'You can change picks until kickoff':'Week is closed'}`;
+ const sr=L.betRecord(gut,{mode:'live'}),rk=L.rank(gut,'live');
+ const rcInfo=sr.n?`<b>${L.rec(sr)}</b> · <span class="${sr.pct>=sr.be?'good':'bad'}">${L.pct(sr.pct)}</span><br>${E(rk.name)}`:'No graded picks yet';
+ const P=D.po,t=P&&MYT&&P.teams[MYT],c=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:null;let tmInfo='Pick your team';
+ if(t){const st=teamStatus(t),tg=L.weekGames(w).find(g=>g.h===MYT||g.a===MYT);
+  tmInfo=`<b>${E(MYT)} ${t.w}–${t.l}${t.tie?'–'+t.tie:''}</b><br>${st[0]==='hunt'||st[0]==='long'||st[0]==='brink'?pctTxt(t.po)+' playoffs':E(st[1])}${tg?`<br>${E(kick(tg).split(' ')[0])} ${tg.h===MYT?'vs '+E(tg.a):'@ '+E(tg.h)}`:''}`}
+ const tmSty=c?` style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}"`:'';
+ return `<nav class="home" aria-label="Main menu">
+ <button class="tile pk" data-go="gut">${svg('gut')}<span class="tgo" aria-hidden="true">›</span><span class="tl">Picks</span><span class="tn">${pkInfo}</span>${games.length?`<span class="tbar" aria-hidden="true"><i style="width:${doneN/games.length*100}%"></i></span>`:''}</button>
+ <button class="tile rc" data-go="record">${svg('record')}<span class="tl">Your record</span><span class="tn">${rcInfo}</span></button>
+ <button class="tile ${c?'tm':''}" data-go="team"${tmSty}>${svg('team')}<span class="tl">Team</span><span class="tn">${tmInfo}</span></button>
+ <button class="tile st" data-go="settings">${svg('settings',28)}<span><span class="tl">Settings</span><br><span class="tn">Colors, sound, your data</span></span><span class="tgo" aria-hidden="true">›</span></button>
+ </nav>`}
+function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0)})}
+function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
  if(!t.some(x=>x[0]===view))view='gut';
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${ICO[v]?`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[v]}</svg>`:''}<span>${n}</span></button>`).join('');}
 function renderTabs(){if(NX)return renderTabsNX();const t=[['gut','Gut Instincts'],['record','My Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="sr">Settings</span>']];
@@ -1248,9 +1284,9 @@ function renderTabs(){if(NX)return renderTabsNX();const t=[['gut','Gut Instincts
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${n}</button>`).join('');}
 
 function render(){
- renderTabs();
+ renderTabs();document.documentElement.toggleAttribute('data-home',view==='home');
  const m=$('#main');
- if(view==='build'){m.innerHTML=build();bindBuild()}else if(view==='gut'){m.innerHTML=gut();bindGut()}else if(view==='picks'){m.innerHTML=picksView();bindPicks()}else if(view==='settings'){m.innerHTML=settingsView();bindSettings()}else if(view==='record'){m.innerHTML=panelize(recordView());bindRecord()}else if(view==='team'){m.innerHTML=teamView();bindTeam()}else{m.innerHTML=board();bindBoard()}
+ if(view==='home'){m.innerHTML=homeView();bindHome()}else if(view==='build'){m.innerHTML=build();bindBuild()}else if(view==='gut'){m.innerHTML=gut();bindGut()}else if(view==='picks'){m.innerHTML=picksView();bindPicks()}else if(view==='settings'){m.innerHTML=settingsView();bindSettings()}else if(view==='record'){m.innerHTML=panelize(recordView());bindRecord()}else if(view==='team'){m.innerHTML=teamView();bindTeam()}else{m.innerHTML=board();bindBoard()}
 }
 const PALS=[['stadium','Stadium','#15171c','#2c323d','#ff8a1f'],['concrete','Concrete','#c5c9ce','#f7f8f9','#d0141c'],['contrast','High contrast','#000000','#ffffff','#ffe600'],['chalk','Chalkboard','#111614','#2a3630','#ffd84a'],['turf','Turf','#0e3a22','#1a5c37','#ffffff'],['day','Day game','#eceff3','#ffffff','#0b5cd6']];
 const setPal=v=>{if(!PALS.some(p=>p[0]===v))v='stadium';document.documentElement.dataset.pal=v;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{localStorage.setItem('gc.pal',v)}catch(e){}};
