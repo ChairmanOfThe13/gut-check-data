@@ -447,12 +447,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='bc51d7b455';
+<script>window.GC_BUILD='b1e187c87e';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=bc51d7b455"></script>
+<script src="core.js?v=b1e187c87e"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='gut',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -855,9 +855,9 @@ function teamStatus(t){
 function guideRows(P,T,goal){
  const i=TORD.indexOf(T),k=[(goal||'po')+'_h',(goal||'po')+'_a'];
  return P.games.map(g=>{const ph=g[k[0]][i]/1000,pa=g[k[1]][i]/1000,mine=g.h===T||g.a===T;
-  const w=g['w_'+(goal||'po')],wi=w?w[i]:null,rel=mine||(w?wi!=='.':Math.abs(ph-pa)>=.01);
+  const w=g['w_'+(goal||'po')],wi=w?w[i]:null,rel=mine||(w?wi!=='.':Math.abs(ph-pa)>=.01),xs=g['x_'+(goal||'po')],dep=!mine&&!!xs&&xs[i]==='1';
   const root=wi&&wi!=='.'?(wi==='h'?g.h:g.a):ph>=pa?g.h:g.a,over=root===g.h?g.a:g.h,rh=root===g.h;
-  return {g,ph,pa,mine,rel,root,over,hi:rh?ph:pa,lo:rh?pa:ph,sw:Math.abs(ph-pa)}})
+  return {g,ph,pa,mine,rel,root,over,dep,hi:rh?ph:pa,lo:rh?pa:ph,sw:Math.abs(ph-pa)}})
   .sort((a,b)=>(b.mine-a.mine)||(b.rel-a.rel)||(b.sw-a.sw))}
 function teamView(){
  const P=L.D.po;
@@ -873,7 +873,7 @@ function teamView(){
  const G=goalsFor(P,T),goal=G.cur,rows=goal?guideRows(P,T,goal):[],own=rows.filter(r=>r.mine),rest=rows.filter(r=>!r.mine&&r.rel);
  const small=rows.filter(r=>!r.mine&&!r.rel);
  const early=!rest.length&&small.length;
- const gr=r=>`<li class="rg ${r.mine?'mine':''}"><div class="rgt">${r.mine?'<span class="yg">Your game</span>':''}<span class="rf">Root for</span>${badge(r.root,1)}<b>${E(r.root)}</b><span class="note">over ${E(r.over)}</span><span class="sw">${r.sw>=.01?'+'+Math.round(r.sw*100):''}</span></div>
+ const gr=r=>`<li class="rg ${r.mine?'mine':''}"><div class="rgt">${r.mine?'<span class="yg">Your game</span>':''}<span class="rf">${r.dep?'Usually root for':'Root for'}</span>${badge(r.root,1)}<b>${E(r.root)}</b><span class="note">over ${E(r.over)}</span><span class="sw">${r.sw>=.01?'+'+Math.round(r.sw*100):''}</span></div>
    <div class="rgb"><span>${E(r.root)} win: <b>${pctTxt(r.hi)}</b></span><span>${E(r.over)} win: ${pctTxt(r.lo)}</span><span class="note">${E(shortWhen(r.g))}</span></div></li>`;
  const conf=TORD.filter(x=>P.teams[x].conf===t.conf).sort((a,b)=>(P.teams[a].seed_now||99)-(P.teams[b].seed_now||99)||P.teams[b].po-P.teams[a].po);
  const path=t.path&&sk!=='hunt'||t.path&&t.po<.1?t.path:null;
@@ -925,7 +925,7 @@ const ROADT={po:'Road to the playoffs',dv:'Road to the division title',s1:'Road 
 function seasonItems(P,T,goal){
  const t=P.teams[T],r=(t.road||{})[goal]||{},out=[];
  ((r.season||{}).games||[]).forEach(g=>{const l=g.want===g.h?g.a:g.h;
-  out.push({wk:g.wk,w:g.want,l,mine:g.mine,st:'todo',sub:shortWhen(g),lo:g.lo,hi:g.hi,sw:g.hi!=null?g.hi-g.lo:null,must:g.mine&&g.lo!=null&&g.lo<.01&&g.hi>.02,imp:g.mine?9:(g.hi!=null?g.hi-g.lo:0)})});
+  out.push({wk:g.wk,w:g.want,l,mine:g.mine,st:'todo',sub:shortWhen(g)+(g.dep?' · depends on other games':''),lo:g.lo,hi:g.hi,sw:g.hi!=null?g.hi-g.lo:null,must:g.mine&&g.lo!=null&&g.lo<.01&&g.hi>.02,imp:g.mine?9:(g.hi!=null?g.hi-g.lo:0)})});
  return out}
 function roadHead(t,T,goal){
  const r=t.road;if(!r)return null;const g=r[goal]||{},nm={po:'make the playoffs',dv:'win the division',s1:'get the #1 seed'}[goal];
@@ -1008,7 +1008,7 @@ function shareItems(P,T,max){
  const longshot=goal==='po'&&t.po<.01&&t.path&&t.path.found,pick=longshot?[...t.path.must,...t.path.helps]:[];
  (goal?guideRows(P,T,goal):P.games.filter(g=>g.h===T||g.a===T).map(g=>({g,mine:1,root:T,over:g.h===T?g.a:g.h,sw:1}))).forEach(r=>{
   if(!r.mine){if(longshot){if(!pick.includes(r.root)&&!pick.includes(r.over))return;if(pick.includes(r.over)){const z=r.root;r.root=r.over;r.over=z}}else if(!r.rel)return}
-  out.push({w:r.mine?T:r.root,l:r.mine?(r.g.h===T?r.g.a:r.g.h):r.over,mine:!!r.mine,imp:r.mine?9:(longshot?1:r.sw),st:'todo',sub:shortWhen(r.g),lo:longshot?null:r.lo,hi:longshot?null:r.hi,sw:longshot?null:r.sw})});
+  out.push({w:r.mine?T:r.root,l:r.mine?(r.g.h===T?r.g.a:r.g.h):r.over,mine:!!r.mine,imp:r.mine?9:(longshot?1:r.sw),st:'todo',sub:shortWhen(r.g)+(r.dep&&!longshot?' · depends on other games':''),lo:longshot?null:r.lo,hi:longshot?null:r.hi,sw:longshot?null:r.sw})});
  return out.sort((a,b)=>b.imp-a.imp).slice(0,max)}
 function goalStat(t,goal){
  if(goal==='dv')return t.cdiv?'Division: clinched':`Division odds: ${pctTxt(t.dv)}`;
