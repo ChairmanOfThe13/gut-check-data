@@ -471,12 +471,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='02afcc663a';
+<script>window.GC_BUILD='47b345beb5';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=02afcc663a"></script>
+<script src="core.js?v=47b345beb5"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1080,8 +1080,10 @@ async function drawShare(T,style,size){
      line:n&&nd.of&&nd.of!==gs.length&&!nd.other?`${nick(L2)} lose ${n}+ of their last ${nd.of}`:n&&n<gs.length?`${nick(L2)} lose ${n}+ of these ${gs.length}`:n?`${nick(L2)} lose all ${gs.length}`:`${nick(L2)} lose (each one helps)`,
      sub:'vs '+gs.map(i=>`${i.w} wk${i.wk}`).join(' · ')})});
    grp.sort((p,q)=>q.imp-p.imp).slice(0,Math.max(0,(story?12:9)-out.length)).forEach(i=>out.push(i));return out})():(()=>{
-   const all=shareItems(P,T,40),main=all.filter(i=>!i.tb).slice(0,story?6:4),tbs=SHTB?all.filter(i=>i.tb).slice(0,story?3:2):[];
-   return main.concat(tbs.map((i,j)=>({...i,sub:tbTxt(i.tb,T,1)+' · '+i.sub.split(' · ')[0],tbFirst:j===0})))})();
+   const all=shareItems(P,T,40),main=all.filter(i=>!i.tb).slice(0,story?12:8),tbs=SHTB?all.filter(i=>i.tb).slice(0,story?3:2):[];
+   // every game that matters (rows shrink to fit); long lists switch to compact rows with the time on the right
+   const many=main.length+tbs.length>(story?8:5);
+   return main.map(i=>many&&i.st==='todo'?{...i,tag:i.sub.split(' · ')[0]}:i).concat(tbs.map((i,j)=>({...i,sub:tbTxt(i.tb,T,1)+' · '+i.sub.split(' · ')[0],tbFirst:j===0,keepSub:many})))})();
  const anyDone=items.some(i=>i.st!=='todo'),allDone=items.length&&items.every(i=>i.st!=='todo');
  const tick=(X,Y,s,st)=>{rr(X,Y,s,s,12);
   x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.9)';x.stroke();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
@@ -1114,15 +1116,15 @@ async function drawShare(T,style,size){
   if(why){x.globalAlpha=.9;x.font=F(road?600:500,story?34:30,'a');x.fillStyle=ink;const ws=why.split(' ');let ln='',n=0;y+=story?56:46;
    for(const w of ws){const tl=ln?ln+' '+w:w;if(x.measureText(tl).width>W-140&&ln){x.fillText(ln,68,y);y+=story?44:38;ln=w;if(++n>=2){ln+='…';break}}else ln=tl}if(ln)x.fillText(ln,68,y);x.globalAlpha=1}
   y+=story?60:40;
-  const statH=story?190:130,ownX=road?items.filter(i=>i.keepSub).length:0,rowH=items.length?Math.max(road?50:(items.some(i=>i.tbFirst)?84:116),Math.min(story?280:165,(FY-statH-y)/(items.length+ownX*.42+(items.some(i=>i.tbFirst)?.6:0)))):116,k=Math.min(rowH/124,story?1.75:1.3);
+  const statH=story?190:130,ownX=road?items.filter(i=>i.keepSub).length:0,rowH=items.length?Math.max(road?50:(items.length>(story?8:5)?44:items.some(i=>i.tbFirst)?84:116),Math.min(story?280:165,(FY-statH-y)/(items.length+(road?ownX:items.filter(i=>i.keepSub).length)*.42+(items.some(i=>i.tbFirst)?1.1:0)))):116,k=Math.min(rowH/124,story?1.75:1.3);
   const s2=Math.round(68*k),bs0=Math.round(56*k);
   // tiebreaker section stands out in its own color (gold, or another that reads on the team color)
   const hi=['#ffc845','#ffe08a','#7fe3ff','#111111'].find(cl=>contrastOn(c[0],cl)&&cl.toLowerCase()!==String(ink).toLowerCase())||ink;
   const box=(X,Y,st)=>{if(st!=='todo')return tick(X,Y,s2,st);rr(X,Y,s2,s2,12);x.lineWidth=7;x.strokeStyle=ink;x.stroke()};
-  const compact=road&&rowH<108;
+  const compact=rowH<108;
   items.forEach(it=>{
    if(it.tbFirst){const ly=y+Math.round(rowH*.18);x.fillStyle=hi;x.fillRect(68,ly,W-136,5);
-    txt('ONLY MATTERS IN A TIEBREAKER',68,ly+Math.round(36*k),F(800,Math.round(26*Math.min(k,1.4)),'a'),hi);y+=Math.round(rowH*.18)+Math.round(54*k)}
+    const lf=Math.max(22,Math.round(26*Math.min(k,1.4)));txt('ONLY MATTERS IN A TIEBREAKER',68,ly+lf+8,F(800,lf,'a'),hi);y+=Math.round(rowH*.18)+lf+22}
    if(compact){const extra=it.keepSub?Math.round(rowH*.42):0,bx=Math.round(Math.min(56,rowH*.62)),fs=Math.round(Math.min(52,rowH*.58));
     const tick2=(X,Y,st)=>{if(st!=='todo'){tick(X,Y,bx,st);return}rr(X,Y,bx,bx,10);x.lineWidth=6;x.strokeStyle=ink;x.stroke()};
     tick2(68,y+(rowH-bx)/2-4,it.st);
@@ -1130,7 +1132,7 @@ async function drawShare(T,style,size){
     if(tg){x.globalAlpha=.75;txt(tg,W-66,y+rowH/2+fs*.2,F(700,Math.round(fs*.55),'a'),acc,'right');x.globalAlpha=1}
     const line=it.line||`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-bx-34-tw,700,fs,'n');
     x.globalAlpha=it.st==='no'?.55:1;txt(line,68+bx+26,y+rowH/2+bs*.34,F(700,bs,'n'),ink);x.globalAlpha=1;
-    if(extra){x.globalAlpha=.8;const ss=fit(it.sub,W-128-bx-30,400,Math.round(fs*.5),'a');txt(it.sub,68+bx+28,y+rowH/2+bs*.34+Math.round(fs*.62),F(400,ss,'a'),ink);x.globalAlpha=1}
+    if(extra){x.globalAlpha=it.tb?1:.8;const ss=fit(it.sub,W-128-bx-30,it.tb?600:400,Math.round(fs*.5),'a');txt(it.sub,68+bx+28,y+rowH/2+bs*.34+Math.round(fs*.62),F(it.tb?600:400,ss,'a'),it.tb?hi:ink);x.globalAlpha=1}
     y+=rowH+extra;return}
    box(68,y,it.st);
    const line=it.line||`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-s2-40,700,bs0,'n');
