@@ -444,32 +444,37 @@ header .hr{display:flex;align-items:center;gap:10px}
 .rankh .pbar{background:rgba(0,0,0,.3)}.rankh .pbar i{background:var(--tc2)}
 .sec.rp{margin-top:10px}.sec.rp>summary b{font:800 19px "Archivo Narrow",sans-serif}
 
-/* ---------- home screen: four tiles, the screen name is the biggest thing, live info small underneath ---------- */
+/* ---------- home screen (Gridiron look): football-field tiles, the screen name is the biggest thing, live graphics ---------- */
 :root[data-home] .tabs{display:none}:root[data-home] main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}.home>.tile{align-self:stretch;height:auto;margin:0;width:auto}
-.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;text-align:left;min-height:clamp(168px,46vw,210px);padding:16px;border-radius:20px;border:2px solid var(--rule);background:var(--bg2);color:var(--ink);font:inherit;overflow:hidden}
-.tile .ti{position:absolute;top:14px;left:16px;width:30px;height:30px;opacity:.9}
-.tile .tl{font:800 30px/1 "Archivo Narrow",sans-serif;letter-spacing:-.005em}
-.tile .tn{font:600 14px/1.3 Archivo,sans-serif;opacity:.88}.tile .tn b{font-weight:800;opacity:1}
-.tile .tgo{position:absolute;top:12px;right:14px;font:400 30px/1 Archivo,sans-serif;opacity:.6}
-.tile.pk{grid-column:1/-1;min-height:200px;background:var(--yel);border-color:var(--yel);color:var(--on)}.tile.pk .tl{font-size:46px}
-.tile.pk .tbar{width:100%;height:8px;border-radius:4px;background:rgba(0,0,0,.18);margin-top:4px}.tile.pk .tbar i{display:block;height:100%;border-radius:4px;background:var(--on)}
-.tile.rc .ti{color:var(--win)}.tile .good{color:var(--win)}.tile .bad{color:var(--loss)}
-.tile.tm{background:var(--tc1);border-color:var(--tc2);color:var(--tct)}
-.tile.st{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;background:transparent}
-.tile.st .ti{position:static;flex:none;color:var(--mute)}.tile.st .tl{font-size:26px}.tile.st .tn{color:var(--mute)}.tile.st .tgo{top:50%;transform:translateY(-50%)}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}
+.home>.tile{align-self:stretch;height:auto;margin:0;width:auto}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;text-align:left;min-height:clamp(180px,52vw,210px);padding:16px;border-radius:22px;border:2px solid #1f4a33;background:#11281c;color:#fff;font:inherit;overflow:hidden}
+.tile:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px);pointer-events:none}
+.tile>*{position:relative}
+.tile .tl{font:800 32px/1 "Archivo Narrow",sans-serif;letter-spacing:-.005em}
+.tile .tn{font:600 14px/1.3 Archivo,sans-serif;opacity:.92}.tile .tn b{font-weight:800}
+.tile .gfx{position:absolute;top:14px;right:14px}
+.tile .chip{font:800 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#ff8a1f;color:#15171c}
+.tile.pk{grid-column:1/-1;min-height:clamp(200px,58vw,230px);background:#173a27;border-color:#ff8a1f}.tile.pk .tl{font-size:48px;color:#ff8a1f}.tile.pk .gfx{color:#d0803f}
+.tile .bars{display:flex;align-items:flex-end;gap:4px;height:48px}.tile .bars i{width:9px;border-radius:2px;min-height:4px}
+.tile .good{color:#6ee7a0}.tile .bad{color:#ff8f8f}
+.tile.tm{background:var(--tc1);border-color:var(--tc2);color:var(--tct)}.tile.tm:before{display:none}
+.ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
+.ring b{width:44px;height:44px;border-radius:50%;background:var(--tc1);display:flex;align-items:center;justify-content:center;font:800 15px "Archivo Narrow",sans-serif}
+.tile.st{grid-column:1/-1;min-height:78px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;background:#141a17;border-color:#26332c}.tile.st:before{display:none}.tile.st .tl{font-size:28px}
+.tile .tgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 30px/1 Archivo,sans-serif;opacity:.6}
 .tile:active{transform:scale(.98)}
 </style></head><body>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='e77e79b656';
+<script>window.GC_BUILD='2bbb7ce7be';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=e77e79b656"></script>
+<script src="core.js?v=2bbb7ce7be"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1268,22 +1273,30 @@ async function sharePicks(w){
 let LAB=false;try{LAB=localStorage.getItem('gc.lab')==='1'}catch(e){}
 const ICO={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',gut:'<path d="M4 6h16M4 12h16M4 18h10"/>',record:'<path d="M5 20V10M12 20V4M19 20v-7"/>',team:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'};
 function homeView(){
- const D=L.D,gut=L.store.gut(),w=D.current_week,games=L.weekGames(w).filter(g=>g.l!=null),svg=(k,sz)=>`<svg class="ti" aria-hidden="true" width="${sz||30}" height="${sz||30}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+ const D=L.D,gut=L.store.gut(),w=D.current_week,games=L.weekGames(w).filter(g=>g.l!=null),svg=(k,sz,sw)=>`<svg aria-hidden="true" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||2}" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+ const ball='<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10.5" ry="6.2" transform="rotate(-40 12 12)"/><path d="M9.3 14.7l5.4-5.4M9.6 12.6l1.8 1.8M11.1 11.1l1.8 1.8M12.6 9.6l1.8 1.8"/></svg>';
  const kick=g=>{const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'a':'p'}`};
  const need=g=>{if(L.started(g))return false;const v=gut.picks[g.id];return !v||!L.isRev(gut,g,v)||!v.dec};
  const doneN=games.filter(g=>{const v=gut.picks[g.id];return (v&&v.dec&&L.isRev(gut,g,v))||L.started(g)}).length,nxt=games.find(need);
- const pkInfo=!games.length?'No games this week':nxt?`Week ${w} · <b>${doneN} of ${games.length} done</b><br>Next: ${E(nxt.a)} @ ${E(nxt.h)} · ${E(kick(nxt))}`:`Week ${w} · <b>all picked</b><br>${games.some(g=>!L.started(g))?'You can change picks until kickoff':'Week is closed'}`;
+ const pkChip=games.length?`Week ${w} · ${nxt?doneN+' of '+games.length+' done':'all picked'}`:`Week ${w}`;
+ const pkInfo=!games.length?'No games this week':nxt?`Next up: ${E(nxt.a)} @ ${E(nxt.h)} · ${E(kick(nxt))}`:games.some(g=>!L.started(g))?'You can change picks until kickoff':'This week is closed';
+ // record: last 6 weeks as bars, taller = higher win %, green = winning week, red = losing week
  const sr=L.betRecord(gut,{mode:'live'}),rk=L.rank(gut,'live');
- const rcInfo=sr.n?`<b>${L.rec(sr)}</b> · <span class="${sr.pct>=sr.be?'good':'bad'}">${L.pct(sr.pct)}</span><br>${E(rk.name)}`:'No graded picks yet';
- const P=D.po,t=P&&MYT&&P.teams[MYT],c=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:null;let tmInfo='Pick your team';
- if(t){const st=teamStatus(t),tg=L.weekGames(w).find(g=>g.h===MYT||g.a===MYT);
-  tmInfo=`<b>${E(MYT)} ${t.w}–${t.l}${t.tie?'–'+t.tie:''}</b><br>${st[0]==='hunt'||st[0]==='long'||st[0]==='brink'?pctTxt(t.po)+' playoffs':E(st[1])}${tg?`<br>${E(kick(tg).split(' ')[0])} ${tg.h===MYT?'vs '+E(tg.a):'@ '+E(tg.h)}`:''}`}
+ const wks=[];for(let x=w;x>=1&&wks.length<6;x--){const r=L.betRecord(gut,{mode:'live',week:x});if(r.w+r.l)wks.unshift(r)}
+ const bars=wks.length?wks.map(r=>`<i style="height:${Math.round(6+42*r.w/(r.w+r.l))}px;background:${r.w>r.l?'#6ee7a0':r.l>r.w?'#ff8f8f':'#a7b0bd'}"></i>`).join(''):[14,22,10,26,18,30].map(h=>`<i style="height:${h}px;background:rgba(255,255,255,.16)"></i>`).join('');
+ const rcInfo=sr.w+sr.l?`<b>${L.rec(sr)}</b> · <b class="${sr.pct>=sr.be?'good':'bad'}">${L.pct(sr.pct)}</b><br>${E(rk.name)}`:'No graded picks yet';
+ // team: in the team's colors, playoff chances as a ring
+ const P=D.po,t=P&&MYT&&P.teams[MYT],c=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:null;let tmT='Team',tmInfo='Pick your team',ring='';
+ if(t){const st=teamStatus(t),tg=L.weekGames(w).find(g=>g.h===MYT||g.a===MYT),rc=c&&contrastOn(c[0],c[1])?c[1]:c?c[2]:'#fff';
+  const lab=t.cpo?'IN':t.epo?'OUT':pctTxt(t.po),p=t.cpo?100:t.epo?0:Math.round(t.po*100);
+  tmT=nick(MYT);ring=`<span class="gfx ring" style="--p:${p};--rc:${rc}" title="Chance to make the playoffs"><b>${lab}</b></span>`;
+  tmInfo=`${t.w}–${t.l}${t.tie?'–'+t.tie:''} · ${st[0]==='clinch'||st[0]==='out'?E(st[1]):ordinal(t.drank_now)+' in division'}${tg?`<br>${E(kick(tg).split(' ')[0])} ${tg.h===MYT?'vs '+E(nick(tg.a)):'@ '+E(nick(tg.h))}`:''}`}
  const tmSty=c?` style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}"`:'';
  return `<nav class="home" aria-label="Main menu">
- <button class="tile pk" data-go="gut">${svg('gut')}<span class="tgo" aria-hidden="true">›</span><span class="tl">Picks</span><span class="tn">${pkInfo}</span>${games.length?`<span class="tbar" aria-hidden="true"><i style="width:${doneN/games.length*100}%"></i></span>`:''}</button>
- <button class="tile rc" data-go="record">${svg('record')}<span class="tl">Your record</span><span class="tn">${rcInfo}</span></button>
- <button class="tile ${c?'tm':''}" data-go="team"${tmSty}>${svg('team')}<span class="tl">Team</span><span class="tn">${tmInfo}</span></button>
- <button class="tile st" data-go="settings">${svg('settings',28)}<span><span class="tl">Settings</span><br><span class="tn">Colors, sound, your data</span></span><span class="tgo" aria-hidden="true">›</span></button>
+ <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span><span class="chip">${pkChip}</span><span class="tl">Picks</span><span class="tn">${pkInfo}</span></button>
+ <button class="tile rc" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
+ <button class="tile ${c?'tm':''}" data-go="team"${tmSty}>${ring||`<span class="gfx">${svg('team',34)}</span>`}<span class="tl">${E(tmT)}</span><span class="tn">${tmInfo}</span></button>
+ <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
  </nav>`}
 function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0)})}
 function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
