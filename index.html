@@ -429,6 +429,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ck .bx{flex:none;width:30px;height:30px;border-radius:7px;border:3px solid var(--ink);display:grid;place-items:center;font:900 18px Archivo,sans-serif;color:#fff;margin-top:2px}
 .ck{background:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important}.ck.s-yes .bx{background:#1e9e5a;border-color:#1e9e5a}.ck.s-no .bx{background:#d64545;border-color:#d64545}
 .ck div{flex:1;min-width:0}.ck b{display:block;font:700 20px "Archivo Narrow",sans-serif;line-height:1.15}.ck small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.ck em.boost{display:flex;flex-direction:column;align-items:flex-end;line-height:1}.ck em.boost b{font:800 20px "Archivo Narrow",sans-serif;opacity:1}.ck em.boost small{font:600 10px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.8;margin-top:2px}
 .ck.s-no b{opacity:.6}.ck em{font:800 20px "Archivo Narrow",sans-serif;font-style:normal;color:var(--win);align-self:center}
 /* tab look for switches across the app */
 .segc{display:flex;gap:4px;border-bottom:3px solid var(--tabc,var(--yel));padding:0;background:none;border-radius:0}
@@ -471,12 +472,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='47b345beb5';
+<script>window.GC_BUILD='22df5dddd9';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=47b345beb5"></script>
+<script src="core.js?v=22df5dddd9"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -912,12 +913,13 @@ function teamView(){
    <i class="stripes" aria-hidden="true"></i></div>`})()}
   ${(()=>{const tabs=['po','dv','s1'],val=k=>k==='po'?(t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)):k==='dv'?(t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)):(t.c1?'YES':pctTxt(t.s1));
    const items=goal?shareItems(P,T,40):[];const fin=it=>it.st!=='todo';
-   const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null&&it.sw>=.01&&!it.mine?`<em>+${Math.round(it.sw*100)}</em>`:''}</li>`;
+   const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?'':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null?`<em class="boost"><b>${it.sw>=.005?'+'+Math.round(it.sw*100)+'%':'<1%'}</b><small>odds boost</small></em>`:''}</li>`;
    return `<div class="gtabs" role="tablist" aria-label="What to root for" style="--tc1:${c[0]};--tct:${c[2]}">${tabs.map(k=>{const on=k===goal,avail=G.list.includes(k);return `<button role="tab" data-rg="${k}" aria-selected="${on}" ${avail?'':'aria-disabled="true"'}><span>${GOALS[k][0]}</span><b>${val(k)}</b></button>`}).join('')}</div>
    <section class="gpanel" style="--tc1:${c[0]}">
    ${!goal?`<p class="note" style="margin:0">${t.epo?`${T} is out, so this week's games don't change anything for them.`:`${T} has it all locked up. Enjoy the show.`}</p>`:`
     ${G.list.includes(goal)&&goal!==G.auto?'':`<p class="note" style="margin:0 0 6px">Most at stake this week: <b>${GOALS[goal][1]}</b>.</p>`}
     <h3 class="cktitle">Week ${P.week} checklist</h3>
+    ${items.some(i=>!fin(i)&&i.sw!=null)?`<p class="note" style="margin:-2px 0 6px"><span style="color:var(--win);font-weight:700">Green</span> = how much each result raises the ${E(poss(nick(T)))} odds.</p>`:''}
     ${goal==='po'&&t.po<.01&&path&&path.found?`<p class="note">A long shot. Here's what has to go right this week:</p>`:early?(P.week<=5?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet.</p>`:`<p class="note">No other game this week can affect ${E(nick(T))}.</p>`):''}
     <ul class="ckl">${items.filter(i=>!i.tb).map(row).join('')}</ul>
     ${items.some(i=>i.tb)?`<div class="tbdiv"><span>Only matters in a tiebreaker</span></div><ul class="ckl tbl">${items.filter(i=>i.tb).map(it=>row({...it,sub:it.sub.split(' · ')[0],lo:null,sw:0,d:null,why:tbTxt(it.tb,T)})).join('')}</ul>`:''}
