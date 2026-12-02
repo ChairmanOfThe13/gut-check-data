@@ -459,7 +459,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile .tn{font:600 clamp(15px,4.4vw,17px)/1.3 Archivo,sans-serif;opacity:.95}.tile .tn b{font-weight:800}
 .tile .gfx{position:absolute;top:14px;right:14px}
 .tile .chip{white-space:nowrap;font:800 clamp(11px,3.4vw,13px) Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#ffd60a;color:#15171c}
-.tile.pk{grid-column:1/-1;min-height:clamp(200px,58vw,230px)}.tile.pk .tl{color:#fff}.tile.pk .gfx{color:#ffd60a}
+.tile.pk{grid-column:1/-1;min-height:clamp(200px,58vw,230px)}.tile.pk .chip{font-size:clamp(15px,4.6vw,18px);padding:5px 12px}.tile.pk .tl{color:#fff}.tile.pk .gfx{color:#ffd60a}
 .tile .bars{display:flex;align-items:flex-end;gap:4px;height:48px}.tile .bars i{width:9px;border-radius:2px;min-height:4px}
 .tile .good{color:#6ee7a0}.tile .bad{color:#ff8f8f}
 .ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
@@ -524,12 +524,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='9c620ea317';
+<script>window.GC_BUILD='f28c2de997';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=9c620ea317"></script>
+<script src="core.js?v=f28c2de997"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1362,7 +1362,7 @@ function homeView(){
  const kick=g=>{const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')}${h<12?'a':'p'}`};
  const need=g=>{if(L.started(g))return false;const v=gut.picks[g.id];return !v||!L.isRev(gut,g,v)||!v.dec};
  const doneN=games.filter(g=>{const v=gut.picks[g.id];return (v&&v.dec&&L.isRev(gut,g,v))||L.started(g)}).length,nxt=games.find(need);
- const pkChip=games.length?`Week ${w} · ${nxt?doneN+' of '+games.length+' done':'all picked'}`:`Week ${w}`;
+ const pkChip=games.length?`Week ${w} · ${nxt?doneN+' of '+games.length+' picked':'all picked'}`:`Week ${w}`;
  const pkInfo=!games.length?'No games this week':nxt?`Next up: ${E(nxt.a)} @ ${E(nxt.h)} · ${E(kick(nxt))}`:games.some(g=>!L.started(g))?'You can change picks until kickoff':'This week is closed';
  // record: last 6 weeks as bars, taller = higher win %, green = winning week, red = losing week
  const sr=L.betRecord(gut,{mode:'live'}),rk=L.rank(gut,'live');
