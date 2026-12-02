@@ -524,12 +524,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='f28c2de997';
+<script>window.GC_BUILD='4e50c14772';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=f28c2de997"></script>
+<script src="core.js?v=4e50c14772"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1378,7 +1378,7 @@ function homeView(){
   const tmSty=c?` style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]};--tn:${Math.max(5,tmT.length)}"`:'';
  return `<nav class="home" aria-label="Main menu">
  <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span><span class="chip">${pkChip}</span><span class="tl">Picks</span><span class="tn">${pkInfo}</span></button>
- <button class="tile rc" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
+ <button class="tile rc" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
  <button class="tile tmx" data-go="team"${tmSty||' style="--tn:5"'}><span class="tbadge">${t?badge(MYT):'<span class="badge qb">?</span>'}</span>${ring}${t?'':'<span class="chip">Choose yours</span>'}<span class="tl">${E(tmT)}</span><span class="tn">${tmInfo}</span></button>
  <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
  </nav>`}
