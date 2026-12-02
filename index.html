@@ -472,12 +472,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='22df5dddd9';
+<script>window.GC_BUILD='626b45706e';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=22df5dddd9"></script>
+<script src="core.js?v=626b45706e"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1057,10 +1057,21 @@ function tbTxt(tb,T,short){if(!tb)return '';const n=nick,[k,a,r]=tb,the=t=>'the 
  if(k==='V')return short?`Lowers ${the(r)} strength of victory`:`The ${n(r)} beat the ${n(a)}, so a ${n(a)} loss lowers ${the(r)} strength of victory`;
  if(k==='S')return short?`Lowers ${the(r)} strength of schedule`:`The ${n(a)} are on ${the(r)} schedule, so a ${n(a)} loss lowers ${the(r)} strength of schedule`;
  return short?'Tiebreaker only':'Can only matter through a tiebreaker'}
+// "Playoff odds: 89%" → small caps label + big number, centered
+function statBar(x,s,cx,by,sz,col){const m=s.match(/^(.*?):\s*(.+)$/),N2=w=>`700 ${w}px "Archivo Narrow","Arial Narrow",sans-serif`;
+ if(!m){x.font=N2(sz);x.fillStyle=col;x.textAlign='center';x.fillText(s,cx,by);x.textAlign='left';return}
+ const a=m[1].toUpperCase()+'  ',b=m[2];x.font=N2(Math.round(sz*.62));const aw=x.measureText(a).width;x.font=N2(Math.round(sz*1.18));const bw=x.measureText(b).width,X=cx-(aw+bw)/2;
+ x.fillStyle=col;x.textAlign='left';x.font=N2(Math.round(sz*.62));x.fillText(a,X,by-sz*.04);x.font=N2(Math.round(sz*1.18));x.fillText(b,X+aw,by+sz*.08)}
 function goalStat(t,goal){
  if(goal==='dv')return t.cdiv?'Division: clinched':`Division odds: ${pctTxt(t.dv)}`;
  if(goal==='s1')return t.c1?'#1 seed: clinched':`#1 seed odds: ${pctTxt(t.s1)}`;
  return t.cpo?'Playoffs: clinched':t.epo?'Out of the playoff race':`Playoff odds: ${pctTxt(t.po)}`}
+// the big title tag on both share images: a slanted, broadcast-style banner in one standout color
+// rooting guide: highlighter yellow with black type reads on every team's colors (Brian's pick over a white tag, 2026-12-02)
+function shareBanner(x,s,X,Y,h,bg,fg,maxW){const sp=String.fromCharCode(8202),t=s.toUpperCase().split('').join(sp);let fz=Math.round(h*.74);
+ const fnt=()=>`700 ${fz}px "Archivo Narrow","Arial Narrow",sans-serif`;x.font=fnt();while(x.measureText(t).width>(maxW||870)&&fz>30){fz-=2;x.font=fnt()}const tw=x.measureText(t).width,sl=h*.32;
+ x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowOffsetY=Math.round(h*.06);x.shadowBlur=0;x.beginPath();x.moveTo(0,Y);x.lineTo(X+tw+sl+34,Y);x.lineTo(X+tw+34,Y+h);x.lineTo(0,Y+h);x.closePath();x.fillStyle=bg;x.fill();x.restore();
+ x.fillStyle=fg;x.textAlign='left';x.fillText(t,X,Y+h/2+fz*.36);return X+tw+sl+34}
 async function drawShare(T,style,size){
  const P=L.D.po,t=P.teams[T],c=L.TEAMC[T]||['#333','#777','#fff'],W=1080,H=size==='story'?1920:1350,story=size==='story';
  try{await document.fonts.ready}catch(e){}
@@ -1091,13 +1102,13 @@ async function drawShare(T,style,size){
   x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.9)';x.stroke();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
   if(st==='yes'){x.moveTo(X+s*.24,Y+s*.52);x.lineTo(X+s*.43,Y+s*.7);x.lineTo(X+s*.77,Y+s*.3)}else{x.moveTo(X+s*.3,Y+s*.3);x.lineTo(X+s*.7,Y+s*.7);x.moveTo(X+s*.7,Y+s*.3);x.lineTo(X+s*.3,Y+s*.7)}
   x.stroke();x.lineCap='butt'};
- const footH=story?190:150,FY=H-footH;
+ const footH=story?300:150,FY=H-footH,fmid=story?FY+84:FY+footH/2;
  const footer=()=>{x.fillStyle='#111';x.fillRect(0,FY,W,footH);
-  let fx=64;const iy=FY+(footH-92)/2;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
-  const by=FY+footH/2+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ff8a1f');
+  let fx=64;const iy=fmid-46;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
+  const by=fmid+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ff8a1f');
   txt(SHARE.play?'Free on Google Play':'Your team’s rooting guide · free',W-64,by-30,F(700,28,'a'),'#fff','right');
   txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+10,F(400,26,'a'),'#a9b1ba','right')};
- const title=road?ROADT[goal]:allDone?`Week ${P.week} results`:anyDone?`Week ${P.week} checklist`:story?`Week ${P.week} checklist`:'Sunday checklist';
+ const title=road?ROADT[goal]:allDone?'Final results':'Sunday checklist';  // the week number lives in the banner
  const why=road?roadLine(t,T,goal):!goal?(t.epo?'Playing spoiler':'All locked up'):G.list.length>1?`Rooting for ${GOALS[goal][1]}`:'';
  {
   // team-styled: team colors, a free athletic font matched to the team's feel, jersey outline, sleeve stripes, city watermark
@@ -1106,15 +1117,17 @@ async function drawShare(T,style,size){
   const jersey=(s,X,Y,sz,al)=>{x.font=tf(sz);x.textAlign=al||'left';x.lineJoin='round';x.lineWidth=Math.max(6,sz*TF.k*.09);x.strokeStyle=acc===ink?'rgba(0,0,0,.35)':acc;x.strokeText(s,X,Y);x.fillStyle=ink;x.fillText(s,X,Y);x.textAlign='left'};
   x.fillStyle=c[0];x.fillRect(0,0,W,FY);
   // city watermark
-  const city=(CITY[T]||'').toUpperCase();x.save();x.globalAlpha=.07;x.fillStyle=ink;x.translate(W/2,FY*.62);x.rotate(-Math.PI/14);
+  const city=(CITY[T]||'').toUpperCase();x.save();x.globalAlpha=.05;x.fillStyle=ink;x.translate(W/2,FY*.62);x.rotate(-Math.PI/14);
   x.font=tf(story?260:210);x.textAlign='center';x.fillText(city,0,0);x.fillText(city,0,story?300:240);x.restore();x.textAlign='left';
-  let y=story?150:92;
-  x.font=F(700,story?34:30,'a');x.fillStyle=acc;x.fillText(`${city}  ·  WEEK ${P.week} ROOTING GUIDE`.split('').join(String.fromCharCode(8202)),70,y);
-  const ns=fitT(N,W-400,story?200:160);y+=Math.round((story?200:160)*TF.k*.9)+(story?40:30);jersey(N,62,y,ns);
+  // title banner: the first thing anyone scrolling sees
+  const BB='#ffd60a',BF='#111111';
+  let y=story?190:48;const bh=story?112:100;
+  shareBanner(x,road?ROADT[goal]:`Week ${P.week} rooting guide`,64,y,bh,BB,BF);
+  y+=bh;const ns=fitT(N,W-400,story?190:150);y+=Math.round((story?190:150)*TF.k*.9)+(story?44:34);jersey(N,62,y,ns);
   jersey(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-70,y,story?110:90,'right');
   // sleeve stripes
   y+=story?44:32;x.fillStyle=acc;x.fillRect(0,y,W,story?18:14);x.fillStyle=ink;x.fillRect(0,y+(story?26:20),W,story?8:6);x.fillStyle=acc;x.fillRect(0,y+(story?42:32),W,story?18:14);
-  y+=story?150:118;x.font=tf(story?80:64);x.fillStyle=ink;x.fillText(title,64,y);
+  y+=story?124:108;x.font=tf(story?68:56);x.fillStyle=ink;x.fillText(road?'Rest of season':title,64,y);
   if(why){x.globalAlpha=.9;x.font=F(road?600:500,story?34:30,'a');x.fillStyle=ink;const ws=why.split(' ');let ln='',n=0;y+=story?56:46;
    for(const w of ws){const tl=ln?ln+' '+w:w;if(x.measureText(tl).width>W-140&&ln){x.fillText(ln,68,y);y+=story?44:38;ln=w;if(++n>=2){ln+='…';break}}else ln=tl}if(ln)x.fillText(ln,68,y);x.globalAlpha=1}
   y+=story?60:40;
@@ -1130,8 +1143,8 @@ async function drawShare(T,style,size){
    if(compact){const extra=it.keepSub?Math.round(rowH*.42):0,bx=Math.round(Math.min(56,rowH*.62)),fs=Math.round(Math.min(52,rowH*.58));
     const tick2=(X,Y,st)=>{if(st!=='todo'){tick(X,Y,bx,st);return}rr(X,Y,bx,bx,10);x.lineWidth=6;x.strokeStyle=ink;x.stroke()};
     tick2(68,y+(rowH-bx)/2-4,it.st);
-    const tg=it.tag||'';x.font=F(700,Math.round(fs*.55),'a');const tw=tg?x.measureText(tg).width+20:0;
-    if(tg){x.globalAlpha=.75;txt(tg,W-66,y+rowH/2+fs*.2,F(700,Math.round(fs*.55),'a'),acc,'right');x.globalAlpha=1}
+    const tg=it.tag||'';x.font=F(700,Math.max(26,Math.round(fs*.55)),'a');const tw=tg?x.measureText(tg).width+20:0;
+    if(tg){x.globalAlpha=.9;txt(tg,W-66,y+rowH/2+fs*.2,F(700,Math.max(26,Math.round(fs*.55)),'a'),acc,'right');x.globalAlpha=1}
     const line=it.line||`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-bx-34-tw,700,fs,'n');
     x.globalAlpha=it.st==='no'?.55:1;txt(line,68+bx+26,y+rowH/2+bs*.34,F(700,bs,'n'),ink);x.globalAlpha=1;
     if(extra){x.globalAlpha=it.tb?1:.8;const ss=fit(it.sub,W-128-bx-30,it.tb?600:400,Math.round(fs*.5),'a');txt(it.sub,68+bx+28,y+rowH/2+bs*.34+Math.round(fs*.62),F(it.tb?600:400,ss,'a'),it.tb?hi:ink);x.globalAlpha=1}
@@ -1143,8 +1156,7 @@ async function drawShare(T,style,size){
    y+=rowH});
   if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),ink);y+=90}
   y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);
-  x.fillStyle=acc===ink?'rgba(0,0,0,.28)':acc;x.fill();
-  txt(goalStat(t,goal||'po'),W/2,y+sh*.66,F(700,story?54:46,'n'),acc===ink?ink:(lum(acc)>.45?'#111':'#fff'),'center');
+  x.fillStyle=BB;x.fill();statBar(x,goalStat(t,goal||'po'),W/2,y+sh*.68,story?58:50,BF);
  }
  footer();
  return cv;
@@ -1155,7 +1167,7 @@ function shareText(T){const P=L.D.po,g=goalsFor(P,T).cur;return `${SHST==='road'
 async function shareGuide(T,kind){if(kind)SHST=kind;
  let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
  const paint=async()=>{sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share rooting guide"><div class="shh"><b>Share ${E(nick(T))}</b><button data-shx aria-label="Close">✕</button></div>
-  <div class="shimg"><p class="note">Drawing…</p></div>
+  <div class="shimg"><p class="note">Generating…</p></div>
   <div class="segc" role="group" aria-label="Which image"><button data-sst="week" aria-pressed="${SHST!=='road'}">This week</button><button data-sst="road" aria-pressed="${SHST==='road'}">Rest of season</button></div>
   <div class="segc" role="group" aria-label="Size" style="margin-top:8px"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post size</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story size</button></div>
   ${SHST!=='road'&&shareItems(L.D.po,T,40).some(i=>i.tb)?`<div class="segc" role="group" aria-label="Tiebreaker games" style="margin-top:8px"><button data-stb="0" aria-pressed="${!SHTB}">No tiebreaker games</button><button data-stb="1" aria-pressed="${SHTB}">Add tiebreaker games</button></div>`:''}
@@ -1205,32 +1217,36 @@ async function drawPicks(w,ids,size){
   if(res==='W'||res==='L'){x.save();x.translate(cx,cy);x.strokeStyle='#fff';x.lineWidth=Math.max(5,s*.11);x.lineCap='round';x.beginPath();const k=s*.2;
    if(res==='W'){x.moveTo(-k*1.1,0);x.lineTo(-k*.25,k*.85);x.lineTo(k*1.15,-k*.8)}else{x.moveTo(-k,-k);x.lineTo(k,k);x.moveTo(k,-k);x.lineTo(-k,k)}x.stroke();x.restore()}
   x.lineCap='butt'};
- const footH=story?190:150,FY=H-footH;
+ const footH=story?300:150,FY=H-footH,fmid=story?FY+84:FY+footH/2;
  x.fillStyle=c[0];x.fillRect(0,0,W,FY);
  const city=T?(CITY[T]||'').toUpperCase():'';
  if(city){x.save();x.globalAlpha=.07;x.fillStyle=ink;x.translate(W/2,FY*.62);x.rotate(-Math.PI/14);x.font=tf(story?260:210);x.textAlign='center';x.fillText(city,0,0);x.fillText(city,0,story?300:240);x.restore();x.textAlign='left'}
  const done=items.length&&items.every(i=>i.res),wr={w:0,l:0,p:0};items.forEach(i=>{if(i.res==='W')wr.w++;else if(i.res==='L')wr.l++;else if(i.res==='P')wr.p++});
- let y=story?200:134;
- {const wsz=story?112:96,wt=`WEEK ${w}`;txt(wt,64,y,F(700,wsz,'n'),acc);if(done){x.font=F(700,wsz,'n');txt('RESULTS',64+x.measureText(wt+'  ').width,y,F(700,wsz,'n'),ink)}}y-=story?24:20;
+ // same banner system as the rooting guide, in Gut Check orange
+ let y=story?190:48;const bh=story?112:100;shareBanner(x,done?`Week ${w} results`:`Week ${w}`,64,y,bh,acc,'#111111');y+=bh-(story?6:10);
  const title=items.length===1?'MY TOP PICK':`MY TOP ${items.length} PICKS`,ns=fitT(title,done?W-400:W-130,story?200:160);y+=Math.round((story?200:160)*TF.k*.9)+(story?40:30);jersey(title,62,y,ns);
  if(done)jersey(L.rec(wr),W-70,y,story?110:90,'right');
  y+=story?44:32;x.fillStyle=acc;x.fillRect(0,y,W,story?18:14);x.fillStyle=ink;x.fillRect(0,y+(story?26:20),W,story?8:6);x.fillStyle=acc;x.fillRect(0,y+(story?42:32),W,story?18:14);
- y+=story?110:84;
+ y+=story?96:74;
  const statH=story?190:130,rowH=Math.min(story?220:160,(FY-statH-y)/Math.max(items.length,3)),s=Math.round(Math.min(story?100:84,rowH*.62)),fs=Math.round(Math.min(story?66:58,rowH*.4)),sub=rowH>=88;
- items.forEach((it,j)=>{const g=it.g,cy=y+rowH*.42;ball(68+s*.62,cy,s,it.res);const tx=68+s*1.24+30;
-  const tag='#'+(j+1);x.font=F(700,Math.round(fs*.8),'n');const tw=x.measureText(tag).width;x.globalAlpha=.8;txt(tag,W-66,cy+fs*.3,F(700,Math.round(fs*.8),'n'),acc===ink?ink:acc,'right');x.globalAlpha=1;
-  const line=`${it.line} ${it.home?'vs':'at'} ${nick(it.opp)}`,bs=fit(line,W-66-tw-24-tx,700,fs,'n');
-  x.globalAlpha=it.res==='L'?.6:1;txt(line,tx,sub?cy+bs*.08:cy+bs*.34,F(700,bs,'n'),ink);
+ items.forEach((it,j)=>{const g=it.g,cy=y+rowH*.42;
+  // rank number big on the left, then the football, then the pick with the spread in orange
+  if(j){x.globalAlpha=.12;x.fillStyle=ink;x.fillRect(64,y-Math.round(rowH*.08),W-128,2);x.globalAlpha=1}
+  const rk=String(j+1),rf=Math.round(fs*1.25);x.font=F(700,rf,'n');const rw=x.measureText('8').width;txt(rk,64+rw/2,cy+rf*.36,F(700,rf,'n'),acc,'center');
+  const bx=64+rw+18;ball(bx+s*.62,cy,s,it.res);const tx=bx+s*1.24+26,tw=0;
+  const pre=nick(it.side)+' ',spd=it.line.slice(nick(it.side).length+1),post=` ${it.home?'vs':'at'} ${nick(it.opp)}`,line=pre+spd+post,bs=fit(line,W-66-tx,700,fs,'n');
+  x.globalAlpha=it.res==='L'?.6:1;const ly=sub?cy+bs*.08:cy+bs*.34;x.font=F(700,bs,'n');const pw=x.measureText(pre).width,sw=x.measureText(spd).width;
+  txt(pre,tx,ly,F(700,bs,'n'),ink);txt(spd,tx+pw,ly,F(700,bs,'n'),acc);txt(post,tx+pw+sw,ly,F(700,bs,'n'),ink);
   if(sub){const hw=g.win==='h'||(g.hs>g.as_),fin=g.m!=null?`Final: ${hw?g.h:g.a} ${hw?g.hs:g.as_}, ${hw?g.a:g.h} ${hw?g.as_:g.hs}`:shortWhen(g);
-   const mine=it.v.qp?'':it.v.dec==='fade'?`Fading my line ${L.lineText(g,it.v.m)} · `:`My line ${L.lineText(g,it.v.m)} · `,st=mine+fin;
+   const mine=it.v.qp?'':it.v.dec==='fade'?`Fading my blind line ${L.lineText(g,it.v.m)} · `:`My blind line ${L.lineText(g,it.v.m)} · `,st=mine+fin;
    x.globalAlpha=it.res==='L'?.5:.82;txt(st,tx+2,cy+bs*.08+Math.round(fs*.72),F(400,fit(st,W-66-tw-24-tx,400,Math.round(fs*.5),'a'),'a'),ink)}
   x.globalAlpha=1;y+=rowH});
  const me=L.store.gut(),sr=L.betRecord(me,{mode:'live'}),rk=L.rank(me,'live');
- const stat=done?`This week: ${L.rec(wr)} · Overall ${L.rec(sr)}`:sr.n?`Against the spread: ${L.rec(sr)}${rk.name!=='Rookie'?' · '+rk.name:''}`:'Set your own line, blind';
+ const stat=done?`This week: ${L.rec(wr)} · Overall ${L.rec(sr)}`:sr.n?`My record vs the spread: ${L.rec(sr)}${rk.name!=='Rookie'?' · '+rk.name:''}`:'Set your own line, blind';
  y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);x.fillStyle=acc===ink?'rgba(0,0,0,.28)':acc;x.fill();
- txt(stat,W/2,y+sh*.66,F(700,fit(stat,W-180,700,story?54:46,'n'),'n'),'#111','center');
- x.fillStyle='#111';x.fillRect(0,FY,W,footH);let fx=64;const iy=FY+(footH-92)/2;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
- const by=FY+footH/2+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ff8a1f');
+ statBar(x,stat,W/2,y+sh*.68,story?54:46,'#111');
+ x.fillStyle='#111';x.fillRect(0,FY,W,footH);let fx=64;const iy=fmid-46;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
+ const by=fmid+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ff8a1f');
  txt(SHARE.play?'Free on Google Play':'Set your own line, blind · free',W-64,by-30,F(700,28,'a'),'#fff','right');
  txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+10,F(400,26,'a'),'#a9b1ba','right');
  return cv}
@@ -1281,7 +1297,7 @@ async function sharePicks(w){
    sh.querySelector('[data-pka]').onclick=()=>{sel=sel.length?[]:pickDefault(items).slice(0,PK_MAX);paint()};
    sh.querySelector('[data-pkgo]').onclick=()=>{L.store.setTop(w,sel);step='img';paint()};return}
   sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share my picks"><div class="shh"><button data-pkb aria-label="Back to ranking">‹</button><b>Share my picks</b><button data-shx aria-label="Close">✕</button></div>
-   <div class="shimg"><p class="note">Drawing…</p></div>
+   <div class="shimg"><p class="note">Generating…</p></div>
    <div class="segc" role="group" aria-label="Size"><button data-ssz="post" aria-pressed="${size==='post'}">Post size</button><button data-ssz="story" aria-pressed="${size==='story'}">Story size</button></div>
    <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">After the games, share again and each football shows ✓ or ✕.</p></div>`;
   sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.querySelector('[data-pkb]').onclick=()=>{step='rank';paint()};
