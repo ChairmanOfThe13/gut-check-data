@@ -474,13 +474,13 @@ header .hr{display:flex;align-items:center;gap:10px}
 .gnav{display:flex;align-items:center;gap:6px}.gnav b{font:600 15px Archivo,sans-serif;color:var(--mute);min-width:54px;text-align:center}
 .gnav button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--btn);border:0;color:var(--ink);font:400 22px Archivo,sans-serif}
 .gnav button:disabled{opacity:.3}
-.ghd2{text-align:center;padding:12px 0 2px}.ghd2 h2{font-size:34px;line-height:1.05}.ghd2 h2 i{font-style:normal;color:var(--mute);font-size:21px;margin:0 7px}
+.ghd2{text-align:center;padding:10px 0 2px}.ghd2 .kick{display:block;font:700 30px/1 "Archivo Narrow",sans-serif;letter-spacing:.06em;color:var(--yel);margin-bottom:14px}.ghd2 h2{font-size:40px;line-height:1.05}.ghd2 h2 i{font-style:normal;color:var(--mute);font-size:24px;margin:0 8px}
 .ghd2 small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
 .p2 .p2h{margin:26px 0 0;text-align:center;font:700 50px/1.05 "Archivo Narrow",sans-serif}.p2 .p2h.ghost{color:var(--mute);font-size:30px;line-height:52px}
-.p2 .p2t{position:relative;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden}
-.p2 .p2t button{min-height:80px;border:0;border-radius:0;background:var(--tc1);color:var(--tct);box-shadow:inset 0 -6px 0 var(--tc2);font:700 24px "Archivo Narrow",sans-serif;text-align:left;padding:0 18px}
+.p2 .p2t{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden}
+.p2 .p2t button{min-height:84px;padding-bottom:28px!important;border:0;border-radius:0;background:var(--tc1);color:var(--tct);box-shadow:inset 0 -6px 0 var(--tc2);font:700 24px "Archivo Narrow",sans-serif;text-align:left;padding:0 18px}
 .p2 .p2t button+button{text-align:right}.p2 .p2t button.dim{filter:brightness(.42) saturate(.8)}
-.p2 .p2t .mk{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--yel);box-shadow:0 0 0 3px var(--bg);border-radius:3px;pointer-events:none;transition:left .15s}
+.p2 .p2t .mk{position:absolute;top:50px;bottom:0;width:6px;margin-left:-3px;background:var(--yel);box-shadow:0 0 0 2px var(--bg);border-radius:3px 3px 0 0;pointer-events:none;transition:left .12s}.p2 .p2t .mk:before{content:'';position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 2px var(--bg)}
 .p2 .p2s{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
 .p2 .p2s button{min-height:56px;border-radius:14px;background:var(--btn);border:0;color:var(--ink);font:400 30px Archivo,sans-serif}
 .p2 .p2s .ev{font:700 17px "Archivo Narrow",sans-serif;color:var(--mute);letter-spacing:.04em}.p2 .p2s .ev[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -489,8 +489,10 @@ header .hr{display:flex;align-items:center;gap:10px}
 .p2 .commit.lk:disabled{background:var(--btn);border-color:var(--btn);color:var(--mute);opacity:1}
 .p2 .skipl{margin-top:10px}
 .p2 .p2v{margin-top:22px;background:var(--bg2);border-radius:16px;padding:10px 16px}
-.p2 .p2v div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0}.p2 .p2v span{color:var(--mute);font-size:15px}
-.p2 .p2v b{font:700 24px "Archivo Narrow",sans-serif;text-align:right}.p2 .p2v .y b{color:var(--yel)}
+.p2 .p2v div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0}.p2 .p2v div+div{border-top:1px solid var(--rule)}.p2 .p2v span{color:var(--yel);font:700 22px "Archivo Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.p2 .p2v b{font:700 26px "Archivo Narrow",sans-serif;text-align:right}
+.p2 .p2v.lt{background:#e4e7ea;color:#121820}.p2 .p2v.lt div+div{border-top-color:rgba(18,24,32,.18)}.p2 .p2v.lt span{background:var(--yel);color:#121820;padding:2px 8px;border-radius:6px}
+.p2 .p2v.md{background:#454c55}.p2 .p2v.md div+div{border-top-color:rgba(255,255,255,.2)}
 .p2 .p2v.flip div:last-child b{animation:vflip .7s ease-out}
 .p2 .p2y{text-align:center;font-size:18px;margin:18px 0 16px}.p2 .p2y b{color:var(--yel)}
 .p2 .sides{gap:10px;margin-top:20px}.p2 .p2y+.sides{margin-top:0}
@@ -524,12 +526,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='4e50c14772';
+<script>window.GC_BUILD='0554c9f0a2';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=4e50c14772"></script>
+<script src="core.js?v=0554c9f0a2"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -664,7 +666,7 @@ function preview(g,revealed,mpLine){
 }
 
 // ---------- Picks: per game, 1) your line (slider) → Vegas reveal → 2) your pick (tap a team; saved, changeable until kickoff, locks at kickoff)
-let JUSTREV=null;
+let JUSTREV=null,BOXV=' md';const barR=v=>Math.max(14,Math.abs(v||0)+2);
 function gut(){
  const D=L.D; if(gutWk==null)gutWk=D.current_week;
  const wks=L.weeks().filter(w=>L.weekGames(w).some(g=>g.l!=null)).reverse();
@@ -679,17 +681,16 @@ function gut(){
  const sideOf=(g,v)=>L.betSide(g,v);
  // your line: the headline reads it; the team bar is the button (marker shows how far); − EVEN + below
  const lineBlock=g=>{const v=gut.picks[g.id]?.m,set=v!=null,fav=!set?null:v>0?'h':v<0?'a':'pk';
-  const R=Math.max(10,Math.abs(v||0)+2),x=set?50+v/R*50:null;
+  const R=barR(v),x=set?50+v/R*50:null;
   const half=sd=>{const t=sd==='h'?g.h:g.a,c=tc(t),on=fav===sd;return `<button class="${on?'on':''}${fav&&fav!=='pk'&&!on?' dim':''}" data-f="${sd}" aria-pressed="${on}" aria-label="${E(nick(t))} favored" style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}">${E(nick(t))}</button>`};
-  const no=fav==null||fav==='pk'?'disabled':'';
-  return `<div class="pk1 p2"><p class="p2h${set?'':' ghost'}" aria-live="polite">${E(set?words(g,v):'Who’s favored?')}</p>
-   <div class="p2t" role="group" aria-label="Who is favored">${half('a')}${half('h')}${set?`<i class="mk" style="left:${x.toFixed(1)}%" aria-hidden="true"></i>`:''}</div>
-   <div class="p2s"><button data-s="-1" aria-label="Half point less" ${no}>−</button><button class="ev" data-f="pk" aria-pressed="${fav==='pk'}">EVEN</button><button data-s="1" aria-label="Half point more" ${no}>+</button></div>
+    return `<div class="pk1 p2"><p class="p2h${set?'':' ghost'}" aria-live="polite">${E(set?words(g,v):'Who’s favored?')}</p>
+   <div class="p2t" role="group" aria-label="Who is favored. Tap a team, or slide left or right" data-tug="${E(g.id)}">${half('a')}${half('h')}${set?`<i class="mk" style="left:${x.toFixed(1)}%" aria-hidden="true"></i>`:''}</div>
+   <div class="p2s"><button data-s="-1" aria-label="${E('Half point toward the '+nick(g.a))}">◀</button><button class="ev" data-f="pk" aria-pressed="${fav==='pk'}">EVEN</button><button data-s="1" aria-label="${E('Half point toward the '+nick(g.h))}">▶</button></div>
    <button class="commit lk" data-rev="${E(g.id)}" ${set?'':'disabled'}>Lock my line</button>
    <button class="skipl" data-skip="${E(g.id)}">Seen the Vegas line? Just pick a side</button></div>`};
  const pickBlock=g=>{const v=gut.picks[g.id],l=v.rl??g.l,diff=Math.round((v.m-l)*10)/10,read=v.qp||diff===0?null:(diff>0?g.h:g.a),s=st(g),locked=s==='D',shut=locked||closed(g),side=sideOf(g,v),res=locked&&side?L.cover(g,side,l):null;
   const fl=JUSTREV===g.id?' flip':'';
-  const box=`<div class="p2v${fl}">${v.qp?'':`<div class="y"><span>You</span><b>${E(words(g,v.m))}</b></div>`}<div><span>Vegas</span><b>${E(words(g,l))}</b></div></div>`;
+  const box=`<div class="p2v${fl}${BOXV}">${v.qp?'':`<div class="y"><span>You</span><b>${E(words(g,v.m))}</b></div>`}<div><span>Vegas</span><b>${E(words(g,l))}</b></div></div>`;
   const say=v.qp?'':read?`You like the ${E(nick(read))} <b>${Math.abs(diff)} point${Math.abs(diff)===1?'':'s'}</b> more.`:'You matched Vegas <b>exactly</b>.';
   const sb=t=>{const c=tc(t),on=side===t;return `<button class="sidebtn${on?' on':''}${side&&!on?' dim':''}" data-side="${E(t)}" aria-pressed="${on}" ${shut?'disabled':''} style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]}">${on?'<small>✓ YOUR PICK</small>':''}<b>${E(sideTxt(g,t,l))}</b></button>`};
   const stl=locked?(side?(res?`<span class="res ${res}">${res==='W'?'WIN':res==='L'?'LOSS':'PUSH'}</span>`:'<b>Locked.</b>'):'')
@@ -703,7 +704,7 @@ function gut(){
   if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>!closed(g)&&(st(g)!=='D'))||games[0]).id;
   const i=games.findIndex(g=>g.id===ONE),g=games[i],s=st(g),v=gut.picks[g.id],rev=s==='C'||s==='D';
   const top=`<div class="gtop"><button class="bk" data-nav="list">‹ Week ${gutWk}</button><div class="gnav"><button data-nav="prev" ${i?'':'disabled'} aria-label="Previous game">‹</button><b>${i+1} of ${games.length}</b><button data-nav="next" ${i<games.length-1?'':'disabled'} aria-label="Next game">›</button></div></div>`;
-  const head=`<div class="ghd2"><h2>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small></div>`;
+  const head=`<div class="ghd2"><span class="kick">${rev?'MAKE YOUR PICK':closed(g)?'PICKS CLOSED':'MAKE YOUR LINE'}</span><h2>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small></div>`;
   const body=rev?pickBlock(g):closed(g)?`<p class="stl">Kicked off. Picks are closed.</p>`:lineBlock(g);
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
   const inj=injBlock(g);
@@ -768,7 +769,20 @@ function bindGut(){
  const mode=gutWk>=L.D.current_week?'live':'practice';
  // your line: tap who's favored, then − / + by half points; Even in the middle
  document.querySelectorAll('.pk1 [data-f]').forEach(b=>b.onclick=()=>{const id=ONE,cur=Math.abs(L.store.gut().picks[id]?.m||0)||3,f=b.dataset.f;keep(()=>L.store.setGut(id,f==='pk'?0:f==='h'?cur:-cur,mode))});
- document.querySelectorAll('.pk1 [data-s]').forEach(b=>b.onclick=()=>{const id=ONE,cur=L.store.gut().picks[id]?.m;if(!cur)return;const n=Math.abs(cur)+0.5*+b.dataset.s;keep(()=>L.store.setGut(id,n<=0?0:Math.sign(cur)*n,mode))});
+ document.querySelectorAll('.pk1 [data-s]').forEach(b=>b.onclick=()=>{const id=ONE,cur=L.store.gut().picks[id]?.m||0;keep(()=>L.store.setGut(id,Math.max(-40,Math.min(40,cur+0.5*+b.dataset.s)),mode))});
+ // slide the bar with a finger: left = away team favored, right = home team; half-point steps
+ const tug=document.querySelector('[data-tug]');if(tug){const id=tug.dataset.tug,g=L.D.byId[id];let st=null,drag=false,val=null;
+  const words=x=>x===0?'Even':`${nick(x>0?g.h:g.a)} by ${Math.abs(x)}`;
+  const at=e=>{const r=tug.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));return Math.round((f-.5)*2*st.R*2)/2};
+  const show=v=>{let mk=tug.querySelector('.mk');if(!mk){mk=document.createElement('i');mk.className='mk';tug.appendChild(mk)}mk.style.left=(50+v/st.R*50)+'%';
+   const h=document.querySelector('.p2h');if(h){h.textContent=words(v);h.classList.remove('ghost')}
+   tug.querySelectorAll('button').forEach(b=>{const sd=b.dataset.f;b.classList.toggle('dim',v!==0&&(sd==='h')!==(v>0))})};
+  tug.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,R:barR(L.store.gut().picks[id]?.m),pid:e.pointerId};drag=false;val=null});
+  tug.addEventListener('pointermove',e=>{if(!st)return;if(!drag){if(Math.abs(e.clientX-st.x)<8)return;drag=true;try{tug.setPointerCapture(st.pid)}catch(x){}}
+   const v=at(e);if(v!==val){val=v;show(v);try{SFX.tap()}catch(x){}}});
+  const end=()=>{if(drag&&val!=null)keep(()=>L.store.setGut(id,val,mode));st=null};
+  tug.addEventListener('pointerup',end);tug.addEventListener('pointercancel',()=>{if(drag)render();st=null});
+  tug.addEventListener('click',e=>{if(drag){e.stopPropagation();e.preventDefault();drag=false}},true)}
  document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const id=b.dataset.rev;if(!L.store.gut().picks[id])return;L.store.revealGame(id);JUSTREV=id;keep(()=>{})});
  document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.skip,g=L.D.byId[id];if(!g||g.l==null)return;L.store.setGut(id,g.l,mode,{qp:1});L.store.revealGame(id);JUSTREV=id;ONE=id;setView('one')});
  document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{const id=ONE,g=L.D.byId[id],v=L.store.gut().picks[id];if(!g||!v)return;const t=b.dataset.side,l=v.rl??g.l,diff=v.m-l,read=v.qp||diff===0?null:(diff>0?g.h:g.a);
