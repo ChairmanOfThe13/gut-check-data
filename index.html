@@ -474,7 +474,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .gnav{display:flex;align-items:center;gap:6px}.gnav b{font:600 15px Archivo,sans-serif;color:var(--mute);min-width:54px;text-align:center}
 .gnav button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--btn);border:0;color:var(--ink);font:400 22px Archivo,sans-serif}
 .gnav button:disabled{opacity:.3}
-.ghd2{text-align:center;padding:10px 0 2px}.ghd2 .kick{display:block;font:700 30px/1 "Archivo Narrow",sans-serif;letter-spacing:.06em;color:var(--yel);margin-bottom:14px}.ghd2 h2{font-size:40px;line-height:1.05}.ghd2 h2 i{font-style:normal;color:var(--mute);font-size:24px;margin:0 8px}
+.ghd2{text-align:center;padding:10px 0 2px}.ghd2 .kick{display:block;font:700 30px/1 "Archivo Narrow",sans-serif;letter-spacing:.06em;color:var(--yel);margin-bottom:14px}.ghd2 h2{font-size:40px;line-height:1.05;display:flex;align-items:center;justify-content:center;gap:10px}.ghd2 h2 span{white-space:nowrap;flex:none}.ghd2 h2 .badge{flex:none;width:36px;height:36px;font-size:13px}.ghd2 h2{overflow:hidden}.ghd2 h2 i{font-style:normal;color:var(--mute);font-size:24px;margin:0 8px}
 .ghd2 small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
 .p2 .p2h{margin:26px 0 0;text-align:center;font:700 50px/1.05 "Archivo Narrow",sans-serif}.p2 .p2h.ghost{color:var(--mute);font-size:30px;line-height:52px}
 .p2 .p2t{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden}
@@ -526,12 +526,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='0554c9f0a2';
+<script>window.GC_BUILD='00b2785fcd';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=0554c9f0a2"></script>
+<script src="core.js?v=00b2785fcd"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -704,7 +704,7 @@ function gut(){
   if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>!closed(g)&&(st(g)!=='D'))||games[0]).id;
   const i=games.findIndex(g=>g.id===ONE),g=games[i],s=st(g),v=gut.picks[g.id],rev=s==='C'||s==='D';
   const top=`<div class="gtop"><button class="bk" data-nav="list">‹ Week ${gutWk}</button><div class="gnav"><button data-nav="prev" ${i?'':'disabled'} aria-label="Previous game">‹</button><b>${i+1} of ${games.length}</b><button data-nav="next" ${i<games.length-1?'':'disabled'} aria-label="Next game">›</button></div></div>`;
-  const head=`<div class="ghd2"><span class="kick">${rev?'MAKE YOUR PICK':closed(g)?'PICKS CLOSED':'MAKE YOUR LINE'}</span><h2>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small></div>`;
+  const head=`<div class="ghd2"><span class="kick">${rev?'MAKE YOUR PICK':closed(g)?'PICKS CLOSED':'MAKE YOUR LINE'}</span><h2>${badge(g.a,1)}<span>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</span>${badge(g.h,1)}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small></div>`;
   const body=rev?pickBlock(g):closed(g)?`<p class="stl">Kicked off. Picks are closed.</p>`:lineBlock(g);
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
   const inj=injBlock(g);
@@ -771,6 +771,7 @@ function bindGut(){
  document.querySelectorAll('.pk1 [data-f]').forEach(b=>b.onclick=()=>{const id=ONE,cur=Math.abs(L.store.gut().picks[id]?.m||0)||3,f=b.dataset.f;keep(()=>L.store.setGut(id,f==='pk'?0:f==='h'?cur:-cur,mode))});
  document.querySelectorAll('.pk1 [data-s]').forEach(b=>b.onclick=()=>{const id=ONE,cur=L.store.gut().picks[id]?.m||0;keep(()=>L.store.setGut(id,Math.max(-40,Math.min(40,cur+0.5*+b.dataset.s)),mode))});
  // slide the bar with a finger: left = away team favored, right = home team; half-point steps
+ const gh=document.querySelector('.ghd2 h2');if(gh){let f=40;const need=()=>[...gh.children].reduce((t,c)=>t+c.getBoundingClientRect().width,0)+20;while(need()>gh.clientWidth&&f>22){f-=2;gh.style.fontSize=f+'px'}}
  const tug=document.querySelector('[data-tug]');if(tug){const id=tug.dataset.tug,g=L.D.byId[id];let st=null,drag=false,val=null;
   const words=x=>x===0?'Even':`${nick(x>0?g.h:g.a)} by ${Math.abs(x)}`;
   const at=e=>{const r=tug.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));return Math.round((f-.5)*2*st.R*2)/2};
