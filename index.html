@@ -281,6 +281,8 @@ header .hr{display:flex;align-items:center;gap:10px}
 .rg{background:var(--bg2);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.rg.mine{border-color:var(--yel)}
 .rgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rgt>b{font:800 22px "Archivo Narrow",sans-serif}.rf{font-size:13px;color:var(--mute)}
 .yg{width:100%;font:700 11px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--yel)}
+.tbdiv{--tbc:#f5b83d;display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--tbc)}.tbdiv:before,.tbdiv:after{content:"";flex:1;height:2px;background:currentColor}
+.tbl .ck b{font-size:.92em}.tbwhy,.ck small.tbwhy{display:block;font-style:italic;color:#f5b83d;opacity:1}
 .scl{margin:4px 0 8px;padding-left:0;list-style:none}.scl li{padding:6px 10px;border-radius:8px;background:rgba(128,128,128,.12);font-weight:600}.scl li i{font-style:normal;opacity:.6;margin:0 2px}.scl li.or{background:none;padding:2px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.6;font-weight:700}
 .sw{margin-left:auto;font:800 20px "Archivo Narrow",sans-serif;color:var(--win)}
 .rgb{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}.rgb b{color:var(--ink)}
@@ -469,12 +471,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='2bbb7ce7be';
+<script>window.GC_BUILD='02afcc663a';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=2bbb7ce7be"></script>
+<script src="core.js?v=02afcc663a"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -880,7 +882,8 @@ function guideRows(P,T,goal){
  return P.games.map(g=>{const ph=g[k[0]][i]/1000,pa=g[k[1]][i]/1000,mine=g.h===T||g.a===T;
   const w=g['w_'+(goal||'po')],wi=w?w[i]:null,rel=mine||(w?wi!=='.':Math.abs(ph-pa)>=.01),xs=g['x_'+(goal||'po')],dep=!mine&&!!xs&&xs[i]==='1';
   const root=wi&&wi!=='.'?(wi==='h'?g.h:g.a):ph>=pa?g.h:g.a,over=root===g.h?g.a:g.h,rh=root===g.h;
-  return {g,ph,pa,mine,rel,root,over,dep,hi:rh?ph:pa,lo:rh?pa:ph,sw:Math.abs(ph-pa)}})
+  const tb=!mine&&g['tb_'+(goal||'po')]?g['tb_'+(goal||'po')][T]||null:null;
+  return {g,ph,pa,mine,rel,root,over,dep,tb,hi:rh?ph:pa,lo:rh?pa:ph,sw:Math.abs(ph-pa)}})
   .sort((a,b)=>(b.mine-a.mine)||(b.rel-a.rel)||(b.sw-a.sw))}
 function teamView(){
  const P=L.D.po;
@@ -909,14 +912,15 @@ function teamView(){
    <i class="stripes" aria-hidden="true"></i></div>`})()}
   ${(()=>{const tabs=['po','dv','s1'],val=k=>k==='po'?(t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)):k==='dv'?(t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)):(t.c1?'YES':pctTxt(t.s1));
    const items=goal?shareItems(P,T,40):[];const fin=it=>it.st!=='todo';
-   const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null&&it.sw>=.01&&!it.mine?`<em>+${Math.round(it.sw*100)}</em>`:''}</li>`;
+   const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null&&it.sw>=.01&&!it.mine?`<em>+${Math.round(it.sw*100)}</em>`:''}</li>`;
    return `<div class="gtabs" role="tablist" aria-label="What to root for" style="--tc1:${c[0]};--tct:${c[2]}">${tabs.map(k=>{const on=k===goal,avail=G.list.includes(k);return `<button role="tab" data-rg="${k}" aria-selected="${on}" ${avail?'':'aria-disabled="true"'}><span>${GOALS[k][0]}</span><b>${val(k)}</b></button>`}).join('')}</div>
    <section class="gpanel" style="--tc1:${c[0]}">
    ${!goal?`<p class="note" style="margin:0">${t.epo?`${T} is out, so this week's games don't change anything for them.`:`${T} has it all locked up. Enjoy the show.`}</p>`:`
     ${G.list.includes(goal)&&goal!==G.auto?'':`<p class="note" style="margin:0 0 6px">Most at stake this week: <b>${GOALS[goal][1]}</b>.</p>`}
     <h3 class="cktitle">Week ${P.week} checklist</h3>
     ${goal==='po'&&t.po<.01&&path&&path.found?`<p class="note">A long shot. Here's what has to go right this week:</p>`:early?(P.week<=5?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet.</p>`:`<p class="note">No other game this week can affect ${E(nick(T))}.</p>`):''}
-    <ul class="ckl">${items.map(row).join('')}</ul>
+    <ul class="ckl">${items.filter(i=>!i.tb).map(row).join('')}</ul>
+    ${items.some(i=>i.tb)?`<div class="tbdiv"><span>Only matters in a tiebreaker</span></div><ul class="ckl tbl">${items.filter(i=>i.tb).map(it=>row({...it,sub:it.sub.split(' · ')[0],lo:null,sw:0,d:null,why:tbTxt(it.tb,T)})).join('')}</ul>`:''}
     ${small.length?`<details class="sec" data-sec="dm"><summary><span class="sx" aria-hidden="true">+</span><b>Can't affect the ${E(nick(T))}</b><small class="note">${small.length} game${small.length>1?'s':''}</small></summary><div class="sb"><p class="note" style="margin:0">${small.map(r=>E(r.g.a+' @ '+r.g.h)).join(' · ')}</p></div></details>`:''}
     ${goal==='po'&&!t.cpo&&!t.epo&&t.po>=.005?`<div class="sdist" aria-label="Chance of each seed">${(()=>{const v=[...sd,1-t.po],mx=Math.max(...v,.01);return v.map((x,j)=>`<div class="${j===7?'out':''}"><span>${x>=.005?Math.round(x*100)+'%':''}</span><i style="height:${x>0?Math.max(2,Math.round(x/mx*56)):0}px"></i><small>${j===7?'Out':'#'+(j+1)}</small></div>`).join('')})()}</div><p class="note" style="margin:2px 0 0;text-align:center;font-size:12px">Chance of each playoff seed</p>`:''}
     ${path&&goal==='po'?`<section class="path"><h3>How ${T} gets in</h3>${path.found?`<p>Win out${path.must.length?`, and these have to happen this week: <b>${path.must.map(E).join(', ')}</b>`:''}${path.helps.length?`. Biggest help this week: <b>${path.helps.map(x=>E(x)+' wins').join(', ')}</b>`:''}.</p>`:`<p>No path found in our simulations, but ${T} isn't mathematically eliminated yet.</p>`}</section>`:''}
@@ -948,7 +952,7 @@ const ROADT={po:'Road to the playoffs',dv:'Road to the division title',s1:'Road 
 function seasonItems(P,T,goal){
  const t=P.teams[T],r=(t.road||{})[goal]||{},out=[];
  ((r.season||{}).games||[]).forEach(g=>{const l=g.want===g.h?g.a:g.h;
-  out.push({wk:g.wk,w:g.want,l,mine:g.mine,st:'todo',sub:shortWhen(g)+(g.dep?' · depends on other games':''),lo:g.lo,hi:g.hi,sw:g.hi!=null?g.hi-g.lo:null,must:g.must??(g.mine&&g.lo!=null&&g.lo<.01&&g.hi>.02),imp:g.mine?9:(g.hi!=null?g.hi-g.lo:0)})});
+  out.push({wk:g.wk,w:g.want,l,mine:g.mine,st:'todo',sub:shortWhen(g)+(g.tb?' · tiebreaker only: '+tbTxt(g.tb,T,1).toLowerCase():g.dep?' · depends on other games':''),lo:g.lo,hi:g.hi,sw:g.hi!=null?g.hi-g.lo:null,must:g.must??(g.mine&&g.lo!=null&&g.lo<.01&&g.hi>.02),imp:g.mine?9:(g.hi!=null?g.hi-g.lo:0)})});
  return out}
 function roadHead(t,T,goal){
  const r=t.road;if(!r)return null;const g=r[goal]||{},nm={po:'make the playoffs',dv:'win the division',s1:'get the #1 seed'}[goal];
@@ -973,7 +977,7 @@ function seasonBlock(t,T,goal,c){
  const r=t.road;if(!r)return '';const key=goal,done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1,dead=goal==='po'?t.epo:goal==='dv'?t.ediv:false;
  const hd=roadHead(t,T,goal),its=done||dead?[]:seasonItems(L.D.po,T,goal),forced=((r[goal]||{}).season||{}).forced;
  let lastWk=null;const rows=its.map(it=>{const h=it.wk!==lastWk?`<li class="wkh">Week ${it.wk}${it.wk===L.D.po.week?' · this week':''}</li>`:'';lastWk=it.wk;
-  return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b><small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
+  return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
  const tb=(r.table||[]).filter(x=>x.n>=.003),firstSure=tb.slice().reverse().find(x=>x[key]>=.95);
  return `<section class="gpanel spanel" style="--tc1:${c[0]}"><h2 class="sptitle">${ROADT[goal]}</h2>
   ${hd?`<p class="rd ${hd.cls}">${hd.html}</p>`:''}${scenBlock(t,T,goal)}
@@ -1036,12 +1040,21 @@ function shareItems(P,T,max){
    if(w){if(w[i]==='.')return;want=w[i]==='h'?g.h:g.a}else{if(imp<.01)return;want=h>=a?g.h:g.a}}else return;
   const won=g.win==='h'?g.h:g.win==='a'?g.a:null;
   const got=goal?(g.win==='h'?g[goal+'_h'][i]:g[goal+'_a'][i])/1000:null,alt=goal?(g.win==='h'?g[goal+'_a'][i]:g[goal+'_h'][i])/1000:null;
-  out.push({w:want,l:want===g.h?g.a:g.h,mine,imp:mine?9:imp,st:won===want?'yes':'no',sub:fin(g),d:goal?got-alt:null})});
+  const tb=!mine&&goal&&g['tb_'+goal]?g['tb_'+goal][T]||null:null;
+  out.push({w:want,l:want===g.h?g.a:g.h,mine,imp:mine?9:imp,st:won===want?'yes':'no',sub:fin(g),d:goal?got-alt:null,tb})});
  const longshot=goal==='po'&&t.po<.01&&t.path&&t.path.found,pick=longshot?[...t.path.must,...t.path.helps]:[];
  (goal?guideRows(P,T,goal):P.games.filter(g=>g.h===T||g.a===T).map(g=>({g,mine:1,root:T,over:g.h===T?g.a:g.h,sw:1}))).forEach(r=>{
   if(!r.mine){if(longshot){if(!pick.includes(r.root)&&!pick.includes(r.over))return;if(pick.includes(r.over)){const z=r.root;r.root=r.over;r.over=z}}else if(!r.rel)return}
-  out.push({w:r.mine?T:r.root,l:r.mine?(r.g.h===T?r.g.a:r.g.h):r.over,mine:!!r.mine,imp:r.mine?9:(longshot?1:r.sw),st:'todo',sub:shortWhen(r.g)+(r.dep&&!longshot?' · depends on other games':''),lo:longshot?null:r.lo,hi:longshot?null:r.hi,sw:longshot?null:r.sw})});
- return out.sort((a,b)=>b.imp-a.imp).slice(0,max)}
+  out.push({w:r.mine?T:r.root,l:r.mine?(r.g.h===T?r.g.a:r.g.h):r.over,mine:!!r.mine,imp:r.mine?9:(longshot?1:r.sw),st:'todo',sub:shortWhen(r.g)+(r.dep&&!longshot?' · depends on other games':''),lo:longshot?null:r.lo,hi:longshot?null:r.hi,sw:longshot?null:r.sw,tb:longshot?null:r.tb})});
+ return out.sort((a,b)=>(!!a.tb-!!b.tb)||(b.imp-a.imp)).slice(0,max)}
+// games that can only matter through a tiebreaker (strength of victory / schedule): why, in plain words
+const poss=n=>n+(/s$/.test(n)?'’':'’s');
+function tbTxt(tb,T,short){if(!tb)return '';const n=nick,[k,a,r]=tb,the=t=>'the '+poss(n(t));
+ if(k==='v')return short?`Lifts ${the(T)} strength of victory`:`${n(T)} beat the ${n(a)}, so a ${n(a)} win lifts ${the(T)} strength of victory`;
+ if(k==='s')return short?`Lifts ${the(T)} strength of schedule`:`The ${n(a)} are on ${the(T)} schedule, so a ${n(a)} win lifts ${the(T)} strength of schedule`;
+ if(k==='V')return short?`Lowers ${the(r)} strength of victory`:`The ${n(r)} beat the ${n(a)}, so a ${n(a)} loss lowers ${the(r)} strength of victory`;
+ if(k==='S')return short?`Lowers ${the(r)} strength of schedule`:`The ${n(a)} are on ${the(r)} schedule, so a ${n(a)} loss lowers ${the(r)} strength of schedule`;
+ return short?'Tiebreaker only':'Can only matter through a tiebreaker'}
 function goalStat(t,goal){
  if(goal==='dv')return t.cdiv?'Division: clinched':`Division odds: ${pctTxt(t.dv)}`;
  if(goal==='s1')return t.c1?'#1 seed: clinched':`#1 seed odds: ${pctTxt(t.s1)}`;
@@ -1066,7 +1079,9 @@ async function drawShare(T,style,size){
     grp.push({w:gs[0].w,l:L2,mine:false,st:'todo',imp,wk:gs[0].wk,keepSub:true,tag:'',
      line:n&&nd.of&&nd.of!==gs.length&&!nd.other?`${nick(L2)} lose ${n}+ of their last ${nd.of}`:n&&n<gs.length?`${nick(L2)} lose ${n}+ of these ${gs.length}`:n?`${nick(L2)} lose all ${gs.length}`:`${nick(L2)} lose (each one helps)`,
      sub:'vs '+gs.map(i=>`${i.w} wk${i.wk}`).join(' · ')})});
-   grp.sort((p,q)=>q.imp-p.imp).slice(0,Math.max(0,(story?12:9)-out.length)).forEach(i=>out.push(i));return out})():shareItems(P,T,story?6:4);
+   grp.sort((p,q)=>q.imp-p.imp).slice(0,Math.max(0,(story?12:9)-out.length)).forEach(i=>out.push(i));return out})():(()=>{
+   const all=shareItems(P,T,40),main=all.filter(i=>!i.tb).slice(0,story?6:4),tbs=SHTB?all.filter(i=>i.tb).slice(0,story?3:2):[];
+   return main.concat(tbs.map((i,j)=>({...i,sub:tbTxt(i.tb,T,1)+' · '+i.sub.split(' · ')[0],tbFirst:j===0})))})();
  const anyDone=items.some(i=>i.st!=='todo'),allDone=items.length&&items.every(i=>i.st!=='todo');
  const tick=(X,Y,s,st)=>{rr(X,Y,s,s,12);
   x.fillStyle=st==='yes'?'#1e9e5a':'#d64545';x.fill();x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.9)';x.stroke();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();
@@ -1099,11 +1114,15 @@ async function drawShare(T,style,size){
   if(why){x.globalAlpha=.9;x.font=F(road?600:500,story?34:30,'a');x.fillStyle=ink;const ws=why.split(' ');let ln='',n=0;y+=story?56:46;
    for(const w of ws){const tl=ln?ln+' '+w:w;if(x.measureText(tl).width>W-140&&ln){x.fillText(ln,68,y);y+=story?44:38;ln=w;if(++n>=2){ln+='…';break}}else ln=tl}if(ln)x.fillText(ln,68,y);x.globalAlpha=1}
   y+=story?60:40;
-  const statH=story?190:130,ownX=road?items.filter(i=>i.keepSub).length:0,rowH=items.length?Math.max(road?50:116,Math.min(story?280:165,(FY-statH-y)/(items.length+ownX*.42))):116,k=Math.min(rowH/124,story?1.75:1.3);
+  const statH=story?190:130,ownX=road?items.filter(i=>i.keepSub).length:0,rowH=items.length?Math.max(road?50:(items.some(i=>i.tbFirst)?84:116),Math.min(story?280:165,(FY-statH-y)/(items.length+ownX*.42+(items.some(i=>i.tbFirst)?.6:0)))):116,k=Math.min(rowH/124,story?1.75:1.3);
   const s2=Math.round(68*k),bs0=Math.round(56*k);
+  // tiebreaker section stands out in its own color (gold, or another that reads on the team color)
+  const hi=['#ffc845','#ffe08a','#7fe3ff','#111111'].find(cl=>contrastOn(c[0],cl)&&cl.toLowerCase()!==String(ink).toLowerCase())||ink;
   const box=(X,Y,st)=>{if(st!=='todo')return tick(X,Y,s2,st);rr(X,Y,s2,s2,12);x.lineWidth=7;x.strokeStyle=ink;x.stroke()};
   const compact=road&&rowH<108;
   items.forEach(it=>{
+   if(it.tbFirst){const ly=y+Math.round(rowH*.18);x.fillStyle=hi;x.fillRect(68,ly,W-136,5);
+    txt('ONLY MATTERS IN A TIEBREAKER',68,ly+Math.round(36*k),F(800,Math.round(26*Math.min(k,1.4)),'a'),hi);y+=Math.round(rowH*.18)+Math.round(54*k)}
    if(compact){const extra=it.keepSub?Math.round(rowH*.42):0,bx=Math.round(Math.min(56,rowH*.62)),fs=Math.round(Math.min(52,rowH*.58));
     const tick2=(X,Y,st)=>{if(st!=='todo'){tick(X,Y,bx,st);return}rr(X,Y,bx,bx,10);x.lineWidth=6;x.strokeStyle=ink;x.stroke()};
     tick2(68,y+(rowH-bx)/2-4,it.st);
@@ -1116,7 +1135,7 @@ async function drawShare(T,style,size){
    box(68,y,it.st);
    const line=it.line||`${nick(it.w)} beat ${nick(it.l)}`,bs=fit(line,W-128-s2-40,700,bs0,'n');
    x.globalAlpha=it.st==='no'?.55:1;txt(line,68+s2+34,y+s2*.66,F(700,bs,'n'),ink);
-   x.globalAlpha=it.st==='no'?.5:.8;txt(it.sub,68+s2+36,y+s2*.66+Math.round(40*k),F(400,fit(it.sub,W-128-s2-40,400,Math.round(26*Math.min(k,1.4)),'a'),'a'),ink);x.globalAlpha=1;
+   x.globalAlpha=it.st==='no'?.5:(it.tb?1:.8);txt(it.sub,68+s2+36,y+s2*.66+Math.round(40*k),F(it.tb?600:400,fit(it.sub,W-128-s2-40,it.tb?600:400,Math.round(26*Math.min(k,1.4)),'a'),'a'),it.tb?hi:ink);x.globalAlpha=1;
    y+=rowH});
   if(!items.length){txt('Nothing big on the line this week.',68,y+40,F(600,36,'a'),ink);y+=90}
   y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);
@@ -1127,7 +1146,7 @@ async function drawShare(T,style,size){
  return cv;
 }
 window.GC_drawShare=drawShare;
-let SHST='week',SHSZ='post';
+let SHST='week',SHSZ='post',SHTB=false;try{SHTB=localStorage.getItem('gc.shtb')==='1'}catch(e){}
 function shareText(T){const P=L.D.po,g=goalsFor(P,T).cur;return `${SHST==='road'&&g?nick(T)+' '+ROADT[g].toLowerCase():nick(T)+' week '+P.week+' rooting guide'} ${TAGS[T]||''} Get your team's: ${SHARE.play||SHARE.full}`.replace(/\s+/g,' ')}
 async function shareGuide(T,kind){if(kind)SHST=kind;
  let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
@@ -1135,10 +1154,12 @@ async function shareGuide(T,kind){if(kind)SHST=kind;
   <div class="shimg"><p class="note">Drawing…</p></div>
   <div class="segc" role="group" aria-label="Which image"><button data-sst="week" aria-pressed="${SHST!=='road'}">This week</button><button data-sst="road" aria-pressed="${SHST==='road'}">Rest of season</button></div>
   <div class="segc" role="group" aria-label="Size" style="margin-top:8px"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post size</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story size</button></div>
+  ${SHST!=='road'&&shareItems(L.D.po,T,40).some(i=>i.tb)?`<div class="segc" role="group" aria-label="Tiebreaker games" style="margin-top:8px"><button data-stb="0" aria-pressed="${!SHTB}">No tiebreaker games</button><button data-stb="1" aria-pressed="${SHTB}">Add tiebreaker games</button></div>`:''}
   <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">Pick X, Instagram, Facebook or a text. The image and a link are attached, and you can add your own words.</p></div>`;
   sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
   sh.querySelectorAll('[data-sst]').forEach(b=>b.onclick=()=>{SHST=b.dataset.sst;paint()});
   sh.querySelectorAll('[data-ssz]').forEach(b=>b.onclick=()=>{SHSZ=b.dataset.ssz;paint()});
+  sh.querySelectorAll('[data-stb]').forEach(b=>b.onclick=()=>{SHTB=b.dataset.stb==='1';try{localStorage.setItem('gc.shtb',SHTB?'1':'0')}catch(e){};paint()});
   const cv=await drawShare(T,SHST,SHSZ);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const u=URL.createObjectURL(blob);
   sh.querySelector('.shimg').innerHTML=`<img src="${u}" alt="${E(nick(T)+' rooting guide image')}">`;
   sh.querySelector('[data-sgo]').onclick=async()=>{const file=new File([blob],`${T}-${SHST==='road'?'road':'week-'+L.D.po.week}-rooting-guide.png`,{type:'image/png'}),text=shareText(T);
