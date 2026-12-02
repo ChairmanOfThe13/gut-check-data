@@ -524,12 +524,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='52448a9dd2';
+<script>window.GC_BUILD='9c620ea317';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=52448a9dd2"></script>
+<script src="core.js?v=9c620ea317"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1370,7 +1370,7 @@ function homeView(){
  const bars=wks.length?wks.map(r=>`<i style="height:${Math.round(6+42*r.w/(r.w+r.l))}px;background:${r.w>r.l?'#6ee7a0':r.l>r.w?'#ff8f8f':'#a7b0bd'}"></i>`).join(''):[14,22,10,26,18,30].map(h=>`<i style="height:${h}px;background:rgba(255,255,255,.16)"></i>`).join('');
  const rcInfo=sr.w+sr.l?`<b>${L.rec(sr)}</b> · <b class="${sr.pct>=sr.be?'good':'bad'}">${L.pct(sr.pct)}</b><br>${E(rk.name)}`:'No graded picks yet';
  // team: in the team's colors, playoff chances as a ring
- const P=D.po,t=P&&MYT&&P.teams[MYT],c=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:null;let tmT='Team',tmInfo='Playoff odds and who to root for',ring='';
+ const P=D.po,t=P&&MYT&&P.teams[MYT],c=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:null;let tmT='Team',tmInfo='Playoff odds<br>Weekly rooting guide',ring='';
  if(t){const st=teamStatus(t),tg=L.weekGames(w).find(g=>g.h===MYT||g.a===MYT),rc='#ffd60a';
   const lab=t.cpo?'IN':t.epo?'OUT':pctTxt(t.po),p=t.cpo?100:t.epo?0:Math.round(t.po*100);
   tmT=nick(MYT);ring=`<span class="gfx ring" style="--p:${p};--rc:${rc}" title="Chance to make the playoffs"><b>${lab}</b></span>`;
