@@ -470,6 +470,9 @@ header .hr{display:flex;align-items:center;gap:10px}
 
 /* Picks, clean look (option B, 2026-12-02) */
 .gtop{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:4px}
+.gtop .allg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--btn);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font:700 17px Archivo,sans-serif;color:var(--ink)}
+.gtop .allg:focus-visible,.bigshare:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.bigshare{width:100%;min-height:54px;margin-top:14px;border-radius:14px;background:transparent;border:2px solid var(--yel);color:var(--yel);font:800 18px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
 .gtop .bk{all:unset;cursor:pointer;font:600 16px Archivo,sans-serif;color:var(--ink);min-height:44px;display:flex;align-items:center;padding-right:12px}
 .gnav{display:flex;align-items:center;gap:6px}.gnav b{font:600 15px Archivo,sans-serif;color:var(--mute);min-width:54px;text-align:center}
 .gnav button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--btn);border:0;color:var(--ink);font:400 22px Archivo,sans-serif}
@@ -584,18 +587,18 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='3b6ff4154a';
+<script>window.GC_BUILD='e9416b95c6';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=3b6ff4154a"></script>
+<script src="core.js?v=e9416b95c6"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
 document.querySelector('header h1').style.cursor='pointer';document.querySelector('header h1').onclick=()=>{view='home';render();scrollTo(0,0)};
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='gut'&&view==='gut'&&VIEW==='one'){VIEW='list';render();scrollTo(0,0);return}view=b.dataset.v;render()}});
 
 function readout(r){return `<div class="ro" aria-live="polite"><div><div class="num ${r.pct>=r.be?'good':'bad'}">${L.pct(r.pct)}</div><span>ATS win %</span></div><div><div class="num">${L.rec(r)}</div><span>record</span></div><div><div class="num ${r.units>=0?'good':'bad'}">${r.units>0?'+':''}${r.units}</div><span>units</span></div><div><div class="num">${L.pct(r.suPct)}</div><span>winners</span></div><div><div class="num">${r.mae}</div><span>avg miss</span></div></div>`}
 
@@ -810,12 +813,12 @@ function gut(){
    :v.dec?`<b class="ok">Saved.</b> Change it until ${E(shortKick(g))}.`:'';
   return `<div class="p2${cf?' cflip':''}">${box}${say?`<p class="p2y">${say}</p>`:''}<div class="sides">${sb(g.a)}${sb(g.h)}</div>
    ${shut&&v.dec!=='pass'?'':`<button class="nopick" data-side="pass" aria-pressed="${v.dec==='pass'}" ${shut?'disabled':''}>${v.dec==='pass'?'✓ No pick':'No pick'}</button>`}
-   ${stl?`<p class="stl">${stl}</p>`:''}${locked?clvLine(g,v):''}</div>`};
+   ${stl?`<p class="stl">${stl}</p>`:''}${locked?clvLine(g,v):''}${side&&v.mode==='live'?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Share my picks</button>`:''}</div>`};
  // ---- one game
  if(VIEW==='one'&&games.length){
   if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>!closed(g)&&(st(g)!=='D'))||games[0]).id;
   const i=games.findIndex(g=>g.id===ONE),g=games[i],s=st(g),v=gut.picks[g.id],rev=s==='C'||s==='D';
-  const top=`<div class="gtop"><button class="bk" data-nav="list">‹ Week ${gutWk}</button><div class="gnav"><button data-nav="prev" ${i?'':'disabled'} aria-label="Previous game">‹</button><b>${i+1} of ${games.length}</b><button data-nav="next" ${i<games.length-1?'':'disabled'} aria-label="Next game">›</button></div></div>`;
+  const top=`<div class="gtop"><button class="allg" data-nav="list" aria-label="${E('All week '+gutWk+' games')}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>All games</button><div class="gnav"><button data-nav="prev" ${i?'':'disabled'} aria-label="Previous game">‹</button><b>${i+1} of ${games.length}</b><button data-nav="next" ${i<games.length-1?'':'disabled'} aria-label="Next game">›</button></div></div>`;
   const head=`<div class="ghd2"><span class="kick">${rev?'MAKE YOUR PICK':closed(g)?'PICKS CLOSED':'MAKE YOUR LINE'}</span><h2>${badge(g.a,1)}<span>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</span>${badge(g.h,1)}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small></div>`;
   const body=rev?pickBlock(g):closed(g)?`<p class="stl">Kicked off. Picks are closed.</p>`:lineBlock(g);
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
@@ -840,7 +843,8 @@ function gut(){
   return `<button class="srow3" data-open="${E(g.id)}" aria-label="${E('Open '+nick(g.a)+' at '+nick(g.h))}">${o}<span class="mu"><b>${E(nick(g.a))} at ${E(nick(g.h))}</b><small>${showScore(g)?`Final ${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs}`:E(shortKick(g))}</small></span>${rt}<span class="chev" aria-hidden="true">›</span></button>`};
  const br=L.betRecord(gut,{week:gutWk}),pkN=pickItems(gutWk).length,nSet=games.filter(g=>gut.picks[g.id]).length;
  return chips+(live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`)
-  +`<div class="wkp2"><span>${doneN} of ${games.length} picked${br.n?` · ${L.rec(br)}`:''}</span>${pkN?`<button data-act="sharepicks">Share my picks</button>`:''}</div><div class="prog" aria-hidden="true"><i style="width:${games.length?doneN/games.length*100:0}%"></i></div>
+  +`<div class="wkp2"><span>${doneN} of ${games.length} picked${br.n?` · ${L.rec(br)}`:''}</span></div><div class="prog" aria-hidden="true"><i style="width:${games.length?doneN/games.length*100:0}%"></i></div>
+  ${pkN?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Share my picks</button>`:''}
   ${nxt?`<button class="nextg" data-open="${E(nxt.id)}"><b>Next: ${E(nick(nxt.a))} at ${E(nick(nxt.h))}</b><small>${need(nxt)==='line'?E(shortWhen(nxt)):'make your pick'}</small></button>`:`<p class="alldone">${games.some(g=>!closed(g))?'All picked. You can change picks until each kickoff.':'Week '+gutWk+' is closed.'}</p>`}
   <div class="slist3">${games.map(row).join('')}</div>
   ${nSet?`<button id="resetWk" class="quiet" style="margin-top:24px">Start week ${gutWk} over</button>`:''}`;
