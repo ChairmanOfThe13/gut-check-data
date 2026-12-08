@@ -2,6 +2,7 @@
 <html lang="en" data-pal="stadium"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
+<link rel="preload" as="image" href="icon-512.png"><link rel="preload" as="image" href="sponsor-logo.png"><!-- keep in step with SPONSOR.logo -->
 <title>Gut Check</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -470,8 +471,9 @@ header .hr{display:flex;align-items:center;gap:10px}
 #splash.out{opacity:0;pointer-events:none}
 /* the icon sits dead center like Android's own launch screen, so the two read as one; the rest fades in below it */
 #splash .ic{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:28px}
-#splash .rest{position:absolute;left:0;right:0;top:calc(50% + 84px);display:flex;flex-direction:column;align-items:center;animation:spIn .45s .1s both}
-@keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash .rest{position:absolute;left:0;right:0;top:calc(50% + 84px);display:flex;flex-direction:column;align-items:center}
+/* nothing shows until the sponsor logo has loaded, so the screen appears once, complete */
+#splash>*{visibility:hidden}#splash.ready>*{visibility:visible}
 #splash .wm{font:700 44px "Archivo Narrow","Arial Narrow",Arial,sans-serif}#splash .wm span{color:#ffd60a}
 #splash .pby{margin-top:clamp(18px,5vh,44px);font-size:13px;letter-spacing:2px;text-transform:uppercase}#splash .sm{margin-top:12px;display:flex;flex-direction:column;align-items:center}#splash .sm b{font-weight:800;font-size:22px;letter-spacing:3px;text-transform:uppercase}#splash .sm img{width:160px;border-radius:12px}#splash .sm img+b{display:none}
 .tile.st{grid-column:1/-1;min-height:78px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.tile.st:before{display:none}
@@ -620,12 +622,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='69054ae18b';
+<script>window.GC_BUILD='0c5f8baf17';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=69054ae18b"></script>
+<script src="core.js?v=0c5f8baf17"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1628,7 +1630,8 @@ try{setPal(localStorage.getItem('gc.pal')||'stadium')}catch(e){setPal('stadium')
 try{const m=localStorage.getItem('gc.minE');if(m!=null)minE=+m||0}catch(e){}
 const spT0=Date.now(),spEl=(()=>{const d=document.getElementById('splash');if(!d)return null;
  if(!SPONSOR){d.remove();return null}try{sessionStorage.setItem('gc.splash','1')}catch(e){}
- d.querySelector('.sm').innerHTML=spMark();d.onclick=()=>spOff();return d})();
+ d.querySelector('.sm').innerHTML=spMark();d.onclick=()=>spOff();
+ const ims=[...d.querySelectorAll('img')],go=()=>d.classList.add('ready');Promise.all(ims.map(i=>i.decode().catch(()=>{}))).then(go);setTimeout(go,1200);return d})();
 function spOff(){if(!spEl||spEl.classList.contains('out'))return;spEl.classList.add('out');setTimeout(()=>spEl.remove(),450)}
-L.load('data.json').then(()=>L.store.init(()=>{L.store._ready=true;render();if(spEl)setTimeout(spOff,Math.max(0,2000-(Date.now()-spT0)))})).catch(e=>{spOff();$('#main').innerHTML='<p class="note">Could not load data.</p>';console.error(e)});
+L.load('data.json').then(()=>L.store.init(()=>{L.store._ready=true;render();if(spEl)setTimeout(spOff,Math.max(0,3500-(Date.now()-spT0)))})).catch(e=>{spOff();$('#main').innerHTML='<p class="note">Could not load data.</p>';console.error(e)});
 }</script></body></html>
