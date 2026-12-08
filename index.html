@@ -464,6 +464,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile .good{color:#6ee7a0}.tile .bad{color:#ff8f8f}
 .ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
 .ring b{width:40px;height:40px;border-radius:50%;background:#0d2a17;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px "Archivo Narrow",sans-serif}
+.spon{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 2px 6px;padding:13px;border:1.5px dashed rgba(255,214,10,.45);border-radius:16px;background:rgba(255,255,255,.03)}
+.spon .pby,#splash .pby{font-size:13px;color:#a9b8ad;letter-spacing:.4px}.spon .pby,.spon b{white-space:nowrap}.spon b{font-weight:800;font-size:14px;letter-spacing:1.8px;text-transform:uppercase;color:#fff}.spon img{height:34px;border-radius:5px}
+#splash{position:fixed;inset:0;z-index:999;background:#0b120d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}#splash .ic{width:150px;height:150px;border-radius:34px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#splash .wm{font:700 54px "Archivo Narrow","Arial Narrow",Arial,sans-serif;margin-top:20px}#splash .wm span{color:#ffd60a}
+#splash .pby{margin-top:70px;font-size:13px;letter-spacing:2px;text-transform:uppercase}#splash .sm{margin-top:14px;display:flex;flex-direction:column;align-items:center}#splash .sm b{font-weight:800;font-size:22px;letter-spacing:3px;text-transform:uppercase}#splash .sm img{width:200px;border-radius:14px}#splash .sm img+b{display:none}
 .tile.st{grid-column:1/-1;min-height:78px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.tile.st:before{display:none}
 .tile .tgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 30px/1 Archivo,sans-serif;opacity:.6}
 .tile:active{transform:scale(.98)}
@@ -595,12 +601,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='1477726a52';
+<script>window.GC_BUILD='b50e87ce6a';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=1477726a52"></script>
+<script src="core.js?v=b50e87ce6a"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1041,6 +1047,10 @@ function bindSettings(){
 }
 
 // ---------------------------------------------------------------- My Team: playoff odds, rooting guide, share card
+// Sponsor spot ("presented by"). null = hidden everywhere. {name, logo?} — logo shows on the opening screen and home card;
+// share strips use the name in text unless shareLogo:true (only for a wide logo on a transparent background).
+// Placeholder sponsor for now: Brian's own channel.
+const SPONSOR={name:'Follow The Evidence',logo:'sponsor-logo.png'};
 const SHARE={url:'chairmanofthe13.github.io/gut-check-data',full:'https://chairmanofthe13.github.io/gut-check-data/',play:''}; // play: Google Play link once listed
 let MYT=null,PEEK=null,CUR=null,RGSEL={};try{MYT=localStorage.getItem('gc.team')}catch(e){}
 const GOALS={po:['Playoffs','making the playoffs','PLAYOFFS'],dv:['Division','the division title','DIVISION TITLE'],s1:['#1 seed','the #1 seed and the bye','#1 SEED']};
@@ -1250,10 +1260,27 @@ function shareBanner(x,s,X,Y,h,bg,fg,maxW){const sp=String.fromCharCode(8202),t=
  const fnt=()=>`700 ${fz}px "Archivo Narrow","Arial Narrow",sans-serif`;x.font=fnt();while(x.measureText(t).width>(maxW||870)&&fz>30){fz-=2;x.font=fnt()}const tw=x.measureText(t).width,sl=h*.32;
  x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowOffsetY=Math.round(h*.06);x.shadowBlur=0;x.beginPath();x.moveTo(0,Y);x.lineTo(X+tw+sl+34,Y);x.lineTo(X+tw+34,Y+h);x.lineTo(0,Y+h);x.closePath();x.fillStyle=bg;x.fill();x.restore();
  x.fillStyle=fg;x.textAlign='left';x.fillText(t,X,Y+h/2+fz*.36);return X+tw+sl+34}
+// share footer: icon + Gut Check on the left, tagline + link on the right; with a sponsor, a yellow "presented by" strip
+async function spLogo(){if(!SPONSOR||!SPONSOR.logo||!SPONSOR.shareLogo)return null;try{const i=new Image();i.src=SPONSOR.logo;await i.decode();return i}catch(e){return null}}
+function shareFooter(x,o){const{W,FY,footH,story,icon,F,txt,rr,tag,logo}=o;let fmid=o.fmid;
+ x.fillStyle='#111';x.fillRect(0,FY,W,footH);
+ const sp=!!SPONSOR,sh=story?56:40,sy=story?FY+178:FY+footH-sh;
+ if(sp&&!story)fmid-=18;
+ const is=sp&&!story?80:92,iy=fmid-is/2;let fx=64;if(icon){rr(64,iy,is,is,is<92?18:20);x.save();x.clip();x.drawImage(icon,64,iy,is,is);x.restore();fx=64+is+(sp&&!story?22:24)}
+ const ws=sp&&!story?60:66,by=fmid+(sp&&!story?20:22);txt('Gut',fx,by,F(700,ws,'n'),'#fff');x.font=F(700,ws,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,ws,'n'),'#ffd60a');
+ txt(SHARE.play?'Free on Google Play':tag,W-64,by-(sp&&!story?28:30),F(700,28,'a'),'#fff','right');
+ txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+(sp&&!story?8:10),F(400,26,'a'),'#a9b1ba','right');
+ if(!sp)return;
+ const k=story?1.3:1,cy=sy+sh/2,lf=Math.round(20*k),nf=Math.round(22*k);x.fillStyle='#ffd60a';x.fillRect(0,sy,W,sh);
+ x.font=F(700,lf,'a');const t1='PRESENTED BY',w1=x.measureText(t1).width,gap=Math.round(16*k);
+ let w2,lh=Math.round(sh*.7),lw=0;if(logo){lw=Math.min(W*.45,logo.width*lh/logo.height);w2=lw}else{x.font=F(800,nf,'a');x.letterSpacing='3px';w2=x.measureText(SPONSOR.name.toUpperCase()).width;x.letterSpacing='0px'}
+ const L=(W-(w1+gap+w2))/2;txt(t1,L,cy+lf*.35,F(700,lf,'a'),'#0f5222');
+ if(logo)x.drawImage(logo,L+w1+gap,cy-lh/2,lw,lh);else{x.letterSpacing='3px';txt(SPONSOR.name.toUpperCase(),L+w1+gap,cy+nf*.36,F(800,nf,'a'),'#0f5222');x.letterSpacing='0px'}}
 async function drawShare(T,style,size){
  const P=L.D.po,t=P.teams[T],c=L.TEAMC[T]||['#333','#777','#fff'],W=1080,H=size==='story'?1920:1350,story=size==='story';
  try{await document.fonts.ready}catch(e){}
  let icon=null;try{icon=new Image();icon.src='icon-192.png';await icon.decode()}catch(e){icon=null}
+ const spl=await spLogo();
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const F=(w,s,f)=>`${w} ${s}px ${f==='n'?'"Archivo Narrow","Arial Narrow"':'Archivo,Arial'},sans-serif`;
  const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)};
@@ -1281,11 +1308,7 @@ async function drawShare(T,style,size){
   if(st==='yes'){x.moveTo(X+s*.24,Y+s*.52);x.lineTo(X+s*.43,Y+s*.7);x.lineTo(X+s*.77,Y+s*.3)}else{x.moveTo(X+s*.3,Y+s*.3);x.lineTo(X+s*.7,Y+s*.7);x.moveTo(X+s*.7,Y+s*.3);x.lineTo(X+s*.3,Y+s*.7)}
   x.stroke();x.lineCap='butt'};
  const footH=story?300:150,FY=H-footH,fmid=story?FY+84:FY+footH/2;
- const footer=()=>{x.fillStyle='#111';x.fillRect(0,FY,W,footH);
-  let fx=64;const iy=fmid-46;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
-  const by=fmid+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ffd60a');
-  txt(SHARE.play?'Free on Google Play':'Your team’s rooting guide · free',W-64,by-30,F(700,28,'a'),'#fff','right');
-  txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+10,F(400,26,'a'),'#a9b1ba','right')};
+ const footer=()=>shareFooter(x,{W,FY,footH,fmid,story,icon,F,txt,rr,logo:spl,tag:'Your team’s rooting guide · free'});
  const title=road?ROADT[goal]:allDone?'Final results':'Sunday checklist';  // the week number lives in the banner
  const why=road?roadLine(t,T,goal):!goal?(t.epo?'Playing spoiler':'All locked up'):G.list.length>1?`Rooting for ${GOALS[goal][1]}`:'';
  {
@@ -1375,6 +1398,7 @@ async function drawPicks(w,ids,size){
  const T=null,c=['#173a27','#ffd60a','#ffffff'],W=1080,story=size==='story',H=story?1920:1350;
  try{await document.fonts.ready}catch(e){}
  let icon=null;try{icon=new Image();icon.src='icon-192.png';await icon.decode()}catch(e){icon=null}
+ const spl=await spLogo();
  const all=pickItems(w),items=ids.map(id=>all.find(i=>i.g.id===id)).filter(Boolean);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const F=(wt,s,f)=>`${wt} ${s}px ${f==='n'?'"Archivo Narrow","Arial Narrow"':'Archivo,Arial'},sans-serif`;
@@ -1427,10 +1451,7 @@ async function drawPicks(w,ids,size){
  const stat=done?`This week: ${L.rec(wr)} · Overall ${L.rec(sr)}`:sr.n?`My record vs the spread: ${L.rec(sr)}${rk.name!=='Rookie'?' · '+rk.name:''}`:'Set your own line, blind';
  y=Math.max(y+10,FY-statH+(story?40:20));const sh=story?110:92;rr(64,y,W-128,sh,20);x.fillStyle=acc===ink?'rgba(0,0,0,.28)':acc;x.fill();
  statBar(x,stat,W/2,y+sh*.68,story?54:46,'#111');
- x.fillStyle='#111';x.fillRect(0,FY,W,footH);let fx=64;const iy=fmid-46;if(icon){rr(64,iy,92,92,20);x.save();x.clip();x.drawImage(icon,64,iy,92,92);x.restore();fx=180}
- const by=fmid+22;txt('Gut',fx,by,F(700,66,'n'),'#fff');x.font=F(700,66,'n');txt('Check',fx+x.measureText('Gut ').width,by,F(700,66,'n'),'#ffd60a');
- txt(SHARE.play?'Free on Google Play':'Set your own line, blind · free',W-64,by-30,F(700,28,'a'),'#fff','right');
- txt(SHARE.play?'Search “Gut Check”':SHARE.url,W-64,by+10,F(400,26,'a'),'#a9b1ba','right');
+ shareFooter(x,{W,FY,footH,fmid,story,icon,F,txt,rr,logo:spl,tag:'Set your own line, blind · free'});
  return cv}
 window.GC_drawPicks=drawPicks;
 function picksText(w,ids){const all=pickItems(w),it=ids.map(id=>all.find(i=>i.g.id===id)).filter(Boolean),done=it.length&&it.every(i=>i.res);
@@ -1521,7 +1542,9 @@ function homeView(){
  <button class="tile pp wide" data-go="team">${ppRow}<span class="chip">${E(ppChip)}</span><span class="tl">Playoff Predictor</span><span class="tn">${ppInfo}</span></button>
  <button class="tile rc wide" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
  <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
+ ${SPONSOR?`<div class="spon"><span class="pby">presented by</span><b>${E(SPONSOR.name)}</b></div>`:''}
  </nav>`}
+function spMark(){return (SPONSOR.logo?`<img src="${E(SPONSOR.logo)}" alt="">`:'')+`<b>${E(SPONSOR.name)}</b>`}
 function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0)})}
 function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','Playoffs'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
  if(!t.some(x=>x[0]===view))view='gut';
@@ -1540,5 +1563,10 @@ const PALS=[['stadium','Stadium','#15171c','#2c323d','#ffd60a'],['concrete','Con
 const setPal=v=>{if(!PALS.some(p=>p[0]===v))v='stadium';document.documentElement.dataset.pal=v;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{localStorage.setItem('gc.pal',v)}catch(e){}};
 try{setPal(localStorage.getItem('gc.pal')||'stadium')}catch(e){setPal('stadium')}
 try{const m=localStorage.getItem('gc.minE');if(m!=null)minE=+m||0}catch(e){}
-L.load('data.json').then(()=>L.store.init(()=>{L.store._ready=true;render()})).catch(e=>{$('#main').innerHTML='<p class="note">Could not load data.</p>';console.error(e)});
+const spT0=Date.now(),spEl=(()=>{if(!SPONSOR)return null;try{if(sessionStorage.getItem('gc.splash'))return null;sessionStorage.setItem('gc.splash','1')}catch(e){}
+ const d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+ d.innerHTML=`<img class="ic" src="icon-512.png" alt=""><div class="wm">Gut <span>Check</span></div><div class="pby">presented by</div><div class="sm">${spMark()}</div>`;
+ document.body.appendChild(d);d.onclick=()=>spOff();return d})();
+function spOff(){if(!spEl||spEl.classList.contains('out'))return;spEl.classList.add('out');setTimeout(()=>spEl.remove(),450)}
+L.load('data.json').then(()=>L.store.init(()=>{L.store._ready=true;render();if(spEl)setTimeout(spOff,Math.max(0,2000-(Date.now()-spT0)))})).catch(e=>{spOff();$('#main').innerHTML='<p class="note">Could not load data.</p>';console.error(e)});
 }</script></body></html>
