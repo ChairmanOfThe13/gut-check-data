@@ -468,6 +468,14 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile .tgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 30px/1 Archivo,sans-serif;opacity:.6}
 .tile:active{transform:scale(.98)}
 
+/* Playoff Predictor tile (option C, 2026-12-08): full width, current conference seeds across the top */
+.tile.wide{grid-column:1/-1}.tile.rc.wide{min-height:150px}.tile.pp{min-height:210px}
+.seedrow{display:flex;gap:6px;position:absolute;top:16px;left:16px;right:16px}
+.seedrow>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.seedrow i{font:800 11px Archivo,sans-serif;font-style:normal;color:#fff;opacity:.9}
+.seedrow .badge{width:36px;height:36px;font-size:11px;border-radius:10px}
+.seedrow .me .badge{box-shadow:0 0 0 3px #ffd60a}
+.mytag{display:inline-flex;align-items:center;gap:6px}.mytag .badge{width:22px;height:22px;font-size:8px;border-radius:6px}
 /* Picks, clean look (option B, 2026-12-02) */
 .gtop{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:4px}
 .gtop .allg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--btn);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font:700 17px Archivo,sans-serif;color:var(--ink)}
@@ -587,12 +595,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='e9416b95c6';
+<script>window.GC_BUILD='1477726a52';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=e9416b95c6"></script>
+<script src="core.js?v=1477726a52"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1061,7 +1069,7 @@ function teamView(){
  if(!P)return `<p class="note">Playoff odds aren't available yet. They're added with the next data update.</p>`;
  if(!MYT||!P.teams[MYT]){
   const byDiv={};TORD.forEach(t=>{const d=P.teams[t].div;(byDiv[d]=byDiv[d]||[]).push(t)});
-  return `<h2>Pick your team</h2><p class="note">See their playoff odds, who to root for this week, and when they clinch or are out.</p>
+  return `<h2>Playoff Predictor</h2><p class="note">Pick a team to see its playoff odds, what it needs, who to root for this week, and when it clinches or is out. You can check any other team from there.</p>
   ${Object.entries(byDiv).map(([d,ts])=>`<h3 class="ph">${E(d)}</h3><div class="tpick">${ts.map(t=>{const c=L.TEAMC[t]||['#444','#888','#fff'];return `<button data-myt="${t}" style="background:${c[0]};color:${c[2]};border-color:${c[1]}">${t}</button>`}).join('')}</div>`).join('')}`;
  }
  const T=CUR=(PEEK&&P.teams[PEEK]&&PEEK!==MYT)?PEEK:MYT,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],[sk,st]=teamStatus(t);
@@ -1501,24 +1509,24 @@ function homeView(){
  const wks=[];for(let x=w;x>=1&&wks.length<6;x--){const r=L.betRecord(gut,{mode:'live',week:x});if(r.w+r.l)wks.unshift(r)}
  const bars=wks.length?wks.map(r=>`<i style="height:${Math.round(6+42*r.w/(r.w+r.l))}px;background:${r.w>r.l?'#6ee7a0':r.l>r.w?'#ff8f8f':'#a7b0bd'}"></i>`).join(''):[14,22,10,26,18,30].map(h=>`<i style="height:${h}px;background:rgba(255,255,255,.16)"></i>`).join('');
  const rcInfo=sr.w+sr.l?`<b>${L.rec(sr)}</b> · <b class="${sr.pct>=sr.be?'good':'bad'}">${L.pct(sr.pct)}</b><br>${E(rk.name)}`:'No graded picks yet';
- // team: in the team's colors, playoff chances as a ring
- const P=D.po,t=P&&MYT&&P.teams[MYT],c=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:null;let tmT='Team',tmInfo='Playoff odds<br>Weekly rooting guide',ring='';
- if(t){const st=teamStatus(t),tg=L.weekGames(w).find(g=>g.h===MYT||g.a===MYT),rc='#ffd60a';
-  const lab=t.cpo?'IN':t.epo?'OUT':pctTxt(t.po),p=t.cpo?100:t.epo?0:Math.round(t.po*100);
-  tmT=nick(MYT);ring=`<span class="gfx ring" style="--p:${p};--rc:${rc}" title="Chance to make the playoffs"><b>${lab}</b></span>`;
-  tmInfo=`${t.w}–${t.l}${t.tie?'–'+t.tie:''}<br>${st[0]==='clinch'||st[0]==='out'?E(st[1]):ordinal(t.drank_now)+' in division'}${tg?`<br>${E(kick(tg).split(' ')[0])} ${tg.h===MYT?'vs '+E(nick(tg.a)):'@ '+E(nick(tg.h))}`:''}`}
-  const tmSty=c?` style="--tc1:${c[0]};--tc2:${c[1]};--tct:${c[2]};--tn:${Math.max(5,tmT.length)}"`:'';
+ // playoff predictor: a tool for any team. Current seeds of your conference (yours ringed), your odds below
+ const P=D.po,t=P&&MYT&&P.teams[MYT];let ppRow='',ppInfo='Odds, must-wins and who to root for, for any team',ppChip='Any team';
+ if(P){const cf=t?t.conf:'NFC',sd=TORD.filter(x=>P.teams[x].conf===cf&&P.teams[x].seed_now).sort((a,b)=>P.teams[a].seed_now-P.teams[b].seed_now);
+  ppRow=`<span class="seedrow" aria-hidden="true">${sd.map(x=>`<span class="${x===MYT?'me':''}">${badge(x)}<i>#${P.teams[x].seed_now}</i></span>`).join('')}</span>`;
+  ppChip=`${cf} picture · any team`;
+  if(t){const lab=t.cpo?'in':t.epo?'out':pctTxt(t.po)+' to make it';ppInfo=`<span class="mytag">${badge(MYT,1)} ${E(nick(MYT))} ${t.w}–${t.l}${t.tie?'–'+t.tie:''} · ${E(lab)}</span>`}
+  else ppInfo='Choose your team or check any other'}
  return `<nav class="home" aria-label="Main menu">
  <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span>${stkH}<span class="chip">${pkChip}</span><span class="tl">Picks</span><span class="tn">${pkInfo}</span></button>
- <button class="tile rc" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
- <button class="tile tmx" data-go="team"${tmSty||' style="--tn:5"'}><span class="tbadge">${t?badge(MYT):'<span class="badge qb">?</span>'}</span>${ring}${t?'':'<span class="chip">Choose yours</span>'}<span class="tl">${E(tmT)}</span><span class="tn">${tmInfo}</span></button>
+ <button class="tile pp wide" data-go="team">${ppRow}<span class="chip">${E(ppChip)}</span><span class="tl">Playoff Predictor</span><span class="tn">${ppInfo}</span></button>
+ <button class="tile rc wide" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
  <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
  </nav>`}
 function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0)})}
-function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
+function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','Playoffs'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
  if(!t.some(x=>x[0]===view))view='gut';
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${ICO[v]?`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[v]}</svg>`:''}<span>${n}</span></button>`).join('');}
-function renderTabs(){if(NX)return renderTabsNX();const t=[['gut','Gut Instincts'],['record','My Record'],['team','My Team'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="sr">Settings</span>']];
+function renderTabs(){if(NX)return renderTabsNX();const t=[['gut','Gut Instincts'],['record','My Record'],['team','Playoffs'],...(LAB?[['build','Playbook'],['picks','Picks'],['board','Standings']]:[]),['settings','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="sr">Settings</span>']];
  if(!t.some(x=>x[0]===view))view='gut';
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${n}</button>`).join('');}
 
