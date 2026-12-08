@@ -437,8 +437,13 @@ header .hr{display:flex;align-items:center;gap:10px}
 .segc button{flex:1;border-radius:12px 12px 0 0;border:1px solid var(--rule);border-bottom:0;background:var(--bg2);color:var(--mute);min-height:44px;font-weight:700}
 .segc button[aria-pressed=true]{background:var(--tabc,var(--yel))!important;border-color:var(--tabc,var(--yel))!important;color:var(--tabon,var(--on))!important}
 
-.bigshare{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;margin:14px 0;border-radius:16px;background:var(--yel);border:0;color:var(--on);font:800 22px "Archivo Narrow",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.bigshare.alt{min-height:56px;font-size:19px;margin:12px 0 4px;background:var(--tc1);color:#fff;border:2px solid var(--edge)}
+/* share buttons: one look everywhere (Share Blue, Brian 2026-12-08) */
+:root{--shr:#2f8cff;--shr2:#1a5fb8}
+.bigshare,.bigshare.alt,:root[data-nx] .sharebtn.shr,.sharebtn.shr{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;margin:14px 0;padding:0 12px;border-radius:14px;background:var(--shr);border:0;color:#fff;font:800 25px "Archivo Narrow",sans-serif;letter-spacing:.3px;box-shadow:0 3px 0 var(--shr2),0 6px 14px rgba(0,0,0,.35)}
+.bigshare svg,.sharebtn.shr svg{width:27px;height:27px;flex:none}
+.sharebtn.shr:disabled{opacity:.5}
+.bigshare{white-space:nowrap}.bigshare[data-share=road]{font-size:min(25px,6.6vw)}
+.bigshare:active,.sharebtn.shr:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shr2),0 3px 8px rgba(0,0,0,.35)}
 .spanel{border-radius:14px;border-top-width:6px}.sptitle{margin:2px 0 6px;font:800 24px "Archivo Narrow",sans-serif}
 .ckl .wkh{list-style:none;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:12px 0 2px;border-bottom:1px solid var(--rule)}
 .ck em.must{font:800 12px Archivo,sans-serif;letter-spacing:.05em;color:#fff;background:#d64545;padding:3px 7px;border-radius:6px;align-self:center;font-style:normal}
@@ -505,7 +510,6 @@ header .hr{display:flex;align-items:center;gap:10px}
 .gtop{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:4px}
 .gtop .allg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--btn);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font:700 17px Archivo,sans-serif;color:var(--ink)}
 .gtop .allg:focus-visible,.bigshare:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.bigshare{width:100%;min-height:54px;margin-top:14px;border-radius:14px;background:transparent;border:2px solid var(--yel);color:var(--yel);font:800 18px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
 .gtop .bk{all:unset;cursor:pointer;font:600 16px Archivo,sans-serif;color:var(--ink);min-height:44px;display:flex;align-items:center;padding-right:12px}
 .gnav{display:flex;align-items:center;gap:6px}.gnav b{font:600 15px Archivo,sans-serif;color:var(--mute);min-width:54px;text-align:center}
 .gnav button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--btn);border:0;color:var(--ink);font:400 22px Archivo,sans-serif}
@@ -622,12 +626,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='0c5f8baf17';
+<script>window.GC_BUILD='3780488477';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=0c5f8baf17"></script>
+<script src="core.js?v=3780488477"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -756,7 +760,7 @@ function slateCheck(w){const gut=L.store.gut(),gs=L.weekGames(w).filter(g=>g.l!=
  setTimeout(()=>{SFX.play('kick');const o=funOpen(`<div class="fgf" aria-hidden="true"><i class="up l"></i><i class="up r"></i><i class="xb"></i><i class="post"></i><span class="kb"><i></i></span><span class="good">IT'S GOOD!</span>
   ${cols.map((c,i)=>`<i class="cf" style="left:${8+i*13}%;background:${c};animation-delay:${1.1+i*.07}s"></i>`).join('')}</div>
   <p class="big">Week ${w} slate <em>done</em></p><p class="sub">${n} of ${gs.length} picked</p>
-  ${pickItems(w).length?'<button class="sharebtn" data-fsh>Share my top picks</button>':''}<button class="fdone" data-fx>Done</button>`);
+  ${pickItems(w).length?'<button class="sharebtn shr" data-fsh><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my top picks</button>':''}<button class="fdone" data-fx>Done</button>`);
   const b=o.querySelector('[data-fsh]');if(b)b.onclick=()=>{funClose();sharePicks(w)}},450)}
 // streaks for the Home tile: weeks in a row with live picks, and covers in a row
 function streaks(){const D=L.D,gut=L.store.gut(),has=x=>L.weekGames(x).some(g=>{const v=gut.picks[g.id];return v&&v.mode==='live'&&picked(gut,g)});
@@ -779,7 +783,7 @@ function resultsCheck(){if(RESCHK||!L.D)return;RESCHK=true;const D=L.D;let show=
   it.forEach((i,j)=>setTimeout(()=>{const m=ms[j];m.className='rnm go '+i.res;m.textContent=i.res==='W'?'✓':i.res==='L'?'✕':'P';m.setAttribute('aria-label',i.res==='W'?'win':i.res==='L'?'loss':'push');
    i.res==='W'?wn++:i.res==='L'?ls++:ps++;tot.textContent=`${wn}–${ls}${ps?'–'+ps:''}`;SFX.play(i.res==='W'?'win':i.res==='L'?'loss':'push')},350+j*520));
   setTimeout(()=>{o.querySelector('.rnt').insertAdjacentHTML('beforeend',`<span class="tag">${tag}</span>`);if(rec.W>rec.L)SFX.play('nailed');
-   go.disabled=false;go.textContent='Share my results';go.onclick=()=>{funClose();sharePicks(w)}},350+it.length*520+250)}}
+   go.disabled=false;go.classList.add('shr');go.innerHTML='<svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my results';go.onclick=()=>{funClose();sharePicks(w)}},350+it.length*520+250)}}
 
 const NX=true;document.documentElement.toggleAttribute('data-nx',true); // the New look is now the only look
 let PM='blind',STEP=null; // straight picks are now per game ("Skip, pick a side")
@@ -848,7 +852,7 @@ function gut(){
    :v.dec?`<b class="ok">Saved.</b> Change it until ${E(shortKick(g))}.`:'';
   return `<div class="p2${cf?' cflip':''}">${box}${say?`<p class="p2y">${say}</p>`:''}<div class="sides">${sb(g.a)}${sb(g.h)}</div>
    ${shut&&v.dec!=='pass'?'':`<button class="nopick" data-side="pass" aria-pressed="${v.dec==='pass'}" ${shut?'disabled':''}>${v.dec==='pass'?'✓ No pick':'No pick'}</button>`}
-   ${stl?`<p class="stl">${stl}</p>`:''}${locked?clvLine(g,v):''}${side&&v.mode==='live'?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Share my picks</button>`:''}</div>`};
+   ${stl?`<p class="stl">${stl}</p>`:''}${locked?clvLine(g,v):''}${side&&v.mode==='live'?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my picks</button>`:''}</div>`};
  // ---- one game
  if(VIEW==='one'&&games.length){
   if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>!closed(g)&&(st(g)!=='D'))||games[0]).id;
@@ -879,7 +883,7 @@ function gut(){
  const br=L.betRecord(gut,{week:gutWk}),pkN=pickItems(gutWk).length,nSet=games.filter(g=>gut.picks[g.id]).length;
  return chips+(live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`)
   +`<div class="wkp2"><span>${doneN} of ${games.length} picked${br.n?` · ${L.rec(br)}`:''}</span></div><div class="prog" aria-hidden="true"><i style="width:${games.length?doneN/games.length*100:0}%"></i></div>
-  ${pkN?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Share my picks</button>`:''}
+  ${pkN?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my picks</button>`:''}
   ${nxt?`<button class="nextg" data-open="${E(nxt.id)}"><b>Next: ${E(nick(nxt.a))} at ${E(nick(nxt.h))}</b><small>${need(nxt)==='line'?E(shortWhen(nxt)):'make your pick'}</small></button>`:`<p class="alldone">${games.some(g=>!closed(g))?'All picked. You can change picks until each kickoff.':'Week '+gutWk+' is closed.'}</p>`}
   <div class="slist3">${games.map(row).join('')}</div>
   ${nSet?`<button id="resetWk" class="quiet" style="margin-top:24px">Start week ${gutWk} over</button>`:''}`;
@@ -1139,7 +1143,7 @@ function teamView(){
     ${path&&goal==='po'?`<section class="path"><h3>How ${T} gets in</h3>${path.found?`<p>Win out${path.must.length?`, and these have to happen this week: <b>${path.must.map(E).join(', ')}</b>`:''}${path.helps.length?`. Biggest help this week: <b>${path.helps.map(x=>E(x)+' wins').join(', ')}</b>`:''}.</p>`:`<p>No path found in our simulations, but ${T} isn't mathematically eliminated yet.</p>`}</section>`:''}
 `}
    </section>`})()}
-  <button class="bigshare" data-share="week"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share this week</button>
+  <button class="bigshare" data-share="week"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share this week</button>
   ${goal?seasonBlock(t,T,goal,c):''}
   <details class="sec" data-sec="conf"><summary><span class="sx" aria-hidden="true">+</span><b>${t.conf} playoff picture</b><small class="note">tap to view</small></summary><div class="sb">
    <table class="ls ppt"><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Playoffs</th><th class="n">Division</th></tr></thead><tbody>
@@ -1162,7 +1166,7 @@ function everyWay(t,T){const cb=t.combos;if(!cb||!cb.rows||!cb.rows.length)retur
  return `<details class="ewy"${EWOPEN?' open':''}><summary><span><b>Rest of season, game by game</b><small>Every way the last ${n===1?'game':n+' games'} can go</small></span><i aria-hidden="true">›</i></summary>
  <p class="note">Each row is one way their last ${n===1?'game':n+' games'} can turn out, best first. <b class="gold">IN</b> means mathematically guaranteed and OUT means it can't happen. The odds use Vegas lines for every other game.</p>
  <div class="wg" style="--n:${n}" role="table" aria-label="Every way the season can go">${hd}<div class="h">Record</div><div class="h">Play&shy;offs</div><div class="h">Div</div><div class="h">#1 seed</div>${body}</div>
- <button class="bigshare alt" data-share="every"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share game by game</button></details>`}
+ <button class="bigshare alt" data-share="every"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share game by game</button></details>`}
 let EWOPEN=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ewy'))EWOPEN=e.target.open},true);
 function condTxt(c,T){
  if(c.k==='game')return `${c.w} beats ${c.l} (week ${c.wk})`;
@@ -1212,7 +1216,7 @@ function seasonBlock(t,T,goal,c){
   ${hd?`<p class="rd ${hd.cls}">${hd.html}</p>`:''}${scenBlock(t,T,goal)}
   ${r.remaining&&!done&&!dead?`<p class="note">${r.remaining} game${r.remaining>1?'s':''} left · chance ${T} wins out: ${pctTxt(r.p_winout)}${firstSure?` · ${firstSure.w}–${firstSure.l}${t.tie?'–'+t.tie:''} or better almost certainly does it`:''}</p>`:''}
   ${rows?`<ul class="ckl">${rows}</ul>${forced?`<p class="note">For other games, the odds shown assume ${T} wins out: that's what each result is worth on top of winning every game.</p>`:''}`:''}
-  ${rows?`<button class="bigshare alt" data-share="road"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share the ${ROADT[goal].toLowerCase().replace('road to the ','road to ')}</button>`:''}
+  ${rows?`<button class="bigshare alt" data-share="road"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share road to ${({po:'playoffs',dv:'division',s1:'#1 seed'})[goal]}</button>`:''}
   ${tb.length>1&&!done&&!dead?`<details class="sec" data-sec="rtb"><summary><span class="sx" aria-hidden="true">+</span><b>What record gets ${T} there</b></summary><div class="sb"><table class="ls rtb"><thead><tr><th>Final record</th><th class="n">How likely</th><th class="n">Then ${E(GOALS[goal][0].toLowerCase())}</th></tr></thead><tbody>${tb.map(x=>`<tr><td>${x.w}–${x.l}${t.tie?'–'+t.tie:''}</td><td class="n">${pctTxt(x.n)}</td><td class="n"><span class="rbar"><i style="width:${Math.round(x[key]*100)}%"></i></span><span class="rpc">${pctTxt(x[key])}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}
  </section>`}
 function roadBlock(t,T,goal){
@@ -1437,7 +1441,7 @@ async function shareGuide(T,kind){if(kind)SHST=kind;
   <div class="segc" role="group" aria-label="Which image"><button data-sst="week" aria-pressed="${SHST!=='road'}">This week</button><button data-sst="road" aria-pressed="${SHST==='road'}">Rest of season</button>${L.D.po.teams[T].combos?`<button data-sst="every" aria-pressed="${SHST==='every'}">Game by game</button>`:''}</div>
   <div class="segc" role="group" aria-label="Size" style="margin-top:8px"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post size</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story size</button></div>
   ${SHST!=='road'&&shareItems(L.D.po,T,40).some(i=>i.tb)?`<div class="segc" role="group" aria-label="Tiebreaker games" style="margin-top:8px"><button data-stb="0" aria-pressed="${!SHTB}">No tiebreaker games</button><button data-stb="1" aria-pressed="${SHTB}">Add tiebreaker games</button></div>`:''}
-  <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">Pick X, Instagram, Facebook or a text. The image and a link are attached, and you can add your own words.</p></div>`;
+  <button class="sharebtn shr" data-sgo><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">Pick X, Instagram, Facebook or a text. The image and a link are attached, and you can add your own words.</p></div>`;
   sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
   sh.querySelectorAll('[data-sst]').forEach(b=>b.onclick=()=>{SHST=b.dataset.sst;paint()});
   sh.querySelectorAll('[data-ssz]').forEach(b=>b.onclick=()=>{SHSZ=b.dataset.ssz;paint()});
@@ -1538,7 +1542,7 @@ async function sharePicks(w){
    ${rest.length?`<p class="pkh">${sel.length?'Tap to add':'Tap your picks to rank them, most confident first'} <span class="note">· up to ${PK_MAX}</span></p>
    <ol class="pkr">${rest.map(i=>`<li><button data-pk="${E(i.g.id)}" aria-pressed="false"><span class="pkn">+</span><span><b>${E(i.line)}</b><small>${sub(i)}</small></span></button></li>`).join('')}</ol>`:''}
    <div class="pkx"><button data-pka>${sel.length?'Clear':'Add all by bet size'}</button></div>
-   <button class="sharebtn" data-pkgo ${sel.length?'':'disabled'}>${sel.length?`Share my ${sel.length===1?'top pick':'top '+sel.length}`:'Tap your picks to rank them'}</button></div>`;
+   <button class="sharebtn shr" data-pkgo ${sel.length?'':'disabled'}>${sel.length?`<svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my ${sel.length===1?'top pick':'top '+sel.length}`:'Tap your picks to rank them'}</button></div>`;
    const shp=sh.querySelector('.shp');shp.scrollTop=y0;
    sh.querySelector('[data-shx]').onclick=()=>sh.remove();
    sh.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{if(sel.length>=PK_MAX)return toast(`Up to ${PK_MAX} picks`);sel.push(b.dataset.pk);paint()});
@@ -1567,7 +1571,7 @@ async function sharePicks(w){
   sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share my picks"><div class="shh"><button data-pkb aria-label="Back to ranking">‹</button><b>Share my picks</b><button data-shx aria-label="Close">✕</button></div>
    <div class="shimg"><p class="note">Generating…</p></div>
    <div class="segc" role="group" aria-label="Size"><button data-ssz="post" aria-pressed="${size==='post'}">Post size</button><button data-ssz="story" aria-pressed="${size==='story'}">Story size</button></div>
-   <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">After the games, share again and each football shows ✓ or ✕.</p></div>`;
+   <button class="sharebtn shr" data-sgo><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">After the games, share again and each football shows ✓ or ✕.</p></div>`;
   sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.querySelector('[data-pkb]').onclick=()=>{step='rank';paint()};
   sh.querySelectorAll('[data-ssz]').forEach(b=>b.onclick=()=>{size=b.dataset.ssz;paint()});
   const cv=await drawPicks(w,sel,size);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const u=URL.createObjectURL(blob);
