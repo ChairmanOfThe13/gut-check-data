@@ -459,7 +459,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile .tn{font:600 clamp(15px,4.4vw,17px)/1.3 Archivo,sans-serif;opacity:.95}.tile .tn b{font-weight:800}
 .tile .gfx{position:absolute;top:14px;right:14px}
 .tile .chip{white-space:nowrap;font:800 clamp(11px,3.4vw,13px) Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#ffd60a;color:#15171c}
-.tile.pk{grid-column:1/-1;min-height:clamp(200px,58vw,230px)}.tile.pk .chip{font-size:clamp(15px,4.6vw,18px);padding:5px 12px}.tile.pk .tl{color:#fff}.tile.pk .gfx{color:#ffd60a}
+.tile.pk{grid-column:1/-1;min-height:clamp(200px,58vw,230px)}.tile.pk .chip{font-size:clamp(17px,5.3vw,22px);letter-spacing:.05em;padding:6px 14px}.tile.pk .tl{color:#fff}.tile.pk .gfx{color:#ffd60a}
 .tile .bars{display:flex;align-items:flex-end;gap:4px;height:48px}.tile .bars i{width:9px;border-radius:2px;min-height:4px}
 .tile .good{color:#6ee7a0}.tile .bad{color:#ff8f8f}
 .ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
@@ -475,7 +475,8 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile:active{transform:scale(.98)}
 
 /* Playoff Predictor tile (option C, 2026-12-08): full width, current conference seeds across the top */
-.tile.wide{grid-column:1/-1}.tile.rc.wide{min-height:150px}.tile.pp{min-height:210px}
+.tile .ts{font:700 clamp(18px,5.4vw,22px)/1.1 "Archivo Narrow",sans-serif;color:#fff;opacity:.92;margin-top:-2px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tile.wide{grid-column:1/-1}.tile.rc.wide{min-height:150px}.tile.pp{min-height:244px}
 .seedrow{display:flex;gap:6px;position:absolute;top:16px;left:16px;right:16px}
 .seedrow>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
 .seedrow i{font:800 11px Archivo,sans-serif;font-style:normal;color:#fff;opacity:.9}
@@ -601,12 +602,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='b50e87ce6a';
+<script>window.GC_BUILD='5fe746ade1';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=b50e87ce6a"></script>
+<script src="core.js?v=5fe746ade1"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1538,9 +1539,9 @@ function homeView(){
   if(t){const lab=t.cpo?'in':t.epo?'out':pctTxt(t.po)+' to make it';ppInfo=`<span class="mytag">${badge(MYT,1)} ${E(nick(MYT))} ${t.w}–${t.l}${t.tie?'–'+t.tie:''} · ${E(lab)}</span>`}
   else ppInfo='Choose your team or check any other'}
  return `<nav class="home" aria-label="Main menu">
- <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span>${stkH}<span class="chip">${pkChip}</span><span class="tl">Picks</span><span class="tn">${pkInfo}</span></button>
- <button class="tile pp wide" data-go="team">${ppRow}<span class="chip">${E(ppChip)}</span><span class="tl">Playoff Predictor</span><span class="tn">${ppInfo}</span></button>
- <button class="tile rc wide" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Record</span><span class="tn">${rcInfo}</span></button>
+ <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span>${stkH}<span class="chip">${pkChip}</span><span class="tl">Your Picks</span><span class="tn">${pkInfo}</span></button>
+ <button class="tile pp wide" data-go="team">${ppRow}<span class="chip">${E(ppChip)}</span><span class="tl">Team Playoff Odds</span><span class="ts">&amp; Rooting Guide</span><span class="tn">${ppInfo}</span></button>
+ <button class="tile rc wide" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Your Record</span><span class="tn">${rcInfo}</span></button>
  <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
  ${SPONSOR?`<div class="spon"><span class="pby">presented by</span><b>${E(SPONSOR.name)}</b></div>`:''}
  </nav>`}
