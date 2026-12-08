@@ -483,6 +483,18 @@ header .hr{display:flex;align-items:center;gap:10px}
 .seedrow .badge{width:36px;height:36px;font-size:11px;border-radius:10px}
 .seedrow .me .badge{box-shadow:0 0 0 3px #ffd60a}
 .mytag{display:inline-flex;align-items:center;gap:6px}.mytag .badge{width:22px;height:22px;font-size:8px;border-radius:6px}
+/* every way the season can go (2026-12-08) */
+.ewy{margin:16px 0 18px}.ewy summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 16px;border:2px solid #ffd60a;border-radius:14px;color:var(--ink)}
+.ewy summary::-webkit-details-marker{display:none}.ewy summary b{display:block;font:800 22px "Archivo Narrow",sans-serif;color:#ffd60a}.ewy summary small{display:block;font:600 14px Archivo,sans-serif;color:var(--mute);margin-top:2px}
+.ewy summary i{font:400 30px/1 Archivo,sans-serif;font-style:normal;color:#ffd60a;transition:transform .15s}.ewy[open] summary i{transform:rotate(90deg)}.ewy[open] summary{margin-bottom:12px}
+.ewy summary:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}.ewy .note{margin:0 0 12px;line-height:1.35}.ewy .gold{color:#ffd60a}
+.wg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) minmax(0,1.35fr) repeat(3,minmax(0,1.2fr));gap:3px}
+.wg>div{height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;font:800 14px "Archivo Narrow",sans-serif}
+.wg .h{height:auto;flex-direction:column;justify-content:flex-end;font:800 9px Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);padding-bottom:4px;gap:3px;text-align:center}
+.wg .h .badge{width:30px;height:30px;font-size:9px;border-radius:7px}
+.wg .w{background:#2f9e57;color:#fff}.wg .l{background:#d64545;color:#fff}
+.wg .rec{background:rgba(255,255,255,.08);font-size:16px}
+.wg .p{font-size:15px}.wg .lock{background:#ffd60a;color:#15171c}.wg .dead{color:var(--mute);opacity:.6}
 /* Picks, clean look (option B, 2026-12-02) */
 .gtop{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:4px}
 .gtop .allg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--btn);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font:700 17px Archivo,sans-serif;color:var(--ink)}
@@ -602,12 +614,12 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='5fe746ade1';
+<script>window.GC_BUILD='f297a12cb1';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=5fe746ade1"></script>
+<script src="core.js?v=f297a12cb1"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1061,6 +1073,7 @@ function goalsFor(P,T){const t=P.teams[T],i=TORD.indexOf(T),g=[];
  const auto=g.slice().sort((a,b)=>stake(b)-stake(a))[0]||null;
  return {list:g,auto,cur:g.includes(RGSEL[T])?RGSEL[T]:auto}}
 const TORD=['BUF','MIA','NE','NYJ','BAL','CIN','CLE','PIT','HOU','IND','JAX','TEN','DEN','KC','LV','LAC','DAL','NYG','PHI','WAS','CHI','DET','GB','MIN','ATL','CAR','NO','TB','ARI','LA','SF','SEA'];
+const woTxt=x=>x>=.995?'over 99%':pctTxt(x);
 const pctTxt=x=>x==null?'—':x>=.995&&x<1?'>99%':x>0&&x<.005?'<1%':Math.round(x*100)+'%';
 const ordinal=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
 function teamStatus(t){
@@ -1100,6 +1113,7 @@ function teamView(){
    <div class="hsub">${ordinal(t.drank_now)} in the ${E(t.div.split(' ')[1])} · if the season ended today: <b>${now}</b></div>
    <div class="hfoot"><span class="hstatus ${sk}">${E(st)}${t.ediv&&!t.epo?' · out of the division race':''}</span><button class="chg" data-chg aria-label="Change your team">Change team</button></div>
    <i class="stripes" aria-hidden="true"></i></div>`})()}
+  ${everyWay(t,T)}
   ${(()=>{const tabs=['po','dv','s1'],val=k=>k==='po'?(t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)):k==='dv'?(t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)):(t.c1?'YES':pctTxt(t.s1));
    const items=goal?shareItems(P,T,40):[];const fin=it=>it.st!=='todo';
    const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?'':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null?`<em class="boost"><b>${it.sw>=.005?'+'+Math.round(it.sw*100)+'%':'<1%'}</b><small>odds boost</small></em>`:''}</li>`;
@@ -1109,7 +1123,7 @@ function teamView(){
     ${G.list.includes(goal)&&goal!==G.auto?'':`<p class="note" style="margin:0 0 6px">Most at stake this week: <b>${GOALS[goal][1]}</b>.</p>`}
     <h3 class="cktitle">Week ${P.week} checklist</h3>
     ${items.some(i=>!fin(i)&&i.sw!=null)?`<p class="note" style="margin:-2px 0 6px"><span style="color:var(--win);font-weight:700">Green</span> = how much each result raises the ${E(poss(nick(T)))} odds.</p>`:''}
-    ${goal==='po'&&t.po<.01&&path&&path.found?`<p class="note">A long shot. Here's what has to go right this week:</p>`:early?(P.week<=5?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet.</p>`:`<p class="note">No other game this week can affect ${E(nick(T))}.</p>`):''}
+    ${goal==='po'&&t.po<.01&&path&&path.found?`<p class="note">A long shot. Here's what has to go right this week:</p>`:early?(P.week<=5?`<p class="note">Early season: no game outside ${T}'s own moves their odds much yet.</p>`:`<p class="note">No other game this week is likely to change ${E(nick(T))}'s chances.</p>`):''}
     <ul class="ckl">${items.filter(i=>!i.tb).map(row).join('')}</ul>
     ${items.some(i=>i.tb)?`<div class="tbdiv"><span>Only matters in a tiebreaker</span></div><ul class="ckl tbl">${items.filter(i=>i.tb).map(it=>row({...it,sub:it.sub.split(' · ')[0],lo:null,sw:0,d:null,why:tbTxt(it.tb,T)})).join('')}</ul>`:''}
     ${small.length?`<details class="sec" data-sec="dm"><summary><span class="sx" aria-hidden="true">+</span><b>Can't affect the ${E(nick(T))}</b><small class="note">${small.length} game${small.length>1?'s':''}</small></summary><div class="sb"><p class="note" style="margin:0">${small.map(r=>E(r.g.a+' @ '+r.g.h)).join(' · ')}</p></div></details>`:''}
@@ -1127,6 +1141,21 @@ function teamView(){
      return hd('Division leaders')+dw.map(row).join('')+hd('Wild cards')+wc.map(row).join('')+hd('Outside looking in')+rest.map(row).join('')})()}</tbody></table></div></details>
   <p class="note">Odds from ${(P.nsim||0).toLocaleString()} simulated seasons using Vegas lines and the NFL's tiebreakers. "Clinched" and "Eliminated" only appear once they're mathematically certain. Updated ${E(new Date(P.updated).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}))}.</p>`;
 }
+// every way the season can go (5 or fewer games left): one row per win / loss combination of the team's games,
+// best first. IN / OUT are proven exactly (gold / gray); everything else is odds from simulations of the other games.
+const ewCell=(r,g)=>{if(r[g+'x']===1)return['lock','IN'];if(r[g+'x']===-1)return['dead','OUT'];const v=r[g]/1000;return['',v>=.995?'>99%':v<.005?'<1%':Math.round(v*100)+'%']};
+const ewRows=cb=>{const nw=r=>[...r.c].filter(x=>x==='W').length;return cb.rows.slice().sort((a,b)=>(b.pox-a.pox)||(b.po-a.po)||(b.dvx-a.dvx)||(b.dv-a.dv)||(b.s1-a.s1)||(nw(b)-nw(a)))};
+function everyWay(t,T){const cb=t.combos;if(!cb||!cb.rows||!cb.rows.length)return '';
+ const n=cb.games.length,pc=ewCell,rows=ewRows(cb);
+ const body=rows.map(r=>{const w=t.w+[...r.c].filter(x=>x==='W').length,l=t.l+[...r.c].filter(x=>x==='L').length;
+  return [...r.c].map(x=>`<div class="${x==='W'?'w':'l'}">${x}</div>`).join('')+`<div class="rec">${w}–${l}${t.tie?'–'+t.tie:''}</div>`+
+  ['po','dv','s1'].map(k=>{const[c,x]=pc(r,k);return `<div class="p ${c}">${x}</div>`}).join('')}).join('');
+ const hd=cb.games.map(g=>`<div class="h">${g.home?'vs':'at'}${badge(g.o)}</div>`).join('');
+ return `<details class="ewy"${EWOPEN?' open':''}><summary><span><b>Rest of season, game by game</b><small>Every way the last ${n===1?'game':n+' games'} can go</small></span><i aria-hidden="true">›</i></summary>
+ <p class="note">Each row is one way their last ${n===1?'game':n+' games'} can turn out, best first. <b class="gold">IN</b> means mathematically guaranteed and OUT means it can't happen. The odds use Vegas lines for every other game.</p>
+ <div class="wg" style="--n:${n}" role="table" aria-label="Every way the season can go">${hd}<div class="h">Record</div><div class="h">Play&shy;offs</div><div class="h">Div</div><div class="h">#1 seed</div>${body}</div>
+ <button class="bigshare alt" data-share="every"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share game by game</button></details>`}
+let EWOPEN=false;document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ewy'))EWOPEN=e.target.open},true);
 function condTxt(c,T){
  if(c.k==='game')return `${c.w} beats ${c.l} (week ${c.wk})`;
  const n=c.n===1?'1 more game':`${c.n} more games`;
@@ -1151,9 +1180,10 @@ function roadHead(t,T,goal){
  if(done)return {cls:'good',html:`Done. ${T} has clinched it.`};
  if(dead)return {cls:'bad',html:`${T} can no longer ${nm}.`};
  if(!r.remaining)return null;
- if(g.destiny??g.winout>=.995)return {cls:'good',html:`<b>${T} controls its own destiny.</b> Win out and it will ${nm}.`};
- if(g.need)return {cls:'',html:`<b>A sure way in: win out, and ${g.need.map(c=>E(condTxt(c,T))).join(', and ')}.</b> Less help can still work; every result below improves the odds.${g.p_need!=null?`<br><span class="note">If ${T} wins out, that help comes through about ${pctTxt(g.p_need)} of the time.</span>`:''}`};
- if(g.helps&&g.winout>0)return {cls:'',html:`<b>${T} needs help.</b> Even winning out only gets it done ${pctTxt(g.winout)} of the time. What helps most: ${g.helps.map(c=>E(condTxt(c,T))).join('; ')}.`};
+ if(g.destiny)return {cls:'good',html:`<b>${T} controls its own destiny.</b> Win out and it will ${nm}.`};
+ if(g.unsure&&!g.need)return {cls:'good',html:`<b>Win out and ${T} got in every time in our simulations.</b> The math can't guarantee it yet, because some tiebreaker combinations are still open.`};
+ if(g.need)return {cls:'',html:`<b>A sure way in: win out, and ${g.need.map(c=>E(condTxt(c,T))).join(', and ')}.</b> ${g.unsure?`Winning out alone got it done in every one of our simulations; this is the help that makes it mathematically certain.`:`Less help can still work; every result below improves the odds.`}${g.p_need!=null?`<br><span class="note">If ${T} wins out, that help comes through about ${pctTxt(g.p_need)} of the time.</span>`:''}`};
+ if(g.helps&&g.winout>0)return {cls:'',html:`<b>${T} needs help.</b> Even winning out only gets it done ${woTxt(g.winout)} of the time. What helps most: ${g.helps.map(c=>E(condTxt(c,T))).join('; ')}.`};
  return {cls:'bad',html:`Even winning out isn't enough in our simulations, but it isn't mathematically over.`}}
 // final week: every way to get there, from checking each win / tie / loss result (no simulations)
 function scenTxt(c,T){const n=nick;
@@ -1184,9 +1214,10 @@ function roadBlock(t,T,goal){
  if(done)head=`<p class="rd good">Done. ${T} has clinched it.</p>`;
  else if(dead)head=`<p class="rd bad">${T} can no longer ${nm}.</p>`;
  else if(!r.remaining)head='';
- else if(g.destiny??g.winout>=.995)head=`<p class="rd good"><b>${T} controls its own destiny.</b> Win out and it will ${nm}.</p>`;
- else if(g.need)head=`<p class="rd"><b>Win out, and ${g.need.map(c=>E(condTxt(c,T))).join(', and ')}.</b>${g.p_need!=null?`<br><span class="note">If ${T} wins out, that help comes through about ${pctTxt(g.p_need)} of the time.</span>`:''}</p>`;
- else if(g.helps&&g.winout>0)head=`<p class="rd"><b>${T} needs help.</b> Even winning out only gets it done ${pctTxt(g.winout)} of the time. What helps most: ${g.helps.map(c=>E(condTxt(c,T))).join('; ')}.</p>`;
+ else if(g.destiny)head=`<p class="rd good"><b>${T} controls its own destiny.</b> Win out and it will ${nm}.</p>`;
+ else if(g.unsure&&!g.need)head=`<p class="rd good"><b>Win out and ${T} got in every time in our simulations.</b> The math can't guarantee it yet.</p>`;
+ else if(g.need)head=`<p class="rd"><b>${g.unsure?'Mathematically certain if they':'Win out, and'} ${g.unsure?'win out and ':''}${g.need.map(c=>E(condTxt(c,T))).join(', and ')}.</b>${g.unsure?' Winning out alone got it done in every one of our simulations.':''}${g.p_need!=null?`<br><span class="note">If ${T} wins out, that help comes through about ${pctTxt(g.p_need)} of the time.</span>`:''}</p>`;
+ else if(g.helps&&g.winout>0)head=`<p class="rd"><b>${T} needs help.</b> Even winning out only gets it done ${woTxt(g.winout)} of the time. What helps most: ${g.helps.map(c=>E(condTxt(c,T))).join('; ')}.</p>`;
  else head=`<p class="rd bad">Even winning out isn't enough in our simulations, but it isn't mathematically over.</p>`;
  const tb=(r.table||[]).filter(x=>x.n>=.003);
  const firstSure=tb.slice().reverse().find(x=>x[key]>=.95);
@@ -1220,7 +1251,8 @@ const TAGS={ARI:'#BirdGang',ATL:'#RiseUp',BAL:'#RavensFlock',BUF:'#BillsMafia',C
 const nick=t=>t==='SF'?'49ers':(NICK[t]||t).replace(/^./,c=>c.toUpperCase());
 function roadLine(t,T,goal){const r=t.road||{},g=r[goal]||{},nm={po:'it\'s in',dv:'it wins the division',s1:'it gets the #1 seed'}[goal];
  const done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1;if(done)return 'Clinched.';if(!r.remaining)return '';
- if(g.destiny??g.winout>=.995)return `Controls its own destiny: win out and ${nm}.`;
+ if(g.destiny)return `Controls its own destiny: win out and ${nm}.`;
+ if(g.unsure&&!g.need)return `Winning out got it done in every simulation.`;
  if(g.need)return `A sure way in: win out, and ${g.need.map(c=>condTxt(c,T)).join(', and ')}.`;
  if(g.helps&&g.winout>0)return `Needs help even if it wins out. Biggest help: ${condTxt(g.helps[0],T)}.`;return ''}
 function shareItems(P,T,max){
@@ -1318,6 +1350,30 @@ async function drawShare(T,style,size){
   const fitT=(s,maxW,sz)=>{x.font=tf(sz);while(x.measureText(s).width>maxW&&sz>20){sz-=2;x.font=tf(sz)}return sz};
   const jersey=(s,X,Y,sz,al)=>{x.font=tf(sz);x.textAlign=al||'left';x.lineJoin='round';x.lineWidth=Math.max(6,sz*TF.k*.09);x.strokeStyle=acc===ink?'rgba(0,0,0,.35)':acc;x.strokeText(s,X,Y);x.fillStyle=ink;x.fillText(s,X,Y);x.textAlign='left'};
   x.fillStyle=c[0];x.fillRect(0,0,W,FY);
+  if(style==='every'&&t.combos){
+   // every way the season can go: banner, name + record, then the table in two columns (team colors, yellow IN cells)
+   let y=story?190:48;const bh=story?112:96;shareBanner(x,'Rest of season · game by game',64,y,bh,'#ffd60a','#111111');
+   y+=bh;const nsz=story?150:112,ns=fitT(N,W-360,nsz);y+=Math.round(nsz*TF.k*.9)+(story?44:28);jersey(N,62,y,ns);
+   jersey(`${t.w}–${t.l}${t.tie?'–'+t.tie:''}`,W-70,y,story?100:80,'right');
+   y+=story?36:24;x.fillStyle=acc;x.fillRect(0,y,W,story?14:10);x.fillStyle=ink;x.fillRect(0,y+(story?20:15),W,story?6:4);y+=story?60:42;
+   const cb=t.combos,rows=ewRows(cb),n=cb.games.length,half=Math.ceil(rows.length/2),cols=rows.length>8?2:1,per=cols===2?half:rows.length;
+   const gx=48,gap=28,cw=(W-2*gx-gap*(cols-1))/cols,units=n+1.5+3*1.25,u=cw/units,pad=3;
+   const hh=story?92:76,avail=FY-y-hh-(story?150:24),rh=Math.min(story?62:56,avail/per);
+   const fsz=Math.round(Math.min(rh*.58,u*.62)),hf=Math.round(Math.min(20,u*.34));
+   for(let ci=0;ci<cols;ci++){const X0=gx+ci*(cw+gap);let cx=X0;
+    // header: home/away + opponent abbreviation in a team-colored chip
+    cb.games.forEach(gm=>{const oc=L.TEAMC[gm.o]||['#444','#888','#fff'];txt(gm.home?'VS':'AT',cx+u/2,y+hf,F(800,hf,'a'),ink,'center');
+     rr(cx+pad,y+hf+8,u-2*pad,hh-hf-14,8);x.fillStyle=oc[0];x.fill();txt(gm.o,cx+u/2,y+hf+8+(hh-hf-14)/2+hf*.42,F(800,Math.round(hf*1.05),'a'),oc[2],'center');cx+=u});
+    [['REC',1.5],['PLAYOFFS',1.25],['DIV',1.25],['#1 SEED',1.25]].forEach(([h,w])=>{txt(h,cx+u*w/2,y+hh-8,F(800,fit(h,u*w-10,800,hf,'a'),'a'),ink,'center');cx+=u*w});
+    rows.slice(ci*per,ci*per+per).forEach((r,ri)=>{const Y=y+hh+ri*rh;let cx2=X0;
+     [...r.c].forEach(ch=>{rr(cx2+pad,Y+pad,u-2*pad,rh-2*pad,8);x.fillStyle=ch==='W'?'#2f9e57':'#d64545';x.fill();txt(ch,cx2+u/2,Y+rh/2+fsz*.36,F(800,fsz,'n'),'#fff','center');cx2+=u});
+     const w=t.w+[...r.c].filter(q=>q==='W').length,l=t.l+[...r.c].filter(q=>q==='L').length;
+     rr(cx2+pad,Y+pad,u*1.5-2*pad,rh-2*pad,8);x.fillStyle='rgba(0,0,0,.28)';x.fill();txt(`${w}–${l}${t.tie?'–'+t.tie:''}`,cx2+u*.75,Y+rh/2+fsz*.36,F(800,fsz,'n'),'#fff','center');cx2+=u*1.5;
+     ['po','dv','s1'].forEach(g=>{const[k2,v]=ewCell(r,g);if(k2==='lock'){rr(cx2+pad,Y+pad,u*1.25-2*pad,rh-2*pad,8);x.fillStyle='#ffd60a';x.fill()}
+      x.globalAlpha=k2==='dead'?.5:1;txt(v,cx2+u*.625,Y+rh/2+fsz*.36,F(800,fsz,'n'),k2==='lock'?'#111':ink,'center');x.globalAlpha=1;cx2+=u*1.25})})}
+   y+=hh+per*rh+(story?40:14);
+   if(story){const nt='IN = mathematically guaranteed · odds use Vegas lines for every other game';x.globalAlpha=.85;txt(nt,W/2,y,F(600,fit(nt,W-128,600,28,'a'),'a'),ink,'center');x.globalAlpha=1}
+   footer();return cv}
   // city watermark
   const city=(CITY[T]||'').toUpperCase();x.save();x.globalAlpha=.05;x.fillStyle=ink;x.translate(W/2,FY*.62);x.rotate(-Math.PI/14);
   x.font=tf(story?260:210);x.textAlign='center';x.fillText(city,0,0);x.fillText(city,0,story?300:240);x.restore();x.textAlign='left';
@@ -1365,12 +1421,12 @@ async function drawShare(T,style,size){
 }
 window.GC_drawShare=drawShare;
 let SHST='week',SHSZ='post',SHTB=false;try{SHTB=localStorage.getItem('gc.shtb')==='1'}catch(e){}
-function shareText(T){const P=L.D.po,g=goalsFor(P,T).cur;return `${SHST==='road'&&g?nick(T)+' '+ROADT[g].toLowerCase():nick(T)+' week '+P.week+' rooting guide'} ${TAGS[T]||''} Get your team's: ${SHARE.play||SHARE.full}`.replace(/\s+/g,' ')}
+function shareText(T){const P=L.D.po,g=goalsFor(P,T).cur;return `${SHST==='every'?'Every way the '+nick(T)+' season can go:':SHST==='road'&&g?nick(T)+' '+ROADT[g].toLowerCase():nick(T)+' week '+P.week+' rooting guide'} ${TAGS[T]||''} Get your team's: ${SHARE.play||SHARE.full}`.replace(/\s+/g,' ')}
 async function shareGuide(T,kind){if(kind)SHST=kind;
  let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
  const paint=async()=>{sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share rooting guide"><div class="shh"><b>Share ${E(nick(T))}</b><button data-shx aria-label="Close">✕</button></div>
   <div class="shimg"><p class="note">Generating…</p></div>
-  <div class="segc" role="group" aria-label="Which image"><button data-sst="week" aria-pressed="${SHST!=='road'}">This week</button><button data-sst="road" aria-pressed="${SHST==='road'}">Rest of season</button></div>
+  <div class="segc" role="group" aria-label="Which image"><button data-sst="week" aria-pressed="${SHST!=='road'}">This week</button><button data-sst="road" aria-pressed="${SHST==='road'}">Rest of season</button>${L.D.po.teams[T].combos?`<button data-sst="every" aria-pressed="${SHST==='every'}">Game by game</button>`:''}</div>
   <div class="segc" role="group" aria-label="Size" style="margin-top:8px"><button data-ssz="post" aria-pressed="${SHSZ==='post'}">Post size</button><button data-ssz="story" aria-pressed="${SHSZ==='story'}">Story size</button></div>
   ${SHST!=='road'&&shareItems(L.D.po,T,40).some(i=>i.tb)?`<div class="segc" role="group" aria-label="Tiebreaker games" style="margin-top:8px"><button data-stb="0" aria-pressed="${!SHTB}">No tiebreaker games</button><button data-stb="1" aria-pressed="${SHTB}">Add tiebreaker games</button></div>`:''}
   <button class="sharebtn" data-sgo>Share or post</button><p class="note" style="text-align:center;margin:6px 0 0">Pick X, Instagram, Facebook or a text. The image and a link are attached, and you can add your own words.</p></div>`;
@@ -1380,7 +1436,7 @@ async function shareGuide(T,kind){if(kind)SHST=kind;
   sh.querySelectorAll('[data-stb]').forEach(b=>b.onclick=()=>{SHTB=b.dataset.stb==='1';try{localStorage.setItem('gc.shtb',SHTB?'1':'0')}catch(e){};paint()});
   const cv=await drawShare(T,SHST,SHSZ);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const u=URL.createObjectURL(blob);
   sh.querySelector('.shimg').innerHTML=`<img src="${u}" alt="${E(nick(T)+' rooting guide image')}">`;
-  sh.querySelector('[data-sgo]').onclick=async()=>{const file=new File([blob],`${T}-${SHST==='road'?'road':'week-'+L.D.po.week}-rooting-guide.png`,{type:'image/png'}),text=shareText(T);
+  sh.querySelector('[data-sgo]').onclick=async()=>{const file=new File([blob],`${T}-${SHST==='every'?'game-by-game':SHST==='road'?'road':'week-'+L.D.po.week}-rooting-guide.png`,{type:'image/png'}),text=shareText(T);
    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
    const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
    try{await navigator.clipboard.writeText(text)}catch(e){}
