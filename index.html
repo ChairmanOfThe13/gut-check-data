@@ -466,10 +466,14 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ring b{width:40px;height:40px;border-radius:50%;background:#0d2a17;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px "Archivo Narrow",sans-serif}
 .spon{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 2px 6px;padding:13px;border:1.5px dashed rgba(255,214,10,.45);border-radius:16px;background:rgba(255,255,255,.03)}
 .spon .pby,#splash .pby{font-size:13px;color:#a9b8ad;letter-spacing:.4px}.spon .pby,.spon b{white-space:nowrap}.spon b{font-weight:800;font-size:14px;letter-spacing:1.8px;text-transform:uppercase;color:#fff}.spon img{height:34px;border-radius:5px}
-#splash{position:fixed;inset:0;z-index:999;background:#0b120d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
-#splash.out{opacity:0;pointer-events:none}#splash .ic{width:150px;height:150px;border-radius:34px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#splash .wm{font:700 54px "Archivo Narrow","Arial Narrow",Arial,sans-serif;margin-top:20px}#splash .wm span{color:#ffd60a}
-#splash .pby{margin-top:70px;font-size:13px;letter-spacing:2px;text-transform:uppercase}#splash .sm{margin-top:14px;display:flex;flex-direction:column;align-items:center}#splash .sm b{font-weight:800;font-size:22px;letter-spacing:3px;text-transform:uppercase}#splash .sm img{width:200px;border-radius:14px}#splash .sm img+b{display:none}
+#splash{position:fixed;inset:0;z-index:999;background:#0b120d;color:#fff;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+/* the icon sits dead center like Android's own launch screen, so the two read as one; the rest fades in below it */
+#splash .ic{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:28px}
+#splash .rest{position:absolute;left:0;right:0;top:calc(50% + 84px);display:flex;flex-direction:column;align-items:center;animation:spIn .45s .1s both}
+@keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash .wm{font:700 44px "Archivo Narrow","Arial Narrow",Arial,sans-serif}#splash .wm span{color:#ffd60a}
+#splash .pby{margin-top:clamp(18px,5vh,44px);font-size:13px;letter-spacing:2px;text-transform:uppercase}#splash .sm{margin-top:12px;display:flex;flex-direction:column;align-items:center}#splash .sm b{font-weight:800;font-size:22px;letter-spacing:3px;text-transform:uppercase}#splash .sm img{width:160px;border-radius:12px}#splash .sm img+b{display:none}
 .tile.st{grid-column:1/-1;min-height:78px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.tile.st:before{display:none}
 .tile .tgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 30px/1 Archivo,sans-serif;opacity:.6}
 .tile:active{transform:scale(.98)}
@@ -610,16 +614,18 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile .tbadge{position:absolute;top:14px;left:14px}.tile .badge.qb{background:transparent;color:#ffd60a;border:3px dashed #ffd60a;box-shadow:none;font-size:26px}
 .tile.tmx{container-type:inline-size;padding-top:80px}.tile.tmx .tl{font-size:min(clamp(30px,10vw,42px),calc(100cqw/(var(--tn)*.6)))}.tile .tbadge .badge{width:52px;height:52px;font-size:18px}
 </style></head><body>
+<div id="splash" aria-hidden="true"><img class="ic" src="icon-512.png" alt=""><div class="rest"><div class="wm">Gut <span>Check</span></div><div class="pby">presented by</div><div class="sm"></div></div></div>
+<script>try{if(sessionStorage.getItem('gc.splash'))document.getElementById('splash').remove()}catch(e){}</script>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='f297a12cb1';
+<script>window.GC_BUILD='69054ae18b';
 (function(){try{if(GC_BUILD.indexOf('__')===0)return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return; const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
   location.replace(location.pathname+'?v='+j.v);}).catch(()=>{});}catch(e){}})();</script>
-<script src="core.js?v=f297a12cb1"></script>
+<script src="core.js?v=69054ae18b"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1620,10 +1626,9 @@ const PALS=[['stadium','Stadium','#15171c','#2c323d','#ffd60a'],['concrete','Con
 const setPal=v=>{if(!PALS.some(p=>p[0]===v))v='stadium';document.documentElement.dataset.pal=v;const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{localStorage.setItem('gc.pal',v)}catch(e){}};
 try{setPal(localStorage.getItem('gc.pal')||'stadium')}catch(e){setPal('stadium')}
 try{const m=localStorage.getItem('gc.minE');if(m!=null)minE=+m||0}catch(e){}
-const spT0=Date.now(),spEl=(()=>{if(!SPONSOR)return null;try{if(sessionStorage.getItem('gc.splash'))return null;sessionStorage.setItem('gc.splash','1')}catch(e){}
- const d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
- d.innerHTML=`<img class="ic" src="icon-512.png" alt=""><div class="wm">Gut <span>Check</span></div><div class="pby">presented by</div><div class="sm">${spMark()}</div>`;
- document.body.appendChild(d);d.onclick=()=>spOff();return d})();
+const spT0=Date.now(),spEl=(()=>{const d=document.getElementById('splash');if(!d)return null;
+ if(!SPONSOR){d.remove();return null}try{sessionStorage.setItem('gc.splash','1')}catch(e){}
+ d.querySelector('.sm').innerHTML=spMark();d.onclick=()=>spOff();return d})();
 function spOff(){if(!spEl||spEl.classList.contains('out'))return;spEl.classList.add('out');setTimeout(()=>spEl.remove(),450)}
 L.load('data.json').then(()=>L.store.init(()=>{L.store._ready=true;render();if(spEl)setTimeout(spOff,Math.max(0,2000-(Date.now()-spT0)))})).catch(e=>{spOff();$('#main').innerHTML='<p class="note">Could not load data.</p>';console.error(e)});
 }</script></body></html>
