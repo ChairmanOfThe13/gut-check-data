@@ -490,6 +490,17 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile .tgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 30px/1 Archivo,sans-serif;opacity:.6}
 .tile:active{transform:scale(.98)}
 
+/* What they need (2026-12-09) */
+.needsbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;margin:4px 0 12px;padding:10px 14px;min-height:58px;border:2px solid var(--yel);border-radius:14px;background:linear-gradient(#18210f,#121a10)}
+.needsbtn b{display:block;font:800 18px "Archivo Narrow",sans-serif;color:var(--yel);letter-spacing:.3px}.needsbtn small{display:block;color:var(--mute);font-size:13px;font-weight:500}.needsbtn i{font-style:normal;font-size:28px;color:var(--yel)}
+.ndt{font:700 34px "Archivo Narrow",sans-serif;margin:6px 0 0}.ndt span{color:var(--yel)}
+.nds{font:800 13px Archivo,sans-serif;letter-spacing:1.6px;color:var(--yel);text-transform:uppercase;margin:20px 0 6px;display:flex;align-items:center;gap:8px}.nds:after{content:"";flex:1;height:1px;background:var(--rule)}
+.ndc{font:800 12px Archivo,sans-serif;letter-spacing:1px;color:var(--mute);margin:8px 0 4px}
+.nd{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border-radius:12px;padding:10px 12px;margin-bottom:8px;border:1.5px solid var(--yel)}
+.nd .badge{flex:none}.ndh b{font-size:16px}.ndg{margin:8px 0 2px;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,216,74,.6)}
+.ndw{margin:0;padding-left:22px}.ndw li{margin:3px 0}.ndw .or{color:var(--yel);font-size:13px}
+.ndchips{display:flex;flex-wrap:wrap;gap:6px}.ndchip{display:flex;align-items:center;gap:6px;min-height:36px;border-radius:20px;padding:3px 12px 3px 4px;font-size:14px}.ndchip .badge{width:26px;height:26px;font-size:9px;border-radius:50%}
+.ndrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:0;border-radius:10px;padding:9px 11px;margin-bottom:6px;font-weight:500;line-height:1.35}.ndrow .badge{flex:none}
 /* Playoff Predictor tile (option C, 2026-12-08): full width, current conference seeds across the top */
 .tile .ts{font:700 clamp(18px,5.4vw,22px)/1.1 "Archivo Narrow",sans-serif;color:#fff;opacity:.92;margin-top:-2px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .tile.wide{grid-column:1/-1}.tile.rc.wide{min-height:150px}.tile.pp{min-height:244px}
@@ -631,13 +642,13 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='5396a85057';
+<script>window.GC_BUILD='46cb2bf8c3';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead, and the opening screen waits so it only shows once (on the fresh copy)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=5396a85057"></script>
+<script src="core.js?v=46cb2bf8c3"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1114,12 +1125,49 @@ function guideRows(P,T,goal){
   const tb=!mine&&g['tb_'+(goal||'po')]?g['tb_'+(goal||'po')][T]||null:null;
   return {g,ph,pa,mine,rel,root,over,dep,tb,hi:rh?ph:pa,lo:rh?pa:ph,sw:Math.abs(ph-pa)}})
   .sort((a,b)=>(b.mine-a.mine)||(b.rel-a.rel)||(b.sw-a.sw))}
+let NEEDS=false;
+const GOALTXT={dv:t=>`clinch the ${t.div}`,po:()=>'clinch a playoff spot',s1:()=>'clinch the #1 seed and the bye'};
+// one result in plain English, NFL style ("Bengals lose or tie"). The subject is the team itself, else the
+// team in its conference (the stronger one if both are)
+function wayPart(T,c){const P=L.D.po,tc=P.teams[T].conf,td=P.teams[T].div,inC=x=>P.teams[x]&&P.teams[x].conf===tc,inD=x=>P.teams[x]&&P.teams[x].div===td,rec=x=>P.teams[x]?P.teams[x].w+P.teams[x].tie/2:0;
+ let sub=c.h===T||c.a===T?T:inD(c.h)!==inD(c.a)?(inD(c.h)?c.h:c.a):inC(c.h)&&!inC(c.a)?c.h:inC(c.a)&&!inC(c.h)?c.a:rec(c.a)>rec(c.h)?c.a:c.h;
+ const res=new Set([...c.r].map(ch=>ch==='t'?'tie':(ch==='h')===(sub===c.h)?'win':'lose'));
+ const w=res.size===3?'any result':res.has('win')&&res.has('tie')?'win or tie':res.has('lose')&&res.has('tie')?'lose or tie':res.has('win')&&res.has('lose')?'win or lose (no tie)':[...res][0];
+ return `${nick(sub)} ${w}`}
+function needsData(){const P=L.D.po,out={AFC:[],NFC:[]},by={};
+ (P.needs||[]).filter(n=>!n.partial&&P.teams[n.t]&&n.ways&&n.ways.length).forEach(n=>{(by[n.t]=by[n.t]||[]).push(n)});
+ Object.entries(by).forEach(([T,ns])=>{ns.sort((a,b)=>'s1dvpo'.indexOf(a.g)-'s1dvpo'.indexOf(b.g));
+  const g=(P.games||[]).find(x=>x.h===T||x.a===T);out[P.teams[T].conf].push({T,ns,g})});
+ const alive=T=>{const t=P.teams[T];return !t.cpo&&!t.epo};
+ const winout=TORD.filter(T=>alive(T)&&(((P.teams[T].road||{}).po)||{}).destiny);
+ const help=TORD.filter(T=>{const r=((P.teams[T].road||{}).po)||{};return alive(T)&&!r.destiny&&r.need&&r.need.length}).sort((a,b)=>P.teams[b].po-P.teams[a].po);
+ ['AFC','NFC'].forEach(c=>out[c].sort((a,b)=>P.teams[b.T].w-P.teams[a.T].w));
+ return {clinch:out,winout,help}}
+function needsBtn(){const P=L.D.po;if(!P)return '';const D=needsData(),n=D.clinch.AFC.length+D.clinch.NFC.length;
+ return `<button class="needsbtn" data-needs><span><b>What every team needs</b><small>Week ${P.week} · ${n?`${n} team${n>1?'s':''} can clinch this week`:'win-out and clinch scenarios'}</small></span><i aria-hidden="true">›</i></button>`}
+function recTxt(t){return `${t.w}–${t.l}${t.tie?'–'+t.tie:''}`}
+function needsView(){const P=L.D.po,D=needsData(),any=D.clinch.AFC.length+D.clinch.NFC.length;
+ const team=({T,ns,g})=>{const t=P.teams[T],o=g?(g.h===T?g.a:g.h):null;
+  return `<div class="nd">${badge(T,1)}<div><div class="ndh"><b>${E(nick(T))} (${recTxt(t)})</b>${o?` <span class="note">${g.h===T?'vs':'at'} ${E(nick(o))} (${recTxt(P.teams[o])}) · ${E(shortWhen(g))}</span>`:''}</div>
+  ${ns.map(n=>`<p class="ndg">${n.partial?`Sure ways the ${E(nick(T))} ${GOALTXT[n.g](t)} (there may be others):`:`The ${E(nick(T))} ${GOALTXT[n.g](t)} with:`}</p><ol class="ndw">${n.ways.map((w,i)=>`<li>${w.length?w.map(c=>E(wayPart(T,c))).join(' + '):'any result'}${i<n.ways.length-1?' <b class="or">OR</b>':''}</li>`).join('')}</ol>${n.more?'<p class="note">…and more ways.</p>':''}`).join('')}</div></div>`};
+ return `<div class="peek"><button data-nback>‹ Back</button></div>
+  <h2 class="ndt">What they <span>need</span></h2><p class="note" style="margin:0 0 8px">Week ${P.week} · only what the NFL tiebreaker rules guarantee, ties included</p>
+  <button class="bigshare" data-nshare><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share</button>
+  <h3 class="nds">Can clinch this week</h3>
+  ${any?['AFC','NFC'].filter(c=>D.clinch[c].length).map(c=>`<p class="ndc">${c}</p>${D.clinch[c].map(team).join('')}`).join(''):`<p class="note">No team can clinch anything this week.</p>`}
+  ${D.winout.length?`<h3 class="nds">Win out and they're in</h3>${['AFC','NFC'].map(c=>{const ts=D.winout.filter(T=>P.teams[T].conf===c);return ts.length?`<p class="ndc">${c}</p><div class="ndchips">${ts.map(T=>`<button class="ndchip" data-myt2="${T}">${badge(T,1)}${E(nick(T))}</button>`).join('')}</div>`:''}).join('')}`:''}
+  ${D.help.length?`<h3 class="nds">Win out + need help</h3>${D.help.map(T=>`<button class="ndrow" data-myt2="${T}">${badge(T,1)}<span><b>${E(nick(T))}</b> win out, and ${E(P.teams[T].road.po.need.map(c=>condTxt(c,T)).join(', and '))}.</span></button>`).join('')}`:''}
+  <p class="note" style="margin-top:14px">"Win out" lists are guaranteed ways in. Other paths can still work; each team's screen has the odds.</p>`}
+function bindNeeds(){const b=$('[data-nback]');if(b)b.onclick=()=>{NEEDS=false;render();scrollTo(0,0)};
+ document.querySelectorAll('[data-myt2]').forEach(x=>x.onclick=()=>{NEEDS=false;if(MYT){PEEK=x.dataset.myt2}else{MYT=x.dataset.myt2;try{localStorage.setItem('gc.team',MYT)}catch(e){}}render();scrollTo(0,0)});
+ const s=$('[data-nshare]');if(s)s.onclick=()=>shareNeeds()}
 function teamView(){
  const P=L.D.po;
+ if(NEEDS&&P)return needsView();
  if(!P)return `<p class="note">Playoff odds aren't available yet. They're added with the next data update.</p>`;
  if(!MYT||!P.teams[MYT]){
   const byDiv={};TORD.forEach(t=>{const d=P.teams[t].div;(byDiv[d]=byDiv[d]||[]).push(t)});
-  return `<p class="note" style="margin-top:4px">Pick a team to see its playoff odds, what it needs, who to root for this week, and when it clinches or is out. You can check any other team from there.</p>
+  return `${needsBtn()}<p class="note" style="margin-top:4px">Pick a team to see its playoff odds, what it needs, who to root for this week, and when it clinches or is out. You can check any other team from there.</p>
   ${Object.entries(byDiv).map(([d,ts])=>`<h3 class="ph">${E(d)}</h3><div class="tpick">${ts.map(t=>{const c=L.TEAMC[t]||['#444','#888','#fff'];return `<button data-myt="${t}" style="background:${c[0]};color:${c[2]};border-color:${c[1]}">${t}</button>`}).join('')}</div>`).join('')}`;
  }
  const T=CUR=(PEEK&&P.teams[PEEK]&&PEEK!==MYT)?PEEK:MYT,t=P.teams[T],c=L.TEAMC[T]||['#444','#888','#fff'],[sk,st]=teamStatus(t);
@@ -1133,7 +1181,7 @@ function teamView(){
  const conf=TORD.filter(x=>P.teams[x].conf===t.conf).sort((a,b)=>(P.teams[a].seed_now||99)-(P.teams[b].seed_now||99)||P.teams[b].po-P.teams[a].po);
  const path=t.path&&sk!=='hunt'||t.path&&t.po<.1?t.path:null;
  const sd=t.seeds||[];
- return `${T!==MYT?`<div class="peek"><button data-back>‹ Back to the ${E(nick(MYT))}</button><button data-mine>Make the ${E(nick(T))} my team</button></div>`:''}${(()=>{const acc=contrastOn(c[0],c[1])?c[1]:c[2],fam=TFONTS[TSTYLE[T]||'modern'];return `<div class="hero" style="--tc1:${c[0]};--tc2:${acc};--tct:${c[2]};--tf:'${fam[0]}';--tk:${fam[2]}">
+ return `${needsBtn()}${T!==MYT?`<div class="peek"><button data-back>‹ Back to the ${E(nick(MYT))}</button><button data-mine>Make the ${E(nick(T))} my team</button></div>`:''}${(()=>{const acc=contrastOn(c[0],c[1])?c[1]:c[2],fam=TFONTS[TSTYLE[T]||'modern'];return `<div class="hero" style="--tc1:${c[0]};--tc2:${acc};--tct:${c[2]};--tf:'${fam[0]}';--tk:${fam[2]}">
    <div class="hcity">${E((CITY[T]||'').toUpperCase())} · ${E(t.div.toUpperCase())}</div>
    <div class="hrow"><b class="hname">${E(nick(T).toUpperCase())}</b><b class="hrec">${rec}</b></div>
    <div class="hsub">${ordinal(t.drank_now)} in the ${E(t.div.split(' ')[1])} · if the season ended today: <b>${now}</b></div>
@@ -1251,6 +1299,8 @@ function roadBlock(t,T,goal){
   ${tb.length>1&&!done&&!dead?`<table class="ls rtb"><thead><tr><th>Final record</th><th class="n">How likely</th><th class="n">Then ${E(GOALS[goal][0].toLowerCase())}</th></tr></thead><tbody>${tb.map(x=>`<tr><td>${x.w}–${x.l}${t.tie?'–'+t.tie:''}</td><td class="n">${pctTxt(x.n)}</td><td class="n"><span class="rbar"><i style="width:${Math.round(x[key]*100)}%"></i></span><span class="rpc">${pctTxt(x[key])}</span></td></tr>`).join('')}</tbody></table>`:''}`}
 function shortWhen(g){if(!g.d)return '';const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
 function bindTeam(){
+ if(NEEDS){bindNeeds();return}
+ document.querySelectorAll('[data-needs]').forEach(b=>b.onclick=()=>{NEEDS=true;render();scrollTo(0,0)});
  document.querySelectorAll('[data-myt]').forEach(b=>b.onclick=()=>{MYT=b.dataset.myt;PEEK=null;try{localStorage.setItem('gc.team',MYT)}catch(e){};render();scrollTo(0,0)});
  const ch=document.querySelector('[data-chg]');if(ch)ch.onclick=()=>{MYT=null;PEEK=null;render();scrollTo(0,0)};
  document.querySelectorAll('[data-peek]').forEach(b=>b.onclick=()=>{PEEK=b.dataset.peek;render();scrollTo(0,0)});
@@ -1445,6 +1495,61 @@ async function drawShare(T,style,size){
  return cv;
 }
 window.GC_drawShare=drawShare;
+
+// "What they need" share image: Gut Check colors, NFL-style clinching scenarios, then win-out lists
+async function drawNeeds(size){const P=L.D.po,D=needsData(),W=1080,story=size==='story',H=story?1920:1350;
+ try{await document.fonts.ready}catch(e){}
+ let icon=null;try{icon=new Image();icon.src='icon-192.png';await icon.decode()}catch(e){icon=null}
+ const spl=await spLogo(),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const F=(w,s,f)=>`${w} ${s}px ${f==='n'?'"Archivo Narrow","Arial Narrow"':'Archivo,Arial'},sans-serif`;
+ const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)};
+ const txt=(s,X,Y,font,col,al)=>{x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left'};
+ const footH=story?300:150,FY=H-footH,fmid=story?FY+84:FY+footH/2,Y0=(story?190:48)+(story?112:100)+(story?50:30),M=64,CW=W-2*M;
+ const gr=x.createLinearGradient(0,0,0,FY);gr.addColorStop(0,'#0f3d1c');gr.addColorStop(1,'#07210f');x.fillStyle=gr;x.fillRect(0,0,W,FY);
+ // blocks: each knows its height at scale k and how to draw itself
+ const wrap=(s,font,maxW)=>{x.font=font;const out=[];let ln='';for(const w of s.split(' ')){const t=ln?ln+' '+w:w;if(x.measureText(t).width>maxW&&ln){out.push(ln);ln=w}else ln=t}if(ln)out.push(ln);return out};
+ const B=[];const sec=s=>B.push({h:k=>70*k,d:(y,k)=>{txt(s.toUpperCase(),M,y+40*k,F(800,Math.round(28*k),'a'),'#ffd60a');x.fillStyle='rgba(255,214,10,.35)';x.font=F(800,Math.round(28*k),'a');const tw=x.measureText(s.toUpperCase()).width+18;x.fillRect(M+tw,y+30*k,CW-tw,3)}});
+ const any=D.clinch.AFC.length+D.clinch.NFC.length;
+ if(any){sec('Can clinch this week');
+  ['AFC','NFC'].forEach(c=>D.clinch[c].forEach(({T,ns,g})=>{const t=P.teams[T],o=g?(g.h===T?g.a:g.h):null,tc=L.TEAMC[T]||['#444','#888','#fff'];
+   const head=`${nick(T)} (${recTxt(t)})`,sub=o?`${g.h===T?'vs':'at'} ${nick(o)} · ${shortWhen(g)}`:'';
+   const lines=k=>{const out=[];ns.forEach(n=>{out.push({t:n.partial?`Sure ways to ${GOALTXT[n.g](t)} (maybe more):`:`${GOALTXT[n.g](t).replace(/^./,ch=>ch.toUpperCase())} with:`,g:1});n.ways.forEach((w,i)=>wrap(`${i+1}. ${w.length?w.map(c=>wayPart(T,c)).join(' + '):'any result'}${i<n.ways.length-1?'  OR':''}`,F(600,Math.round(32*k),'a'),CW-120).forEach((l,j)=>out.push({t:l,ind:j>0})))});return out};
+   B.push({h:k=>(70+lines(k).length*44+20)*k,d:(y,k)=>{const ls=lines(k),h=(70+ls.length*44+20)*k;rr(M,y,CW,h-12*k,18);x.fillStyle='rgba(255,255,255,.07)';x.fill();x.lineWidth=3;x.strokeStyle='#ffd60a';x.stroke();
+    rr(M+18,y+16*k,54*k,54*k,12);x.fillStyle=tc[0];x.fill();x.lineWidth=3;x.strokeStyle=tc[1];x.stroke();txt(T,M+18+27*k,y+52*k,F(800,Math.round(19*k),'a'),tc[2],'center');
+    txt(head,M+34+54*k,y+50*k,F(800,Math.round(40*k),'n'),'#fff');x.font=F(800,Math.round(40*k),'n');const hw=x.measureText(head).width;txt(sub,M+34+54*k+hw+16,y+50*k,F(500,Math.round(26*k),'a'),'#c9d6cc');
+    let yy=y+(70+30)*k;ls.forEach(l=>{txt(l.t,M+(l.g?30:50)+(l.ind?34:0),yy,F(l.g?800:600,Math.round((l.g?30:32)*k),'a'),l.g?'#ffd60a':'#fff');yy+=44*k})}})}))}
+ if(D.winout.length){sec("Win out and they're in");['AFC','NFC'].forEach(c=>{const ts=D.winout.filter(T=>P.teams[T].conf===c);if(!ts.length)return;
+  const s=ts.map(nick).join(', ');B.push({h:k=>wrap(c+'  '+s,F(600,Math.round(32*k),'a'),CW).length*44*k+10*k,d:(y,k)=>{wrap(c+'  '+s,F(600,Math.round(32*k),'a'),CW).forEach((l,i)=>{if(i===0){txt(c,M,y+34*k,F(800,Math.round(32*k),'a'),'#ffd60a');x.font=F(800,Math.round(32*k),'a');const cw=x.measureText(c+'  ').width;txt(l.slice(c.length+2),M+cw,y+34*k,F(600,Math.round(32*k),'a'),'#fff')}else txt(l,M,y+34*k+i*44*k,F(600,Math.round(32*k),'a'),'#fff')})}})})}
+ const helpRows=D.help.map(T=>({T,s:`win out + ${P.teams[T].road.po.need.map(c=>condTxt(c,T)).join(' + ')}`}));
+ const H0=k=>B.reduce((z,b)=>z+b.h(k),0),avail=FY-Y0-20;
+ let k=1;while(H0(k)>avail*.72&&k>.56)k-=.02;
+ if(helpRows.length){sec('Win out + need help');let left=avail-H0(k);const rows=[];
+  for(const r of helpRows){const n=wrap(`${nick(r.T)}: ${r.s}`,F(600,Math.round(30*k),'a'),CW-80).length,h=(n*40+22)*k;if(h>left)break;left-=h;rows.push({...r,n,h})}
+  rows.forEach(r=>B.push({h:()=>r.h,d:(y,k2)=>{const tc=L.TEAMC[r.T]||['#444','#888','#fff'];rr(M,y+4*k,44*k,44*k,10);x.fillStyle=tc[0];x.fill();x.lineWidth=2;x.strokeStyle=tc[1];x.stroke();txt(r.T,M+22*k,y+33*k,F(800,Math.round(15*k),'a'),tc[2],'center');
+   wrap(`${nick(r.T)}: ${r.s}`,F(600,Math.round(30*k),'a'),CW-80).forEach((l,i)=>{if(i===0){const nm=nick(r.T)+':';txt(nm,M+62*k,y+36*k,F(800,Math.round(30*k),'a'),'#fff');x.font=F(800,Math.round(30*k),'a');txt(l.slice(nm.length),M+62*k+x.measureText(nm).width,y+36*k,F(600,Math.round(30*k),'a'),'#e6ede8')}else txt(l,M+62*k,y+36*k+i*40*k,F(600,Math.round(30*k),'a'),'#e6ede8')})}}))
+  if(rows.length<helpRows.length)B.push({h:()=>44*k,d:(y)=>txt(`+ ${helpRows.slice(rows.length).map(r=>nick(r.T)).join(', ')}`,M,y+30*k,F(500,Math.round(26*k),'a'),'#c9d6cc')})}
+ shareBanner(x,`Week ${P.week} · What they need`,64,story?190:48,story?112:100,'#ffd60a','#111111');
+ let y=Y0,cut=false;B.forEach(b=>{if(cut)return;if(y+b.h(k)>FY-56){cut=true;return}b.d(y,k);y+=b.h(k)});
+ if(cut)txt('More teams and ways in the Gut Check app',M,Math.min(y+36,FY-20),F(700,Math.round(28*Math.max(k,.8)),'a'),'#ffd60a');
+ shareFooter(x,{W,FY,footH,fmid,story,icon,F,txt,rr,logo:spl,tag:'Every line guaranteed by NFL tiebreakers'});
+ return cv}
+let NSZ='post';
+async function shareNeeds(){let sh=document.getElementById('shs');if(!sh){sh=document.createElement('div');sh.id='shs';sh.className='shs';document.body.appendChild(sh)}
+ const P=L.D.po,paint=async()=>{sh.innerHTML=`<div class="shp" role="dialog" aria-modal="true" aria-label="Share what they need"><div class="shh"><b>Share what they need</b><button data-shx aria-label="Close">✕</button></div>
+  <div class="shimg"><p class="note">Generating…</p></div>
+  <div class="segc" role="group" aria-label="Size" style="margin-top:8px"><button data-ssz="post" aria-pressed="${NSZ==='post'}">Post size</button><button data-ssz="story" aria-pressed="${NSZ==='story'}">Story size</button></div>
+  <button class="sharebtn shr" data-sgo><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share or post</button></div>`;
+  sh.querySelector('[data-shx]').onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
+  sh.querySelectorAll('[data-ssz]').forEach(b=>b.onclick=()=>{NSZ=b.dataset.ssz;paint()});
+  const cv=await drawNeeds(NSZ),blob=await new Promise(r=>cv.toBlob(r,'image/png')),u=URL.createObjectURL(blob);
+  sh.querySelector('.shimg').innerHTML=`<img src="${u}" alt="What every team needs, week ${P.week}">`;
+  sh.querySelector('[data-sgo]').onclick=async()=>{const file=new File([blob],`week-${P.week}-what-they-need.png`,{type:'image/png'}),text=`Week ${P.week}: what every NFL team needs to clinch. Check your team: ${SHARE.play||SHARE.full}`;
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+   const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+   try{await navigator.clipboard.writeText(text)}catch(e){}
+   toast('Image saved, and the post text is copied. Paste it with the image.')}};
+ await paint()}
+window.GC_drawNeeds=drawNeeds;
 let SHST='week',SHSZ='post',SHTB=false;try{SHTB=localStorage.getItem('gc.shtb')==='1'}catch(e){}
 function shareText(T){const P=L.D.po,g=goalsFor(P,T).cur;return `${SHST==='every'?'Every way the '+nick(T)+' season can go:':SHST==='road'&&g?nick(T)+' '+ROADT[g].toLowerCase():nick(T)+' week '+P.week+' rooting guide'} ${TAGS[T]||''} Get your team's: ${SHARE.play||SHARE.full}`.replace(/\s+/g,' ')}
 async function shareGuide(T,kind){if(kind)SHST=kind;
