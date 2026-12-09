@@ -620,18 +620,18 @@ header .hr{display:flex;align-items:center;gap:10px}
 .tile.tmx{container-type:inline-size;padding-top:80px}.tile.tmx .tl{font-size:min(clamp(30px,10vw,42px),calc(100cqw/(var(--tn)*.6)))}.tile .tbadge .badge{width:52px;height:52px;font-size:18px}
 </style></head><body>
 <div id="splash" aria-hidden="true"><img class="ic" src="icon-512.png" alt=""><div class="rest"><div class="wm">Gut <span>Check</span></div><div class="pby">presented by</div><div class="sm"></div></div></div>
-<script>try{if(sessionStorage.getItem('gc.splash'))document.getElementById('splash').remove()}catch(e){}</script>
+<script>/* every launch shows it; Android can bring back an old session on a cold start, so no per-session flag. Only skip a reload within 20s of it showing */try{if(Date.now()-(+localStorage.getItem('gc.splashAt')||0)<20000)document.getElementById('splash').remove()}catch(e){}</script>
 <header><div class="hr"><h1>Gut <span>Check</span></h1></div>
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='a72f57921d';
+<script>window.GC_BUILD='75da30d59f';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead, and the opening screen waits so it only shows once (on the fresh copy)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=a72f57921d"></script>
+<script src="core.js?v=75da30d59f"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1635,7 +1635,7 @@ try{const m=localStorage.getItem('gc.minE');if(m!=null)minE=+m||0}catch(e){}
 let spT0=Date.now();const spEl=(()=>{const d=document.getElementById('splash');if(!d)return null;
  if(!SPONSOR){d.remove();return null}
  d.querySelector('.sm').innerHTML=spMark();d.onclick=()=>spOff();
- const ims=[...d.querySelectorAll('img')],go=()=>{if(window.GC_RELOADING||d.classList.contains('ready'))return;d.classList.add('ready');spT0=Date.now();try{sessionStorage.setItem('gc.splash','1')}catch(e){}};
+ const ims=[...d.querySelectorAll('img')],go=()=>{if(window.GC_RELOADING||d.classList.contains('ready'))return;d.classList.add('ready');spT0=Date.now();try{localStorage.setItem('gc.splashAt',String(Date.now()))}catch(e){}};
  Promise.all([window.GC_VCHK,...ims.map(i=>i.decode().catch(()=>{}))]).then(go);setTimeout(go,3000);return d})();
 function spOff(){if(!spEl||spEl.classList.contains('out'))return;spEl.classList.add('out');setTimeout(()=>spEl.remove(),450)}
 L.load('data.json').then(()=>L.store.init(()=>{L.store._ready=true;render();if(spEl)(function w(){if(!spEl.classList.contains('ready'))return setTimeout(w,100);setTimeout(spOff,Math.max(0,3500-(Date.now()-spT0)))})()})).catch(e=>{spOff();$('#main').innerHTML='<p class="note">Could not load data.</p>';console.error(e)});
