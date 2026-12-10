@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" data-pal="stadium"><head><meta charset="utf-8">
+<script>/* Moved from chairmanofthe13.github.io/gut-check-data: that old address forwards here with its saved picks and settings in #gcimport=. Phones keep saved data per address, so this carries it over once. If this address already has picks, only fill in what is missing (never overwrite). */
+(function(){try{var m=location.hash.match(/[#&]gcimport=([^&]*)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);
+var d=JSON.parse(decodeURIComponent(m[1])),fresh=!localStorage.getItem('linelab.v1'),n=0;
+for(var k in d){if(typeof d[k]!=='string'||k==='gc.splashAt'||k.indexOf('gc.reload.')===0)continue;if(fresh||localStorage.getItem(k)==null){localStorage.setItem(k,d[k]);n++}}
+localStorage.setItem('gc.movedNote','1')}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111614">
 <link rel="preload" as="image" href="icon-512.png"><link rel="preload" as="image" href="sponsor-logo.png"><!-- keep in step with SPONSOR.logo -->
@@ -15,6 +20,7 @@
    LAYOUT: top tab strip, sticky live readout, compact tables that scroll sideways only when they must. */
 :root{color-scheme:dark;--bg:#090d0b;--bg2:#1e2924;--btn:#2d3b34;--ink:#f1f3ee;--mute:#a3b0a8;--rule:rgba(241,243,238,.14);--edge:rgba(241,243,238,.38);--yel:#ffd84a;--win:#7ee2a2;--loss:#ff9b8f}
 *{box-sizing:border-box;min-width:0}
+.moved{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;background:#0f5222;border:2px solid #ffd60a;border-radius:14px;padding:12px 40px 12px 14px;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.35}.moved b{display:block;color:#ffd60a;margin-bottom:3px}.moved button{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 .num,h1,h2{font-family:"Archivo Narrow","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 header{padding:calc(12px + env(safe-area-inset-top)) 14px 0;max-width:1100px;margin:0 auto}
@@ -642,17 +648,18 @@ header .hr{display:flex;align-items:center;gap:10px}
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='46cb2bf8c3';
+<script>window.GC_BUILD='6e9ec21729';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead, and the opening screen waits so it only shows once (on the fresh copy)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=46cb2bf8c3"></script>
+<script src="core.js?v=6e9ec21729"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+try{if(localStorage.getItem('gc.movedNote')){localStorage.removeItem('gc.movedNote');const mv=document.createElement('div');mv.className='moved';mv.setAttribute('role','status');mv.innerHTML='<b>Gut Check has a new home: gutcheckapp.github.io</b><span>Your picks came with you. If you installed the app, install it again from here (browser menu → Install app or Add to Home screen) and remove the old one.</span><button aria-label="Close">✕</button>';mv.querySelector('button').onclick=()=>mv.remove();document.body.appendChild(mv)}}catch(e){}
 document.querySelector('header h1').style.cursor='pointer';document.querySelector('header h1').onclick=()=>{view='home';render();scrollTo(0,0)};
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='gut'&&view==='gut'&&VIEW==='one'){VIEW='list';render();scrollTo(0,0);return}view=b.dataset.v;render()}});
 
@@ -1101,7 +1108,7 @@ function bindSettings(){
 // share strips use the name in text unless shareLogo:true (only for a wide logo on a transparent background).
 // Placeholder sponsor for now: Brian's own channel.
 const SPONSOR={name:'Follow The Evidence',logo:'sponsor-logo.png'};
-const SHARE={url:'chairmanofthe13.github.io/gut-check-data',full:'https://chairmanofthe13.github.io/gut-check-data/',play:''}; // play: Google Play link once listed
+const SHARE={url:'gutcheckapp.github.io',full:'https://gutcheckapp.github.io/',play:''}; // play: Google Play link once listed
 let MYT=null,PEEK=null,CUR=null,RGSEL={};try{MYT=localStorage.getItem('gc.team')}catch(e){}
 const GOALS={po:['Playoffs','making the playoffs','PLAYOFFS'],dv:['Division','the division title','DIVISION TITLE'],s1:['#1 seed','the #1 seed and the bye','#1 SEED']};
 function goalsFor(P,T){const t=P.teams[T],i=TORD.indexOf(T),g=[];
