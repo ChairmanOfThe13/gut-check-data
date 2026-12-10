@@ -527,6 +527,11 @@ header .hr{display:flex;align-items:center;gap:10px}
 .wg .rec{background:rgba(255,255,255,.08);font-size:16px}
 .wg .p{font-size:15px}.wg .lock{background:#ffd60a;color:#15171c}.wg .dead{color:var(--mute);opacity:.6}
 /* Picks, clean look (option B, 2026-12-02) */
+.gfoot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:22px 0 6px}
+.gfoot .gf{min-height:64px;margin:0;padding:6px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;border:2px solid var(--rule);color:var(--ink);text-align:center}
+.gfoot .gf b{font:700 18px "Archivo Narrow",sans-serif;white-space:nowrap}.gfoot .gf small{font:600 12px/1.2 Archivo,sans-serif;opacity:.85}
+.gfoot .gn{background:var(--yel);border-color:var(--yel);color:var(--on)}.gfoot .gl{background:var(--btn);border-color:var(--btn)}
+.gfoot .gf:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .gtop{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:4px}
 .gtop .allg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--btn);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font:700 17px Archivo,sans-serif;color:var(--ink)}
 .gtop .allg:focus-visible,.bigshare:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -647,13 +652,13 @@ window.GC_SPT0=Date.now();try{var u=+localStorage.getItem('gc.splashUntil')||0;l
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='8bc78701bf';
+<script>window.GC_BUILD='37c74e5c6e';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead (the opening screen stays up across the reload, so it reads as one screen)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;try{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out'))localStorage.setItem('gc.splashUntil',String(window.GC_SPUNTIL||(window.GC_SPT0+3500)))}catch(e){}location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=8bc78701bf"></script>
+<script src="core.js?v=37c74e5c6e"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -877,12 +882,14 @@ function gut(){
    :v.dec?`<b class="ok">Saved.</b> Change it until ${E(shortKick(g))}.`:'';
   return `<div class="p2${cf?' cflip':''}">${box}${say?`<p class="p2y">${say}</p>`:''}<div class="sides">${sb(g.a)}${sb(g.h)}</div>
    ${shut&&v.dec!=='pass'?'':`<button class="nopick" data-side="pass" aria-pressed="${v.dec==='pass'}" ${shut?'disabled':''}>${v.dec==='pass'?'✓ No pick':'No pick'}</button>`}
-   ${stl?`<p class="stl">${stl}</p>`:''}${locked?clvLine(g,v):''}${side&&v.mode==='live'?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my picks</button>`:''}</div>`};
+   ${stl?`<p class="stl">${stl}</p>`:''}${locked?clvLine(g,v):''}</div>`};
  // ---- one game
  if(VIEW==='one'&&games.length){
   if(!ONE||!games.some(g=>g.id===ONE)) ONE=(games.find(g=>!closed(g)&&(st(g)!=='D'))||games[0]).id;
   const i=games.findIndex(g=>g.id===ONE),g=games[i],s=st(g),v=gut.picks[g.id],rev=s==='C'||s==='D';
-  const top=`<div class="gtop"><button class="allg" data-nav="list" aria-label="${E('All week '+gutWk+' games')}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>All games</button><div class="gnav"><button data-nav="prev" ${i?'':'disabled'} aria-label="Previous game">‹</button><b>${i+1} of ${games.length}</b><button data-nav="next" ${i<games.length-1?'':'disabled'} aria-label="Next game">›</button></div></div>`;
+  // one row under the game: previous game, all games (with where you are), next game (names on the buttons)
+  const pv=games[i-1],nx=games[i+1],mu=x=>`<small>${E(nick(x.a))} at ${E(nick(x.h))}</small>`;
+  const foot=`<div class="gfoot">${pv?`<button class="gf" data-nav="prev"><b>‹ Previous</b>${mu(pv)}</button>`:'<span></span>'}<button class="gf gl" data-nav="list" aria-label="${E('All week '+gutWk+' games')}"><b>All games</b><small>${i+1} of ${games.length}</small></button>${nx?`<button class="gf gn" data-nav="next"><b>Next ›</b>${mu(nx)}</button>`:`<button class="gf gn" data-nav="list"><b>Done ›</b><small>see all picks</small></button>`}</div>`;
   const head=`<div class="ghd2"><span class="kick">${rev?'MAKE YOUR PICK':closed(g)?'PICKS CLOSED':'MAKE YOUR LINE'}</span><h2>${badge(g.a,1)}<span>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</span>${badge(g.h,1)}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small>${gutWk<L.D.current_week?'<em class="prac">PRACTICE · past game, kept off your live record</em>':''}</div>`;
   const body=rev?pickBlock(g):closed(g)?`<p class="stl">Kicked off. Picks are closed.</p>`:lineBlock(g);
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
@@ -892,7 +899,7 @@ function gut(){
    ${sec('inj','Injuries',inj?E(`${g.a} −${g.ia.toFixed(1)} · ${g.h} −${g.ih.toFixed(1)} pts`):'none listed',inj||'<p class="note" style="margin:0">No key absences reported.</p>')}
    ${sec('pv','Game preview','ranks · last 5',preview(g,rev))}</div></details>`;
   JUSTREV=null;
-  return top+`<div class="one">${head}${showScore(g)?`<div class="p2">${scoreRow(g)+(v?verdict(g,v):'')}</div>`:''}${body}</div>${info}`;
+  return `<div class="one">${head}${showScore(g)?`<div class="p2">${scoreRow(g)+(v?verdict(g,v):'')}</div>`:''}${body}${foot}</div>${info}`;
  }
  // ---- week list
  const need=g=>{if(closed(g))return null;const s=st(g),v=gut.picks[g.id];return s==='A'||s==='B'?'line':s==='C'&&!v.dec?'pick':null};
