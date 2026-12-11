@@ -526,6 +526,15 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ppx .pill.in{background:#2fbf71;color:#05150b}.ppx .pill.out{background:#3a2326;color:#ff8f8f}
 .ppx .cut{display:flex;align-items:center;gap:8px;margin:8px 2px;font:800 12px Archivo,sans-serif;letter-spacing:.1em;color:var(--yel);text-transform:uppercase}.ppx .cut:before,.ppx .cut:after{content:"";flex:1;height:2px;background:var(--yel);opacity:.5}
 .ppx .src{font:500 12px/1.4 Archivo,sans-serif;color:var(--mute);margin:10px 2px 0}
+/* Yellow sections on every main screen (Brian 2026-12-11): the home's broken-border boxes */
+fieldset.gsec{margin:16px 0 0;padding:8px 8px 12px;border:2.5px solid var(--yel);border-radius:20px;min-width:0}
+fieldset.gsec>legend{padding:0 10px;margin:0 auto;max-width:92%;font:800 clamp(22px,6.4vw,26px)/1.05 "Archivo Narrow",sans-serif;color:var(--yel);text-transform:uppercase;text-align:center;letter-spacing:.02em}
+fieldset.gsec>legend+*{margin-top:4px}
+fieldset.gsec .subh{font:800 14px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:14px 0 6px}
+fieldset.gsec>section.set{margin:0;padding:0;border:0;background:none}fieldset.gsec>section.set+section.set{margin-top:6px}
+fieldset.gsec .ghd2 h2{font-size:clamp(26px,7.6vw,32px)}
+fieldset.gsec>.gpanel:last-child,fieldset.gsec>.bigshare:last-child,fieldset.gsec>.ewy:last-child{margin-bottom:0}
+fieldset.gsec.gi>.sec{margin:6px 0}
 /* Home sections (option C2, Brian 2026-12-11): each section boxed in a yellow line that breaks around its heading */
 .home fieldset.sbox{grid-column:1/-1;margin:6px 0 0;padding:6px 10px 12px;border:2.5px solid #ffd60a;border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}
 .home fieldset.sbox>legend{padding:0 10px;margin:0 auto;font:800 clamp(24px,7vw,28px)/1 "Archivo Narrow",sans-serif;color:#ffd60a;text-transform:uppercase;letter-spacing:.02em;text-align:center}
@@ -681,13 +690,13 @@ window.GC_SPT0=Date.now();try{var u=+localStorage.getItem('gc.splashUntil')||0;l
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='035b743a62';
+<script>window.GC_BUILD='9c48ac87db';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead (the opening screen stays up across the reload, so it reads as one screen)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;try{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out'))localStorage.setItem('gc.splashUntil',String(window.GC_SPUNTIL||(window.GC_SPT0+3500)))}catch(e){}location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=035b743a62"></script>
+<script src="core.js?v=9c48ac87db"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -919,16 +928,17 @@ function gut(){
   // one row under the game: previous game, all games (with where you are), next game (names on the buttons)
   const pv=games[i-1],nx=games[i+1],mu=x=>`<small>${E(nick(x.a))} at ${E(nick(x.h))}</small>`;
   const foot=`<div class="gfoot">${pv?`<button class="gf" data-nav="prev"><b>‹ Previous</b>${mu(pv)}</button>`:'<span></span>'}<button class="gf gl" data-nav="list" aria-label="${E('All week '+gutWk+' games')}"><b>All games</b><small>${i+1} of ${games.length}</small></button>${nx?`<button class="gf gn" data-nav="next"><b>Next ›</b>${mu(nx)}</button>`:`<button class="gf gn" data-nav="list"><b>Done ›</b><small>see all picks</small></button>`}</div>`;
-  const head=`<div class="ghd2"><span class="kick">${rev?'MAKE YOUR PICK':closed(g)?'PICKS CLOSED':'MAKE YOUR LINE'}</span><h2>${badge(g.a,1)}<span>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</span>${badge(g.h,1)}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small>${gutWk<L.D.current_week?'<em class="prac">PRACTICE · past game, kept off your live record</em>':''}</div>`;
+  const kick=rev?'Make your pick':closed(g)?'Picks closed':'Make your line';
+  const head=`<div class="ghd2"><h2>${badge(g.a,1)}<span>${E(nick(g.a))}<i>at</i>${E(nick(g.h))}</span>${badge(g.h,1)}</h2><small>${E(shortWhen(g))}${g.n?' · neutral site':''}</small>${gutWk<L.D.current_week?'<em class="prac">PRACTICE · past game, kept off your live record</em>':''}</div>`;
   const body=rev?pickBlock(g):closed(g)?`<p class="stl">Kicked off. Picks are closed.</p>`:lineBlock(g);
   const sec=(k,title,sub,html)=>`<details class="sec" data-sec="${k}" ${SEC[k]?'open':''}><summary><span class="sx" aria-hidden="true">${SEC[k]?'−':'+'}</span><b>${title}</b>${sub?`<small class="note">${sub}</small>`:''}</summary><div class="sb">${html}</div></details>`;
   const inj=injBlock(g);
-  const info=`<details class="sec ginfo ginfo2" data-sec="info" ${SEC.info?'open':''}><summary><b>Game info</b><small class="note">${rev&&g.bk?'odds · ':''}injuries · preview</small><span class="sx" aria-hidden="true">${SEC.info?'−':'+'}</span></summary><div class="sb">
+  const info=`<fieldset class="gsec gi"><legend>Game info</legend>
    ${rev&&g.bk?sec('best','Best odds','your books',bestBlock(g,v.rl??g.l)):''}
    ${sec('inj','Injuries',inj?E(`${g.a} −${g.ia.toFixed(1)} · ${g.h} −${g.ih.toFixed(1)} pts`):'none listed',inj||'<p class="note" style="margin:0">No key absences reported.</p>')}
-   ${sec('pv','Game preview','ranks · last 5',preview(g,rev))}</div></details>`;
+   ${sec('pv','Game preview','ranks · last 5',preview(g,rev))}</fieldset>`;
   JUSTREV=null;
-  return `<div class="one">${head}${showScore(g)?`<div class="p2">${scoreRow(g)+(v?verdict(g,v):'')}</div>`:''}${body}${foot}</div>${info}`;
+  return `<div class="one"><fieldset class="gsec"><legend>${kick}</legend>${head}${showScore(g)?`<div class="p2">${scoreRow(g)+(v?verdict(g,v):'')}</div>`:''}${body}</fieldset>${foot}</div>${info}`;
  }
  // ---- week list
  const need=g=>{if(closed(g))return null;const s=st(g),v=gut.picks[g.id];return s==='A'||s==='B'?'line':s==='C'&&!v.dec?'pick':null};
@@ -943,10 +953,10 @@ function gut(){
   return `<button class="srow3" data-open="${E(g.id)}" aria-label="${E('Open '+nick(g.a)+' at '+nick(g.h))}">${o}<span class="mu"><b>${E(nick(g.a))} at ${E(nick(g.h))}</b><small>${showScore(g)?`Final ${E(g.a)} ${g.as_}, ${E(g.h)} ${g.hs}`:E(shortKick(g))}</small></span>${rt}<span class="chev" aria-hidden="true">›</span></button>`};
  const br=L.betRecord(gut,{week:gutWk}),pkN=pickItems(gutWk).length,nSet=games.filter(g=>gut.picks[g.id]).length;
  return chips+(live?'':`<label class="bk" style="min-height:44px"><input type="checkbox" id="scG" ${SHOWSC?'checked':''}> Show final scores now</label>`)
-  +`<div class="wkp2"><span>${doneN} of ${games.length} picked${br.n?` · ${L.rec(br)}`:''}</span></div><div class="prog" aria-hidden="true"><i style="width:${games.length?doneN/games.length*100:0}%"></i></div>
+  +`<fieldset class="gsec"><legend>Week ${gutWk}</legend><div class="wkp2"><span>${doneN} of ${games.length} picked${br.n?` · ${L.rec(br)}`:''}</span></div><div class="prog" aria-hidden="true"><i style="width:${games.length?doneN/games.length*100:0}%"></i></div>
   ${pkN?`<button class="bigshare" data-act="sharepicks"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my picks</button>`:''}
-  ${nxt?`<button class="nextg" data-open="${E(nxt.id)}"><b>Next: ${E(nick(nxt.a))} at ${E(nick(nxt.h))}</b><small>${need(nxt)==='line'?E(shortWhen(nxt)):'make your pick'}</small></button>`:`<p class="alldone">${games.some(g=>!closed(g))?'All picked. You can change picks until each kickoff.':'Week '+gutWk+' is closed.'}</p>`}
-  <div class="slist3">${games.map(row).join('')}</div>
+  ${nxt?`<button class="nextg" data-open="${E(nxt.id)}"><b>Next: ${E(nick(nxt.a))} at ${E(nick(nxt.h))}</b><small>${need(nxt)==='line'?E(shortWhen(nxt)):'make your pick'}</small></button>`:`<p class="alldone">${games.some(g=>!closed(g))?'All picked. You can change picks until each kickoff.':'Week '+gutWk+' is closed.'}</p>`}</fieldset>
+  <fieldset class="gsec"><legend>All games</legend><div class="slist3">${games.map(row).join('')}</div></fieldset>
   ${nSet?`<button id="resetWk" class="quiet" style="margin-top:24px">Start week ${gutWk} over</button>`:''}`;
 }
 function badge(t,sm){const c=L.TEAMC[t]||['#444','#888','#fff'];return `<span class="badge${sm?' sm':''}" style="background:${c[0]};color:${c[2]};--b2:${c[1]}" aria-hidden="true">${E(t)}</span>`}
@@ -1065,12 +1075,12 @@ function recordView(){
  const rk=L.rank(gut,mode),cl=L.closer(gut,{mode}),cv=L.clv(gut),wkC=Object.keys(wset).map(Number).sort((a,b)=>b-a).map(w=>({w,c:L.closer(gut,{mode,week:w})}));
  const ladder=['Rookie',...L.RANKS.map(r=>r[0])];
  const tcR=MYT&&L.TEAMC[MYT]?L.TEAMC[MYT]:['#1c2028','#ffd60a','#ffffff'],accR=contrastOn(tcR[0],tcR[1])?tcR[1]:tcR[2],famR=TFONTS[MYT?(TSTYLE[MYT]||'modern'):'modern'];
- const rankCard=`<section class="hero rankh" style="--tc1:${tcR[0]};--tc2:${accR};--tct:${tcR[2]};--tf:'${famR[0]}';--tk:${famR[2]}"><div class="hcity">YOUR RANK · ${mode==='practice'?'PRACTICE':'LIVE'}</div>
+ const rankCard=`<fieldset class="gsec"><legend>Your rank</legend><section class="hero rankh" style="--tc1:${tcR[0]};--tc2:${accR};--tct:${tcR[2]};--tf:'${famR[0]}';--tk:${famR[2]}"><div class="hcity">YOUR RANK · ${mode==='practice'?'PRACTICE':'LIVE'}</div>
   <div class="hrow"><b class="hname">${rk.name.toUpperCase()}</b><b class="hrec">${rk.n?`${rk.r.w}–${rk.r.l}`:'0–0'}</b></div>
   <div class="hsub">${rk.pct==null?'No graded picks yet':`<b>${L.pct(rk.pct)}</b> against the spread`}</div>
   <div class="ladder" aria-hidden="true">${ladder.map((n,i)=>`<span class="${n===rk.name?'on':ladder.indexOf(rk.name)>i?'done':''}">${n}</span>`).join('')}</div>
   ${rk.name==='Rookie'?`<p class="note" style="margin:6px 0 0">${rk.need} more graded pick${rk.need===1?'':'s'} until you're ranked.</p>`:rk.next?`<div class="pbar"><i style="width:${Math.max(3,Math.min(100,rk.prog*100))}%"></i></div><p class="note" style="margin:6px 0 0">${L.pct(rk.nextAt)} against the spread to reach ${rk.next}.</p>`:`<p class="note" style="margin:6px 0 0">Top rank. Very few bettors hold 55% over a season.</p>`}
-  <details class="hrk" style="margin-top:8px"><summary class="note"><span class="sx" aria-hidden="true">+</span>How ranks work</summary><p class="note" style="color:inherit;opacity:.9">Ranks come from your record against the spread on the picks you make. "No pick" doesn't count. You need 52.4% to come out ahead at standard −110 odds. Square under 47.6% · Grinder 47.6–52.4% (around break-even) · Wiseguy 52.4–55% (profitable) · Sharp 55%+. Ranked after ${L.MIN_RANKED} graded picks. Knowing the Vegas line doesn't help you pick the right side, so the rank can't be gamed by peeking.</p></details><i class="stripes" aria-hidden="true"></i></section>`;
+  <details class="hrk" style="margin-top:8px"><summary class="note"><span class="sx" aria-hidden="true">+</span>How ranks work</summary><p class="note" style="color:inherit;opacity:.9">Ranks come from your record against the spread on the picks you make. "No pick" doesn't count. You need 52.4% to come out ahead at standard −110 odds. Square under 47.6% · Grinder 47.6–52.4% (around break-even) · Wiseguy 52.4–55% (profitable) · Sharp 55%+. Ranked after ${L.MIN_RANKED} graded picks. Knowing the Vegas line doesn't help you pick the right side, so the rank can't be gamed by peeking.</p></details><i class="stripes" aria-hidden="true"></i></section></fieldset>`;
  return `<div class="segc" role="group" aria-label="Record type" style="margin-top:10px"><button data-rm="live" aria-pressed="${mode==='live'}">Live</button><button data-rm="practice" aria-pressed="${mode==='practice'}">Practice</button></div>
  ${mode==='practice'?'<p class="note">Past games, kept separate from your live record.</p>':''}
  ${rankCard}
@@ -1098,7 +1108,8 @@ function panelize(html){
  const one=x=>{const k='r-'+x.plain,open=SEC[k]!=null?SEC[k]:ROPEN.includes(x.plain);
   return `<details class="sec rp" data-sec="${E(k)}" ${open?'open':''}><summary><span class="sx" aria-hidden="true">${open?'−':'+'}</span><b>${x.t}</b></summary><div class="sb">${x.body}</div></details>`};
  const main=secs.filter(x=>RMAIN.includes(x.plain)),more=secs.filter(x=>!RMAIN.includes(x.plain)),mo=!!SEC['r-more'];
- return head+main.map(one).join('')+(more.length?`<details class="sec rp more" data-sec="r-more" ${mo?'open':''}><summary><span class="sx" aria-hidden="true">${mo?'−':'+'}</span><b>More stats</b><small class="note">${more.length} deeper looks</small></summary><div class="sb">${more.map(one).join('')}</div></details>`:'')}
+ const box=x=>`<fieldset class="gsec"><legend>${x.plain==='With or against your line'?'Your line vs. your pick':x.t}</legend>${x.body}</fieldset>`;
+ return head+main.map(box).join('')+(more.length?`<fieldset class="gsec"><legend>More stats</legend><details class="sec rp more" data-sec="r-more" ${mo?'open':''}><summary><span class="sx" aria-hidden="true">${mo?'−':'+'}</span><b>${more.length} deeper looks</b></summary><div class="sb">${more.map(one).join('')}</div></details></fieldset>`:'')}
 function bindRecord(){
  document.querySelectorAll('details.hrk').forEach(d=>d.ontoggle=()=>{const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});document.querySelectorAll('details.sec.rp').forEach(d=>d.ontoggle=()=>{SEC[d.dataset.sec]=d.open;try{localStorage.setItem('gc.sec',JSON.stringify(SEC))}catch(e){};const x=d.querySelector('.sx');if(x)x.textContent=d.open?'−':'+'});document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{recMode=b.dataset.rm;render()})}
 
@@ -1107,20 +1118,16 @@ function settingsView(){
  const D=L.D,cur=document.documentElement.dataset.pal,wk=D.current_week,mine=L.store.state.profiles.length;
  return `
 
- <section class="set"><h2>Your team</h2>${MYT?`<div class="myteam">${badge(MYT)}<b>${E((CITY[MYT]||'')+' '+nick(MYT))}</b><button data-setteam>Change</button></div>`:`<button class="btn2" data-setteam>Choose your team</button>`}</section>
- <section class="set"><h2>Colors</h2><div class="pals" role="group" aria-label="Color scheme">${PALS.map(([id,n,a,b,c])=>`<button data-pal="${id}" aria-pressed="${id===cur}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${E(n)}</button>`).join('')}</div></section>
- <section class="set"><h2>Sound &amp; feel</h2><label class="bk" style="min-height:44px"><input type="checkbox" id="sfxT" ${SFX.on?'checked':''}> Sounds</label><label class="bk" style="min-height:44px"><input type="checkbox" id="vibT" ${SFX.vib?'checked':''}> Vibration on taps (Android)</label></section>
- <section class="set"><h2>Practice (past weeks)</h2><label class="bk" style="min-height:44px"><input type="checkbox" id="scT" ${SHOWSC?'checked':''}> Show final scores on past games right away</label><p class="note" style="margin:4px 0 0">Off: a game\'s final score appears once you lock it, so it can\'t sway your line. On: scores show on every finished game, for reviewing.</p></section>
- <section class="set"><h2>Your sportsbooks</h2>${L.books().length?`<p class="note" style="margin:0 0 8px">Line shopping only checks the books you pick. None picked = all of them.</p><div class="bkl">${L.books().map(([k,t])=>`<label class="bk"><input type="checkbox" data-book="${E(k)}" ${(L.store.state.books||[]).includes(k)?'checked':''}> ${E(t)}</label>`).join('')}</div>`:`<p class="note" style="margin:0">The list of sportsbooks appears once live odds are connected (the GitHub setup). Then you can pick the ones you have accounts with.</p>`}</section>
- <section class="set"><h2>Your data</h2><p class="note" style="margin:0">${L.store.synced()?'Your picks are saved to your account and follow you across devices.':'Your picks are saved on this phone only.'}<br>Stats and injuries updated ${E(locT(D.updated))}.${D.lines_updated?` Lines updated ${E(locT(D.lines_updated))}.`:''} ${E(locT(D.inj_note||''))}</p></section>
- <section class="set"><h2>Advanced</h2><label class="bk" style="min-height:44px"><input type="checkbox" id="labT" ${LAB?'checked':''}> Show the formula lab (Playbook, Picks and Standings tabs)</label><p class="note" style="margin:4px 0 0">For building your own weighted formulas. None of them has beaten the spread in testing, so they're tucked away here.</p>
- ${LAB?`<div class="row" style="margin-top:8px"><label for="defE" class="sp">Lab: default minimum edge</label><input id="defE" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="${minE}" style="width:80px"></div>`:''}</section>
- <section class="set"><h2>Reset</h2>
+ <fieldset class="gsec"><legend>Your team</legend><section class="set">${MYT?`<div class="myteam">${badge(MYT)}<b>${E((CITY[MYT]||'')+' '+nick(MYT))}</b><button data-setteam>Change</button></div>`:`<button class="btn2" data-setteam>Choose your team</button>`}</section></fieldset>
+ <fieldset class="gsec"><legend>Look &amp; feel</legend><section class="set"><h3 class="subh">Colors</h3><div class="pals" role="group" aria-label="Color scheme">${PALS.map(([id,n,a,b,c])=>`<button data-pal="${id}" aria-pressed="${id===cur}"><span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${E(n)}</button>`).join('')}</div></section><section class="set"><h3 class="subh">Sound &amp; feel</h3><label class="bk" style="min-height:44px"><input type="checkbox" id="sfxT" ${SFX.on?'checked':''}> Sounds</label><label class="bk" style="min-height:44px"><input type="checkbox" id="vibT" ${SFX.vib?'checked':''}> Vibration on taps (Android)</label></section></fieldset>
+ <fieldset class="gsec"><legend>Picks</legend><section class="set"><h3 class="subh">Practice (past weeks)</h3><label class="bk" style="min-height:44px"><input type="checkbox" id="scT" ${SHOWSC?'checked':''}> Show final scores on past games right away</label><p class="note" style="margin:4px 0 0">Off: a game\'s final score appears once you lock it, so it can\'t sway your line. On: scores show on every finished game, for reviewing.</p></section><section class="set"><h3 class="subh">Your sportsbooks</h3>${L.books().length?`<p class="note" style="margin:0 0 8px">Line shopping only checks the books you pick. None picked = all of them.</p><div class="bkl">${L.books().map(([k,t])=>`<label class="bk"><input type="checkbox" data-book="${E(k)}" ${(L.store.state.books||[]).includes(k)?'checked':''}> ${E(t)}</label>`).join('')}</div>`:`<p class="note" style="margin:0">The list of sportsbooks appears once live odds are connected (the GitHub setup). Then you can pick the ones you have accounts with.</p>`}</section></fieldset>
+ <fieldset class="gsec"><legend>Your data</legend><section class="set"><p class="note" style="margin:0">${L.store.synced()?'Your picks are saved to your account and follow you across devices.':'Your picks are saved on this phone only.'}<br>Stats and injuries updated ${E(locT(D.updated))}.${D.lines_updated?` Lines updated ${E(locT(D.lines_updated))}.`:''} ${E(locT(D.inj_note||''))}</p></section><section class="set"><h3 class="subh">Reset</h3>
  <div class="row"><button class="danger" data-reset="week">Start week ${wk} picks over</button></div>
  <div class="row"><button class="danger" data-reset="gut">Erase all picks (live and practice)</button></div>
  ${LAB?`<div class="row"><button class="danger" data-reset="prof" ${mine?'':'disabled'}>Delete my ${mine} saved playbook${mine===1?'':'s'}</button></div>`:''}
- <p class="note">Each one asks you to tap again to confirm.</p></section>
- <section class="set"><h2>About</h2><button class="btn2" data-welcome style="margin:0 0 10px">How Gut Check works</button><p class="note" style="margin:0">Needs 52.4% against the spread to profit at −110 odds. For entertainment and research, not financial advice. If betting stops being fun, call 1-800-GAMBLER.</p></section>`;
+ <p class="note">Each one asks you to tap again to confirm.</p></section></fieldset>
+ <fieldset class="gsec"><legend>More</legend><section class="set"><h3 class="subh">Advanced</h3><label class="bk" style="min-height:44px"><input type="checkbox" id="labT" ${LAB?'checked':''}> Show the formula lab (Playbook, Picks and Standings tabs)</label><p class="note" style="margin:4px 0 0">For building your own weighted formulas. None of them has beaten the spread in testing, so they're tucked away here.</p>
+ ${LAB?`<div class="row" style="margin-top:8px"><label for="defE" class="sp">Lab: default minimum edge</label><input id="defE" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="${minE}" style="width:80px"></div>`:''}</section><section class="set"><h3 class="subh">About</h3><button class="btn2" data-welcome style="margin:0 0 10px">How Gut Check works</button><p class="note" style="margin:0">Needs 52.4% against the spread to profit at −110 odds. For entertainment and research, not financial advice. If betting stops being fun, call 1-800-GAMBLER.</p></section></fieldset>`;
 }
 function bindSettings(){
  document.querySelectorAll('[data-book]').forEach(c=>c.onchange=()=>{L.store.setBooks([...document.querySelectorAll('[data-book]:checked')].map(x=>x.dataset.book));toast('Saved')});
@@ -1211,9 +1218,9 @@ function pictureView(){const P=L.D.po;
  const po=t=>t.cpo?'<span class="pill in">IN</span>':t.epo?'<span class="pill out">OUT</span>':pctTxt(t.po);
  const F=L.D.fut&&L.D.fut.sb||{},sb=k=>{const f=F[k];return !f||P.teams[k].epo?'—':(f.o>0?'+':'')+f.o.toLocaleString('en-US')};
  const rows=ks.map((k,i)=>{const t=P.teams[k];
-  return `${cf!=='ALL'&&i===7?'<div class="cut">7 playoff spots ↑</div>':''}<button class="pr ${k===MYT?'me':''}" data-pteam="${k}"><span class="n">${i+1}</span><span class="tm">${badge(k,1)}<span><b>${E(nick(k))}</b><small>${cf==='ALL'?t.conf+' · ':''}${recTxt(t)}</small></span></span><span class="pc">${po(t)}${t.cpo||t.epo?'':`<i><u style="width:${Math.round(t.po*100)}%"></u></i>`}</span>${(v=>`<span class="vg${v.length>7?' sm':''}">${v}</span>`)(sb(k))}</button>`}).join('');
+  return `${cf!=='ALL'&&i===7?'</fieldset><fieldset class="gsec"><legend>Chasing</legend>':''}<button class="pr ${k===MYT?'me':''}" data-pteam="${k}"><span class="n">${i+1}</span><span class="tm">${badge(k,1)}<span><b>${E(nick(k))}</b><small>${cf==='ALL'?t.conf+' · ':''}${recTxt(t)}</small></span></span><span class="pc">${po(t)}${t.cpo||t.epo?'':`<i><u style="width:${Math.round(t.po*100)}%"></u></i>`}</span>${(v=>`<span class="vg${v.length>7?' sm':''}">${v}</span>`)(sb(k))}</button>`}).join('');
  return `<div class="ppx"><div class="ptabs" role="group" aria-label="Conference">${['ALL','AFC','NFC'].map(c=>`<button data-pconf="${c}" aria-pressed="${c===cf}">${c==='ALL'?'All':c}</button>`).join('')}</div>
-  <div class="ph2" aria-hidden="true"><span>#</span><span>Team</span><span>Playoffs</span><span>Super Bowl</span></div>${rows}
+  <fieldset class="gsec"><legend>${cf==='ALL'?'All 32 teams':'In if it ended today'}</legend><div class="ph2" aria-hidden="true"><span>#</span><span>Team</span><span>Playoffs</span><span>Super Bowl</span></div>${rows}</fieldset>
   <p class="src">Playoffs: our odds from ${Number(P.nsim||50000).toLocaleString('en-US')} simulated seasons using Vegas point spreads for every game left. Super Bowl: Vegas odds to win it all, the middle of US sportsbooks${L.D.fut?', updated '+E(new Date(L.D.fut.updated.replace(' UTC','Z').replace(' ','T')).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}. Tap a team for its odds and rooting guide.</p></div>`}
 function bindPicture(){document.querySelectorAll('[data-pconf]').forEach(b=>b.onclick=()=>{PICC=b.dataset.pconf;render()});
  document.querySelectorAll('[data-pteam]').forEach(b=>b.onclick=()=>{const T=b.dataset.pteam;PIC=false;
@@ -1239,14 +1246,14 @@ function teamView(){
  const conf=TORD.filter(x=>P.teams[x].conf===t.conf).sort((a,b)=>(P.teams[a].seed_now||99)-(P.teams[b].seed_now||99)||P.teams[b].po-P.teams[a].po);
  const path=t.path&&sk!=='hunt'||t.path&&t.po<.1?t.path:null;
  const sd=t.seeds||[];
- return `${needsBtn()}${T!==MYT?`<div class="peek"><button data-back>‹ Back to the ${E(nick(MYT))}</button><button data-mine>Make the ${E(nick(T))} my team</button></div>`:''}${(()=>{const acc=contrastOn(c[0],c[1])?c[1]:c[2],fam=TFONTS[TSTYLE[T]||'modern'];return `<div class="hero" style="--tc1:${c[0]};--tc2:${acc};--tct:${c[2]};--tf:'${fam[0]}';--tk:${fam[2]}">
+ return `${needsBtn()}${T!==MYT?`<div class="peek"><button data-back>‹ Back to the ${E(nick(MYT))}</button><button data-mine>Make the ${E(nick(T))} my team</button></div>`:''}<fieldset class="gsec"><legend>The ${E(nick(T))}</legend>${(()=>{const acc=contrastOn(c[0],c[1])?c[1]:c[2],fam=TFONTS[TSTYLE[T]||'modern'];return `<div class="hero" style="--tc1:${c[0]};--tc2:${acc};--tct:${c[2]};--tf:'${fam[0]}';--tk:${fam[2]}">
    <div class="hcity">${E((CITY[T]||'').toUpperCase())} · ${E(t.div.toUpperCase())}</div>
    <div class="hrow"><b class="hname">${E(nick(T).toUpperCase())}</b><b class="hrec">${rec}</b></div>
    <div class="hsub">${ordinal(t.drank_now)} in the ${E(t.div.split(' ')[1])} · if the season ended today: <b>${now}</b></div>
    <div class="hfoot"><span class="hstatus ${sk}">${E(st)}${t.ediv&&!t.epo?' · out of the division race':''}</span><button class="chg" data-chg aria-label="Change your team">Change team</button></div>
    <i class="stripes" aria-hidden="true"></i></div>`})()}
-  ${everyWay(t,T)}
-  ${(()=>{const tabs=['po','dv','s1'],val=k=>k==='po'?(t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)):k==='dv'?(t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)):(t.c1?'YES':pctTxt(t.s1));
+  ${everyWay(t,T)}</fieldset>
+  <fieldset class="gsec"><legend>Who to root for</legend>${(()=>{const tabs=['po','dv','s1'],val=k=>k==='po'?(t.cpo?'IN':t.epo?'OUT':pctTxt(t.po)):k==='dv'?(t.cdiv?'WON':t.ediv?'—':pctTxt(t.dv)):(t.c1?'YES':pctTxt(t.s1));
    const items=goal?shareItems(P,T,40):[];const fin=it=>it.st!=='todo';
    const row=it=>`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?'':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${!fin(it)&&it.sw!=null?`<em class="boost"><b>${it.sw>=.005?'+'+Math.round(it.sw*100)+'%':'<1%'}</b><small>odds boost</small></em>`:''}</li>`;
    return `<div class="gtabs" role="tablist" aria-label="What to root for" style="--tc1:${c[0]};--tct:${c[2]}">${tabs.map(k=>{const on=k===goal,avail=G.list.includes(k);return `<button role="tab" data-rg="${k}" aria-selected="${on}" ${avail?'':'aria-disabled="true"'}><span>${GOALS[k][0]}</span><b>${val(k)}</b></button>`}).join('')}</div>
@@ -1263,14 +1270,14 @@ function teamView(){
     ${path&&goal==='po'?`<section class="path"><h3>How the ${E(nick(T))} get in</h3>${path.found?`<p>Win out${path.must.length?`, and these have to happen this week: <b>${path.must.map(E).join(', ')}</b>`:''}${path.helps.length?`. Biggest help this week: <b>${path.helps.map(x=>E(x)+' wins').join(', ')}</b>`:''}.</p>`:`<p>No path found in our simulations, but the ${E(nick(T))} aren't mathematically eliminated yet.</p>`}</section>`:''}
 `}
    </section>`})()}
-  <button class="bigshare" data-share="week"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share</button>
+  <button class="bigshare" data-share="week"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share</button></fieldset>
   ${goal?seasonBlock(t,T,goal,c):''}
-  <details class="sec" data-sec="conf"><summary><span class="sx" aria-hidden="true">+</span><b>${t.conf} playoff picture</b><small class="note">tap to view</small></summary><div class="sb">
+  <fieldset class="gsec"><legend>${t.conf} playoff picture</legend><div>
    <table class="ls ppt"><thead><tr><th>Seed</th><th>Team</th><th class="n">Record</th><th class="n">Playoffs</th><th class="n">Division</th></tr></thead><tbody>
    ${(()=>{const row=x=>{const y=P.teams[x];return `<tr class="${x===T?'me':''}"><td>${y.seed_now||''}</td><td><button class="pk" data-peek="${x}" aria-label="${E('See '+x)}">${badge(x,1)} ${x}${x===MYT&&T!==MYT?' <small>(yours)</small>':''}</button></td><td class="n">${y.w}–${y.l}${y.tie?'–'+y.tie:''}</td><td class="n">${y.cpo?'IN':y.epo?'OUT':pctTxt(y.po)}</td><td class="n">${y.cdiv?'✓':y.ediv?'—':pctTxt(y.dv)}</td></tr>`};
      const hd=lab=>`<tr class="grp"><td colspan="5">${lab}</td></tr>`;
      const dw=conf.filter(x=>P.teams[x].seed_now>=1&&P.teams[x].seed_now<=4),wc=conf.filter(x=>P.teams[x].seed_now>=5),rest=conf.filter(x=>!P.teams[x].seed_now).sort((a,b)=>P.teams[b].po-P.teams[a].po);
-     return hd('Division leaders')+dw.map(row).join('')+hd('Wild cards')+wc.map(row).join('')+hd('Outside looking in')+rest.map(row).join('')})()}</tbody></table></div></details>
+     return hd('Division leaders')+dw.map(row).join('')+hd('Wild cards')+wc.map(row).join('')+hd('Outside looking in')+rest.map(row).join('')})()}</tbody></table></div></fieldset>
   <p class="note">Odds from ${(P.nsim||0).toLocaleString()} simulated seasons using Vegas lines and the NFL's tiebreakers. "Clinched" and "Eliminated" only appear once they're mathematically certain. Updated ${E(new Date(P.updated).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}))}.</p>`;
 }
 // every way the season can go (5 or fewer games left): one row per win / loss combination of the team's games,
@@ -1332,12 +1339,12 @@ function seasonBlock(t,T,goal,c){
  let lastWk=null;const rows=its.map(it=>{const h=it.wk!==lastWk?`<li class="wkh">Week ${it.wk}${it.wk===L.D.po.week?' · this week':''}</li>`:'';lastWk=it.wk;
   return h+`<li class="ck s-${it.st}"><span class="bx" aria-hidden="true">${it.st==='yes'?'✓':it.st==='no'?'✕':''}</span><div><b>${E(nick(it.w))} beat ${E(nick(it.l))}</b>${it.why?`<small class="tbwhy">${E(it.why)}</small>`:''}<small>${E(it.sub)}${it.mine?' · their game':''}${it.d!=null?` · ${it.st==='yes'||it.d>0?'helped':'hurt'} ${Math.abs(it.d)<.005?'a little':(it.d>=0?'+':'−')+Math.round(Math.abs(it.d)*100)}`:it.lo!=null?(!it.mine&&it.sw<.01?' · small effect':` · ${pctTxt(it.lo)} → ${pctTxt(it.hi)}`):''}</small></div>${it.must&&it.st==='todo'?'<em class="must">MUST WIN</em>':''}</li>`}).join('');
  const tb=(r.table||[]).filter(x=>x.n>=.003),firstSure=tb.slice().reverse().find(x=>x[key]>=.95);
- return `<section class="gpanel spanel" style="--tc1:${c[0]}"><h2 class="sptitle">${ROADT[goal]}</h2>
+ return `<fieldset class="gsec"><legend>${ROADT[goal]}</legend><section class="gpanel spanel" style="--tc1:${c[0]}">
   ${hd?`<p class="rd ${hd.cls}">${hd.html}</p>`:''}${scenBlock(t,T,goal)}
   ${r.remaining&&!done&&!dead?`<p class="note">${r.remaining} game${r.remaining>1?'s':''} left · chance the ${E(nick(T))} win out: ${pctTxt(r.p_winout)}${firstSure?` · ${firstSure.w}–${firstSure.l}${t.tie?'–'+t.tie:''} or better almost certainly does it`:''}</p>`:''}
   ${rows?`<details class="sec" data-sec="road"><summary><span class="sx" aria-hidden="true">+</span><b>Every game that helps</b><small class="note">${its.length} game${its.length>1?'s':''}</small></summary><div class="sb"><ul class="ckl">${rows}</ul>${forced?`<p class="note">For other games, the odds shown assume the ${E(nick(T))} win out: that's what each result is worth on top of winning every game.</p>`:''}</div></details>`:''}
   ${tb.length>1&&!done&&!dead?`<details class="sec" data-sec="rtb"><summary><span class="sx" aria-hidden="true">+</span><b>What record gets the ${E(nick(T))} there</b></summary><div class="sb"><table class="ls rtb"><thead><tr><th>Final record</th><th class="n">How likely</th><th class="n">Then ${E(GOALS[goal][0].toLowerCase())}</th></tr></thead><tbody>${tb.map(x=>`<tr><td>${x.w}–${x.l}${t.tie?'–'+t.tie:''}</td><td class="n">${pctTxt(x.n)}</td><td class="n"><span class="rbar"><i style="width:${Math.round(x[key]*100)}%"></i></span><span class="rpc">${pctTxt(x[key])}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}
- </section>`}
+ </section></fieldset>`}
 function roadBlock(t,T,goal){
  const r=t.road;if(!r)return '';const g=r[goal]||{},nm={po:'make the playoffs',dv:'win the division',s1:'get the #1 seed'}[goal],key=goal;
  const done=goal==='po'?t.cpo:goal==='dv'?t.cdiv:t.c1,dead=goal==='po'?t.epo:goal==='dv'?t.ediv:false;
