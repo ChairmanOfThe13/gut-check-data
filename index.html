@@ -505,6 +505,27 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ndw{margin:0;padding-left:22px}.ndw li{margin:3px 0}.ndw .or{color:var(--yel);font-size:13px}
 .ndchips{display:flex;flex-wrap:wrap;gap:6px}.ndchip{display:flex;align-items:center;gap:6px;min-height:36px;border-radius:20px;padding:3px 12px 3px 4px;font-size:14px}.ndchip .badge{width:26px;height:26px;font-size:9px;border-radius:50%}
 .ndrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:0;border-radius:10px;padding:9px 11px;margin-bottom:6px;font-weight:500;line-height:1.35}.ndrow .badge{flex:none}
+/* Playoff Picture (option B, Brian 2026-12-11): every team ranked by playoff odds, All / AFC / NFC tabs, our division-title % */
+.ppx .ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 12px}
+.ppx .ptabs button{min-height:44px;border-radius:12px;border:1.5px solid var(--rule);background:var(--bg2);color:var(--ink);font:800 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ppx .ptabs button[aria-pressed=true]{background:var(--yel);color:#15171c;border-color:var(--yel)}
+.ppx .ph2,.ppx .pr{display:grid;grid-template-columns:22px minmax(0,1fr) clamp(62px,17vw,72px) clamp(62px,17vw,72px);gap:6px}
+.ppx .ph2{padding:0 10px 6px;font:800 12px Archivo,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--yel)}
+.ppx .ph2 span:nth-child(n+3){text-align:right}
+.ppx .pr{align-items:center;width:100%;min-height:58px;padding:8px 10px;margin-bottom:6px;border-radius:14px;background:var(--bg2);border:1.5px solid var(--rule);color:var(--ink);text-align:left;font:inherit}
+.ppx .pr.me{border:2.5px solid var(--yel)}
+.ppx .pr .n{font:800 14px Archivo,sans-serif;color:var(--mute);text-align:center}
+.ppx .pr .tm{display:flex;align-items:center;gap:8px;min-width:0}.ppx .pr .tm>span{min-width:0}
+.ppx .pr .tm .badge{width:clamp(28px,8.5vw,34px);height:clamp(28px,8.5vw,34px);font-size:11px;border-radius:9px}
+.ppx .pr .tm b{display:block;font:800 clamp(17px,5vw,20px)/1.05 "Archivo Narrow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppx .pr .tm small{display:block;font:600 12px Archivo,sans-serif;color:var(--mute)}
+.ppx .pr .pc{text-align:right;font:800 20px "Archivo Narrow",sans-serif}
+.ppx .pr .pc i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:4px;overflow:hidden}.ppx .pr .pc i u{display:block;height:100%;background:var(--yel)}
+.ppx .pr .vg{text-align:right;font:700 16px "Archivo Narrow",sans-serif}
+.ppx .pill{display:inline-block;padding:2px 8px;border-radius:999px;font:800 12px Archivo,sans-serif;letter-spacing:.06em}
+.ppx .pill.in{background:#2fbf71;color:#05150b}.ppx .pill.out{background:#3a2326;color:#ff8f8f}
+.ppx .cut{display:flex;align-items:center;gap:8px;margin:8px 2px;font:800 12px Archivo,sans-serif;letter-spacing:.1em;color:var(--yel);text-transform:uppercase}.ppx .cut:before,.ppx .cut:after{content:"";flex:1;height:2px;background:var(--yel);opacity:.5}
+.ppx .src{font:500 12px/1.4 Archivo,sans-serif;color:var(--mute);margin:10px 2px 0}
 /* Home sections (option C2, Brian 2026-12-11): each section boxed in a yellow line that breaks around its heading */
 .home fieldset.sbox{grid-column:1/-1;margin:6px 0 0;padding:6px 10px 12px;border:2.5px solid #ffd60a;border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}
 .home fieldset.sbox>legend{padding:0 10px;margin:0 auto;font:800 clamp(24px,7vw,28px)/1 "Archivo Narrow",sans-serif;color:#ffd60a;text-transform:uppercase;letter-spacing:.02em;text-align:center}
@@ -660,20 +681,20 @@ window.GC_SPT0=Date.now();try{var u=+localStorage.getItem('gc.splashUntil')||0;l
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='0cd587f2cd';
+<script>window.GC_BUILD='3197a754a8';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead (the opening screen stays up across the reload, so it reads as one screen)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;try{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out'))localStorage.setItem('gc.splashUntil',String(window.GC_SPUNTIL||(window.GC_SPT0+3500)))}catch(e){}location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=0cd587f2cd"></script>
+<script src="core.js?v=3197a754a8"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
 try{if(localStorage.getItem('gc.movedNote')){localStorage.removeItem('gc.movedNote');const mv=document.createElement('div');mv.className='moved';mv.setAttribute('role','status');mv.innerHTML='<b>Gut Check has a new home: gutcheckapp.github.io</b><span>Your picks came with you. If you installed the app, install it again from here (browser menu → Install app or Add to Home screen) and remove the old one.</span><button aria-label="Close">✕</button>';mv.querySelector('button').onclick=()=>mv.remove();document.body.appendChild(mv)}}catch(e){}
 document.querySelector('header h1').style.cursor='pointer';document.querySelector('header h1').onclick=()=>{view='home';render();scrollTo(0,0)};
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='gut'&&view==='gut'&&VIEW==='one'){VIEW='list';render();scrollTo(0,0);return}view=b.dataset.v;render()}});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='gut'&&view==='gut'&&VIEW==='one'){VIEW='list';render();scrollTo(0,0);return}if(b.dataset.v==='team')PIC=false;view=b.dataset.v;render()}});
 
 function readout(r){return `<div class="ro" aria-live="polite"><div><div class="num ${r.pct>=r.be?'good':'bad'}">${L.pct(r.pct)}</div><span>ATS win %</span></div><div><div class="num">${L.rec(r)}</div><span>record</span></div><div><div class="num ${r.units>=0?'good':'bad'}">${r.units>0?'+':''}${r.units}</div><span>units</span></div><div><div class="num">${L.pct(r.suPct)}</div><span>winners</span></div><div><div class="num">${r.mae}</div><span>avg miss</span></div></div>`}
 
@@ -1183,8 +1204,23 @@ function needsView(){const P=L.D.po,D=needsData(),any=D.clinch.AFC.length+D.clin
 function bindNeeds(){const b=$('[data-nback]');if(b)b.onclick=()=>{NEEDS=false;render();scrollTo(0,0)};
  document.querySelectorAll('[data-myt2]').forEach(x=>x.onclick=()=>{NEEDS=false;if(MYT){PEEK=x.dataset.myt2}else{MYT=x.dataset.myt2;try{localStorage.setItem('gc.team',MYT)}catch(e){}}render();scrollTo(0,0)});
  const s=$('[data-nshare]');if(s)s.onclick=()=>shareNeeds()}
+let PIC=false,PICC=null;
+function pictureView(){const P=L.D.po;
+ const cf=PICC||(MYT&&P.teams[MYT]?P.teams[MYT].conf:'ALL');
+ const ks=TORD.filter(k=>cf==='ALL'||P.teams[k].conf===cf).sort((a,b)=>(P.teams[b].cpo-P.teams[a].cpo)||(P.teams[b].po-P.teams[a].po)||(P.teams[a].epo-P.teams[b].epo)||(P.teams[b].w-P.teams[a].w));
+ const po=t=>t.cpo?'<span class="pill in">IN</span>':t.epo?'<span class="pill out">OUT</span>':pctTxt(t.po);
+ const dv=t=>t.cdiv?'<span class="pill in">WON</span>':t.ediv?'—':pctTxt(t.dv);
+ const rows=ks.map((k,i)=>{const t=P.teams[k];
+  return `${cf!=='ALL'&&i===7?'<div class="cut">7 playoff spots ↑</div>':''}<button class="pr ${k===MYT?'me':''}" data-pteam="${k}"><span class="n">${i+1}</span><span class="tm">${badge(k,1)}<span><b>${E(nick(k))}</b><small>${cf==='ALL'?t.conf+' · ':''}${recTxt(t)}</small></span></span><span class="pc">${po(t)}${t.cpo||t.epo?'':`<i><u style="width:${Math.round(t.po*100)}%"></u></i>`}</span><span class="vg">${dv(t)}</span></button>`}).join('');
+ return `<div class="ppx"><div class="ptabs" role="group" aria-label="Conference">${['ALL','AFC','NFC'].map(c=>`<button data-pconf="${c}" aria-pressed="${c===cf}">${c==='ALL'?'All':c}</button>`).join('')}</div>
+  <div class="ph2" aria-hidden="true"><span>#</span><span>Team</span><span>Playoffs</span><span>Division</span></div>${rows}
+  <p class="src">Odds from ${Number(P.nsim||50000).toLocaleString('en-US')} simulated seasons using Vegas point spreads for every game left. Tap a team for its odds and rooting guide.</p></div>`}
+function bindPicture(){document.querySelectorAll('[data-pconf]').forEach(b=>b.onclick=()=>{PICC=b.dataset.pconf;render()});
+ document.querySelectorAll('[data-pteam]').forEach(b=>b.onclick=()=>{const T=b.dataset.pteam;PIC=false;
+  if(MYT&&L.D.po.teams[MYT]){PEEK=T===MYT?null:T}else{MYT=T;PEEK=null;try{localStorage.setItem('gc.team',MYT)}catch(e){}}render();scrollTo(0,0)})}
 function teamView(){
  const P=L.D.po;
+ if(PIC&&P)return pictureView();
  if(NEEDS&&P)return needsView();
  if(!P)return `<p class="note">Playoff odds aren't available yet. They're added with the next data update.</p>`;
  if(!MYT||!P.teams[MYT]){
@@ -1321,6 +1357,7 @@ function roadBlock(t,T,goal){
   ${tb.length>1&&!done&&!dead?`<table class="ls rtb"><thead><tr><th>Final record</th><th class="n">How likely</th><th class="n">Then ${E(GOALS[goal][0].toLowerCase())}</th></tr></thead><tbody>${tb.map(x=>`<tr><td>${x.w}–${x.l}${t.tie?'–'+t.tie:''}</td><td class="n">${pctTxt(x.n)}</td><td class="n"><span class="rbar"><i style="width:${Math.round(x[key]*100)}%"></i></span><span class="rpc">${pctTxt(x[key])}</span></td></tr>`).join('')}</tbody></table>`:''}`}
 function shortWhen(g){if(!g.d)return '';const d=new Date(g.d+'T12:00:00'),day=d.toLocaleDateString('en-US',{weekday:'short'});if(!g.t)return day;const[h,m]=g.t.split(':').map(Number);return `${day} ${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
 function bindTeam(){
+ if(PIC&&L.D.po){bindPicture();return}
  if(NEEDS){bindNeeds();return}
  document.querySelectorAll('[data-needs]').forEach(b=>b.onclick=()=>{NEEDS=true;render();scrollTo(0,0)});
  document.querySelectorAll('[data-myt]').forEach(b=>b.onclick=()=>{MYT=b.dataset.myt;PEEK=null;try{localStorage.setItem('gc.team',MYT)}catch(e){};render();scrollTo(0,0)});
@@ -1743,21 +1780,23 @@ function homeView(){
  if(!MYT){odds=`<button class="card2" data-go="team"><span class="k">Playoff odds</span><span class="q" aria-hidden="true">?</span><span class="t">Choose your team</span><span class="s">Then check any other</span></button>`;
   guide=`<button class="card2" data-go="team"><span class="k">Rooting guide</span><span class="q" aria-hidden="true">?</span><span class="t">Who to root for</span><span class="s">Every week</span></button>`}
  else{const po=!t?'—':t.cpo?'IN':t.epo?'OUT':pctTxt(t.po),seed=t?`${t.w}–${t.l}${t.tie?'–'+t.tie:''}${t.seed_now?` · #${t.seed_now} seed now`:''}`:'Coming soon';
-  odds=`<button class="card2" data-go="team"><span class="k">Playoff odds</span><span class="big">${E(po)}</span><span class="t">${badge(MYT,1)} ${E(nick(MYT))}</span><span class="s">${E(seed)}</span></button>`;
+  odds=`<button class="card2" data-go="team"><span class="k">Your team</span><span class="big">${E(po)}</span><span class="t">${badge(MYT,1)} ${E(nick(MYT))}</span><span class="s">${E(seed)}</span></button>`;
   let gb='—',gt='Who to root for',gs=P?`Week ${P.week}`:'Coming soon';
   if(t){const G=goalsFor(P,MYT);if(G.cur){gb=String(guideRows(P,MYT,G.cur).filter(r=>!r.mine&&r.rel).length);gt=gb==='1'?'game to watch':'games to watch'}else gt=t.epo?'Playing spoiler':'All locked up'}
   guide=`<button class="card2" data-go="team" data-at="rg"><span class="k">Rooting guide</span><span class="big">${E(gb)}</span><span class="t">${E(gt)}</span><span class="s">${E(gs)}</span></button>`}
+ const top=P?TORD.slice().sort((a,b)=>(P.teams[b].cpo-P.teams[a].cpo)||(P.teams[b].po-P.teams[a].po)).slice(0,3):[];
+ const all=`<button class="card2 wide" data-go="team" data-pic="1"><span class="col"><span class="big" style="font-size:clamp(28px,8.5vw,34px)">All 32 teams</span><span class="k">Ranked by playoff odds</span></span><span style="margin-left:auto;display:flex;gap:4px" aria-hidden="true">${top.map(k=>badge(k,1)).join('')}</span></button>`;
  const rcK=sr.w+sr.l?`${L.pct(sr.pct)} · ${E(rk.name)}`:'No graded picks yet';
  return `<nav class="home" aria-label="Main menu">
  <fieldset class="sbox"><legend>Make this week’s picks</legend>
  <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span>${stkH}<span class="chip">${pkChip}</span><span class="tl">Make Your Picks</span><span class="tn">${pkInfo}</span></button></fieldset>
  <fieldset class="sbox"><legend>Your season record</legend>
  <button class="card2 wide" data-go="record"><span class="col"><span class="big">${L.rec(sr)}</span><span class="k">${rcK}</span></span><span class="bars" aria-hidden="true">${bars}</span></button></fieldset>
- <fieldset class="sbox"><legend>Your team</legend>${odds}${guide}</fieldset>
+ <fieldset class="sbox"><legend>Playoff Picture</legend>${all}${odds}${guide}</fieldset>
  <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
  ${SPONSOR?`<div class="spon"><span class="pby">presented by</span><b>${E(SPONSOR.name)}</b></div>`:''}
  </nav>`}
-function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0);
+function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;if(view==='team'){PIC=!!b.dataset.pic;NEEDS=false;PEEK=null}render();scrollTo(0,0);
  if(b.dataset.at==='rg'){const g=document.querySelector('.gtabs');if(g)scrollTo(0,g.getBoundingClientRect().top+scrollY-90)}})}
 function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','Playoffs'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
  if(!t.some(x=>x[0]===view))view='gut';
@@ -1768,7 +1807,7 @@ function renderTabs(){if(NX)return renderTabsNX();const t=[['gut','Gut Instincts
 
 const TITLES={home:'Gut <span>Check</span>',record:'Your Record',team:'Team Playoff Odds',settings:'Settings',build:'Playbook',picks:'Model',board:'Standings'};
 function setTitle(){const h=document.querySelector('header h1');if(!h)return;
- h.innerHTML=view==='gut'?`Your Picks <small>· Week ${gutWk??L.D.current_week}</small>`:(TITLES[view]||TITLES.home);h.classList.toggle('scr',view!=='home')}
+ h.innerHTML=view==='team'&&PIC&&L.D.po?'Playoff Picture':view==='gut'?`Your Picks <small>· Week ${gutWk??L.D.current_week}</small>`:(TITLES[view]||TITLES.home);h.classList.toggle('scr',view!=='home')}
 // 1: three-step welcome, shown once (after the opening screen); Settings → About can show it again
 function welcome(force){
  if(document.getElementById('welc'))return;
