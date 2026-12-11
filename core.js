@@ -25,6 +25,7 @@
     }
     try { const CL = await getJSON((L.DATA_URL || '') + 'closing.json?t=' + Date.now()); Object.entries(CL || {}).forEach(([id, v]) => { const g = D.byId[id]; if (g && v && v.l != null) g.cl = v.l; }); } catch (e) { }
     try { D.po = await getJSON((L.DATA_URL || '') + 'playoffs.json?t=' + Date.now()); } catch (e) { D.po = null; }
+    try { D.fut = await getJSON((L.DATA_URL || '') + 'futures.json?t=' + Date.now()); } catch (e) { D.fut = null; }
     L.D = D; return D;
   };
 

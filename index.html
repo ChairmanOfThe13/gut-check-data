@@ -505,7 +505,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ndw{margin:0;padding-left:22px}.ndw li{margin:3px 0}.ndw .or{color:var(--yel);font-size:13px}
 .ndchips{display:flex;flex-wrap:wrap;gap:6px}.ndchip{display:flex;align-items:center;gap:6px;min-height:36px;border-radius:20px;padding:3px 12px 3px 4px;font-size:14px}.ndchip .badge{width:26px;height:26px;font-size:9px;border-radius:50%}
 .ndrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:0;border-radius:10px;padding:9px 11px;margin-bottom:6px;font-weight:500;line-height:1.35}.ndrow .badge{flex:none}
-/* Playoff Picture (option B, Brian 2026-12-11): every team ranked by playoff odds, All / AFC / NFC tabs, our division-title % */
+/* Playoff Picture (option C, Brian 2026-12-11): every team ranked by playoff odds, All / AFC / NFC tabs, Vegas Super Bowl odds */
 .ppx .ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 12px}
 .ppx .ptabs button{min-height:44px;border-radius:12px;border:1.5px solid var(--rule);background:var(--bg2);color:var(--ink);font:800 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .ppx .ptabs button[aria-pressed=true]{background:var(--yel);color:#15171c;border-color:var(--yel)}
@@ -521,7 +521,7 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ppx .pr .tm small{display:block;font:600 12px Archivo,sans-serif;color:var(--mute)}
 .ppx .pr .pc{text-align:right;font:800 20px "Archivo Narrow",sans-serif}
 .ppx .pr .pc i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:4px;overflow:hidden}.ppx .pr .pc i u{display:block;height:100%;background:var(--yel)}
-.ppx .pr .vg{text-align:right;font:700 16px "Archivo Narrow",sans-serif}
+.ppx .pr .vg{text-align:right;font:700 16px "Archivo Narrow",sans-serif}.ppx .pr .vg.sm{font-size:14px;letter-spacing:-.01em}
 .ppx .pill{display:inline-block;padding:2px 8px;border-radius:999px;font:800 12px Archivo,sans-serif;letter-spacing:.06em}
 .ppx .pill.in{background:#2fbf71;color:#05150b}.ppx .pill.out{background:#3a2326;color:#ff8f8f}
 .ppx .cut{display:flex;align-items:center;gap:8px;margin:8px 2px;font:800 12px Archivo,sans-serif;letter-spacing:.1em;color:var(--yel);text-transform:uppercase}.ppx .cut:before,.ppx .cut:after{content:"";flex:1;height:2px;background:var(--yel);opacity:.5}
@@ -681,13 +681,13 @@ window.GC_SPT0=Date.now();try{var u=+localStorage.getItem('gc.splashUntil')||0;l
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='3197a754a8';
+<script>window.GC_BUILD='035b743a62';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead (the opening screen stays up across the reload, so it reads as one screen)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;try{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out'))localStorage.setItem('gc.splashUntil',String(window.GC_SPUNTIL||(window.GC_SPT0+3500)))}catch(e){}location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=3197a754a8"></script>
+<script src="core.js?v=035b743a62"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1209,12 +1209,12 @@ function pictureView(){const P=L.D.po;
  const cf=PICC||(MYT&&P.teams[MYT]?P.teams[MYT].conf:'ALL');
  const ks=TORD.filter(k=>cf==='ALL'||P.teams[k].conf===cf).sort((a,b)=>(P.teams[b].cpo-P.teams[a].cpo)||(P.teams[b].po-P.teams[a].po)||(P.teams[a].epo-P.teams[b].epo)||(P.teams[b].w-P.teams[a].w));
  const po=t=>t.cpo?'<span class="pill in">IN</span>':t.epo?'<span class="pill out">OUT</span>':pctTxt(t.po);
- const dv=t=>t.cdiv?'<span class="pill in">WON</span>':t.ediv?'—':pctTxt(t.dv);
+ const F=L.D.fut&&L.D.fut.sb||{},sb=k=>{const f=F[k];return !f||P.teams[k].epo?'—':(f.o>0?'+':'')+f.o.toLocaleString('en-US')};
  const rows=ks.map((k,i)=>{const t=P.teams[k];
-  return `${cf!=='ALL'&&i===7?'<div class="cut">7 playoff spots ↑</div>':''}<button class="pr ${k===MYT?'me':''}" data-pteam="${k}"><span class="n">${i+1}</span><span class="tm">${badge(k,1)}<span><b>${E(nick(k))}</b><small>${cf==='ALL'?t.conf+' · ':''}${recTxt(t)}</small></span></span><span class="pc">${po(t)}${t.cpo||t.epo?'':`<i><u style="width:${Math.round(t.po*100)}%"></u></i>`}</span><span class="vg">${dv(t)}</span></button>`}).join('');
+  return `${cf!=='ALL'&&i===7?'<div class="cut">7 playoff spots ↑</div>':''}<button class="pr ${k===MYT?'me':''}" data-pteam="${k}"><span class="n">${i+1}</span><span class="tm">${badge(k,1)}<span><b>${E(nick(k))}</b><small>${cf==='ALL'?t.conf+' · ':''}${recTxt(t)}</small></span></span><span class="pc">${po(t)}${t.cpo||t.epo?'':`<i><u style="width:${Math.round(t.po*100)}%"></u></i>`}</span>${(v=>`<span class="vg${v.length>7?' sm':''}">${v}</span>`)(sb(k))}</button>`}).join('');
  return `<div class="ppx"><div class="ptabs" role="group" aria-label="Conference">${['ALL','AFC','NFC'].map(c=>`<button data-pconf="${c}" aria-pressed="${c===cf}">${c==='ALL'?'All':c}</button>`).join('')}</div>
-  <div class="ph2" aria-hidden="true"><span>#</span><span>Team</span><span>Playoffs</span><span>Division</span></div>${rows}
-  <p class="src">Odds from ${Number(P.nsim||50000).toLocaleString('en-US')} simulated seasons using Vegas point spreads for every game left. Tap a team for its odds and rooting guide.</p></div>`}
+  <div class="ph2" aria-hidden="true"><span>#</span><span>Team</span><span>Playoffs</span><span>Super Bowl</span></div>${rows}
+  <p class="src">Playoffs: our odds from ${Number(P.nsim||50000).toLocaleString('en-US')} simulated seasons using Vegas point spreads for every game left. Super Bowl: Vegas odds to win it all, the middle of US sportsbooks${L.D.fut?', updated '+E(new Date(L.D.fut.updated.replace(' UTC','Z').replace(' ','T')).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}. Tap a team for its odds and rooting guide.</p></div>`}
 function bindPicture(){document.querySelectorAll('[data-pconf]').forEach(b=>b.onclick=()=>{PICC=b.dataset.pconf;render()});
  document.querySelectorAll('[data-pteam]').forEach(b=>b.onclick=()=>{const T=b.dataset.pteam;PIC=false;
   if(MYT&&L.D.po.teams[MYT]){PEEK=T===MYT?null:T}else{MYT=T;PEEK=null;try{localStorage.setItem('gc.team',MYT)}catch(e){}}render();scrollTo(0,0)})}
