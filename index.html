@@ -505,15 +505,23 @@ header .hr{display:flex;align-items:center;gap:10px}
 .ndw{margin:0;padding-left:22px}.ndw li{margin:3px 0}.ndw .or{color:var(--yel);font-size:13px}
 .ndchips{display:flex;flex-wrap:wrap;gap:6px}.ndchip{display:flex;align-items:center;gap:6px;min-height:36px;border-radius:20px;padding:3px 12px 3px 4px;font-size:14px}.ndchip .badge{width:26px;height:26px;font-size:9px;border-radius:50%}
 .ndrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:0;border-radius:10px;padding:9px 11px;margin-bottom:6px;font-weight:500;line-height:1.35}.ndrow .badge{flex:none}
-/* Playoff Predictor tile (option C, 2026-12-08): full width, current conference seeds across the top */
-.tile .ts{font:700 clamp(18px,5.4vw,22px)/1.1 "Archivo Narrow",sans-serif;color:#fff;opacity:.92;margin-top:-2px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.tile.wide{grid-column:1/-1}.tile.rc.wide{min-height:150px}.tile.pp{min-height:244px}
-.seedrow{display:flex;gap:6px;position:absolute;top:16px;left:16px;right:16px}
-.seedrow>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
-.seedrow i{font:800 11px Archivo,sans-serif;font-style:normal;color:#fff;opacity:.9}
-.seedrow .badge{width:36px;height:36px;font-size:11px;border-radius:12px}
-.seedrow .me .badge{box-shadow:0 0 0 3px #ffd60a}
-.mytag{display:inline-flex;align-items:center;gap:6px}.mytag .badge{width:22px;height:22px;font-size:8px;border-radius:6px}
+/* Home sections (option C2, Brian 2026-12-11): each section boxed in a yellow line that breaks around its heading */
+.home fieldset.sbox{grid-column:1/-1;margin:6px 0 0;padding:6px 10px 12px;border:2.5px solid #ffd60a;border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}
+.home fieldset.sbox>legend{padding:0 10px;margin:0 auto;font:800 clamp(24px,7vw,28px)/1 "Archivo Narrow",sans-serif;color:#ffd60a;text-transform:uppercase;letter-spacing:.02em;text-align:center}
+.home fieldset.sbox>.tile,.home fieldset.sbox>.card2.wide{grid-column:1/-1}
+.home fieldset.sbox .tile.pk .chip{font-size:clamp(14px,4.4vw,20px);padding:5px 12px}
+.home .tile.st{margin-top:8px}
+.card2{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:14px;border-radius:18px;border:3px solid #0f5222;color:#fff;font:inherit;text-align:left;overflow:hidden;background:repeating-linear-gradient(90deg,#1c4f24 0 48px,#235c2b 48px 96px)}
+.card2:active{transform:scale(.98)}
+.card2 .k{font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffd60a}
+.card2 .big{font:800 clamp(34px,11vw,40px)/1 "Archivo Narrow",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.card2 .t{display:flex;align-items:center;gap:8px;font:800 20px/1.05 "Archivo Narrow",sans-serif;margin-top:auto;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.card2 .t .badge{width:30px;height:30px;font-size:10px;border-radius:8px}
+.card2 .s{font:600 14px/1.3 Archivo,sans-serif;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.card2.wide{flex-direction:row;align-items:center;min-height:110px;gap:16px}
+.card2.wide .col{display:flex;flex-direction:column;gap:4px}
+.card2 .bars{margin-left:auto;display:flex;align-items:flex-end;gap:4px;height:48px}.card2 .bars i{width:9px;border-radius:2px;min-height:4px}
+.card2 .q{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2.5px dashed #ffd60a;color:#ffd60a;font:800 28px "Archivo Narrow",sans-serif}
 /* every way the season can go (2026-12-08) */
 .ewy{margin:16px 0 18px}.ewy summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 16px;border:1px solid var(--rule);background:var(--bg2);border-radius:14px;color:var(--ink)}
 .ewy summary::-webkit-details-marker{display:none}.ewy summary b{display:block;font:800 22px "Archivo Narrow",sans-serif;color:var(--ink)}.ewy summary small{display:block;font:600 14px Archivo,sans-serif;color:var(--mute);margin-top:2px}
@@ -652,13 +660,13 @@ window.GC_SPT0=Date.now();try{var u=+localStorage.getItem('gc.splashUntil')||0;l
 <div class="tabs" role="tablist" id="tabs"></div></header>
 <main id="main"><p class="note">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.GC_BUILD='37c74e5c6e';
+<script>window.GC_BUILD='0cd587f2cd';
 // GC_VCHK settles once we know this copy is current; if a newer build is out we reload instead (the opening screen stays up across the reload, so it reads as one screen)
 window.GC_VCHK=new Promise(done=>{try{if(GC_BUILD.indexOf('__')===0)return done();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.v||j.v===GC_BUILD)return done(); const k='gc.reload.'+j.v; if(sessionStorage.getItem(k))return done(); sessionStorage.setItem(k,'1');
   window.GC_RELOADING=true;try{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out'))localStorage.setItem('gc.splashUntil',String(window.GC_SPUNTIL||(window.GC_SPT0+3500)))}catch(e){}location.replace(location.pathname+'?v='+j.v);}).catch(()=>done());setTimeout(done,2500)}catch(e){done()}});</script>
-<script src="core.js?v=37c74e5c6e"></script>
+<script src="core.js?v=0cd587f2cd"></script>
 <script>{
 const L=LineLab,$=s=>document.querySelector(s),E=L.esc;
 let view='home',idx=0,pickId=null,pickWk=null,prof=null,win='all',minE=0,gutWk=null,sortK='pct';
@@ -1113,7 +1121,8 @@ function bindSettings(){
 // Sponsor spot ("presented by"). null = hidden everywhere. {name, logo?} — logo shows on the opening screen and home card;
 // share strips use the name in text unless shareLogo:true (only for a wide logo on a transparent background).
 // Placeholder sponsor for now: Brian's own channel.
-const SPONSOR={name:'Follow The Evidence',logo:'sponsor-logo.png'};
+// Hidden for now (Brian 2026-12-11) until a real sponsor signs. To bring the placeholder back: {name:'Follow The Evidence',logo:'sponsor-logo.png'}.
+const SPONSOR=null;
 const SHARE={url:'gutcheckapp.github.io',full:'https://gutcheckapp.github.io/',play:''}; // play: Google Play link once listed
 let MYT=null,PEEK=null,CUR=null,RGSEL={};try{MYT=localStorage.getItem('gc.team')}catch(e){}
 const GOALS={po:['Playoffs','making the playoffs','PLAYOFFS'],dv:['Division','the division title','DIVISION TITLE'],s1:['#1 seed','the #1 seed and the bye','#1 SEED']};
@@ -1729,22 +1738,27 @@ function homeView(){
  const sr=L.betRecord(gut,{mode:'live'}),rk=L.rank(gut,'live');
  const wks=[];for(let x=w;x>=1&&wks.length<6;x--){const r=L.betRecord(gut,{mode:'live',week:x});if(r.w+r.l)wks.unshift(r)}
  const bars=wks.length?wks.map(r=>`<i style="height:${Math.round(6+42*r.w/(r.w+r.l))}px;background:${r.w>r.l?'#6ee7a0':r.l>r.w?'#ff8f8f':'#a7b0bd'}"></i>`).join(''):[14,22,10,26,18,30].map(h=>`<i style="height:${h}px;background:rgba(255,255,255,.16)"></i>`).join('');
- const rcInfo=sr.w+sr.l?`<b>${L.rec(sr)}</b> · <b class="${sr.pct>=sr.be?'good':'bad'}">${L.pct(sr.pct)}</b><br>${E(rk.name)}`:'No graded picks yet';
- // playoff predictor: a tool for any team. Current seeds of your conference (yours ringed), your odds below
- const P=D.po,t=P&&MYT&&P.teams[MYT];let ppRow='',ppInfo='Odds, must-wins and who to root for, for any team',ppChip='Any team';
- if(P){const cf=t?t.conf:'NFC',sd=TORD.filter(x=>P.teams[x].conf===cf&&P.teams[x].seed_now).sort((a,b)=>P.teams[a].seed_now-P.teams[b].seed_now);
-  ppRow=`<span class="seedrow" aria-hidden="true">${sd.map(x=>`<span class="${x===MYT?'me':''}">${badge(x)}<i>#${P.teams[x].seed_now}</i></span>`).join('')}</span>`;
-  ppChip=`${cf} picture · any team`;
-  if(t){const lab=t.cpo?'in':t.epo?'out':pctTxt(t.po)+' to make it';ppInfo=`<span class="mytag">${badge(MYT,1)} ${E(nick(MYT))} ${t.w}–${t.l}${t.tie?'–'+t.tie:''} · ${E(lab)}</span>`}
-  else ppInfo='Choose your team or check any other'}
+ // your team: playoff odds and the rooting guide as two cards (both open the team screen; the guide card scrolls to the guide)
+ const P=D.po,t=P&&MYT&&P.teams[MYT];let odds,guide;
+ if(!MYT){odds=`<button class="card2" data-go="team"><span class="k">Playoff odds</span><span class="q" aria-hidden="true">?</span><span class="t">Choose your team</span><span class="s">Then check any other</span></button>`;
+  guide=`<button class="card2" data-go="team"><span class="k">Rooting guide</span><span class="q" aria-hidden="true">?</span><span class="t">Who to root for</span><span class="s">Every week</span></button>`}
+ else{const po=!t?'—':t.cpo?'IN':t.epo?'OUT':pctTxt(t.po),seed=t?`${t.w}–${t.l}${t.tie?'–'+t.tie:''}${t.seed_now?` · #${t.seed_now} seed now`:''}`:'Coming soon';
+  odds=`<button class="card2" data-go="team"><span class="k">Playoff odds</span><span class="big">${E(po)}</span><span class="t">${badge(MYT,1)} ${E(nick(MYT))}</span><span class="s">${E(seed)}</span></button>`;
+  let gb='—',gt='Who to root for',gs=P?`Week ${P.week}`:'Coming soon';
+  if(t){const G=goalsFor(P,MYT);if(G.cur){gb=String(guideRows(P,MYT,G.cur).filter(r=>!r.mine&&r.rel).length);gt=gb==='1'?'game to watch':'games to watch'}else gt=t.epo?'Playing spoiler':'All locked up'}
+  guide=`<button class="card2" data-go="team" data-at="rg"><span class="k">Rooting guide</span><span class="big">${E(gb)}</span><span class="t">${E(gt)}</span><span class="s">${E(gs)}</span></button>`}
+ const rcK=sr.w+sr.l?`${L.pct(sr.pct)} · ${E(rk.name)}`:'No graded picks yet';
  return `<nav class="home" aria-label="Main menu">
- <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span>${stkH}<span class="chip">${pkChip}</span><span class="tl">Your Picks</span><span class="tn">${pkInfo}</span></button>
- <button class="tile pp wide" data-go="team">${ppRow}<span class="chip">${E(ppChip)}</span><span class="tl">Team Playoff Odds</span><span class="ts">&amp; Rooting Guide</span><span class="tn">${ppInfo}</span></button>
- <button class="tile rc wide" data-go="record"><span class="gfx bars" aria-hidden="true">${bars}</span><span class="chip">This season</span><span class="tl">Your Record</span><span class="tn">${rcInfo}</span></button>
+ <fieldset class="sbox"><legend>Make this week’s picks</legend>
+ <button class="tile pk" data-go="gut"><span class="gfx">${ball}</span>${stkH}<span class="chip">${pkChip}</span><span class="tl">Make Your Picks</span><span class="tn">${pkInfo}</span></button></fieldset>
+ <fieldset class="sbox"><legend>Your season record</legend>
+ <button class="card2 wide" data-go="record"><span class="col"><span class="big">${L.rec(sr)}</span><span class="k">${rcK}</span></span><span class="bars" aria-hidden="true">${bars}</span></button></fieldset>
+ <fieldset class="sbox"><legend>Your team</legend>${odds}${guide}</fieldset>
  <button class="tile st" data-go="settings">${svg('settings',26)}<span class="tl">Settings</span><span class="tgo" aria-hidden="true">›</span></button>
  ${SPONSOR?`<div class="spon"><span class="pby">presented by</span><b>${E(SPONSOR.name)}</b></div>`:''}
  </nav>`}
-function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0)})}
+function bindHome(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;if(view==='gut')gutWk=L.D.current_week;render();scrollTo(0,0);
+ if(b.dataset.at==='rg'){const g=document.querySelector('.gtabs');if(g)scrollTo(0,g.getBoundingClientRect().top+scrollY-90)}})}
 function renderTabsNX(){const t=[['home','Home'],['gut','Picks'],['record','Record'],['team','Playoffs'],...(LAB?[['build','Playbook'],['picks','Model'],['board','Standings']]:[]),['settings','Settings']];
  if(!t.some(x=>x[0]===view))view='gut';
  document.getElementById('tabs').innerHTML=t.map(([v,n])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${ICO[v]?`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[v]}</svg>`:''}<span>${n}</span></button>`).join('');}
